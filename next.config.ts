@@ -2,14 +2,14 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  // The old multi-page site moved into sections of the single home.
+  // The old pages moved into home sections or the solution pages.
   async redirects() {
     return [
-      { source: '/soluciones', destination: '/#problemas', permanent: true },
-      { source: '/integraciones', destination: '/#problemas', permanent: true },
-      { source: '/rubros', destination: '/#rubros', permanent: true },
+      { source: '/soluciones', destination: '/#servicios', permanent: true },
+      { source: '/integraciones', destination: '/soluciones/integraciones', permanent: true },
+      { source: '/rubros', destination: '/#problemas', permanent: true },
       { source: '/implementacion', destination: '/#proceso', permanent: true },
-      { source: '/proyectos', destination: '/', permanent: true }
+      { source: '/proyectos', destination: '/#proyectos', permanent: true }
     ];
   }
 };

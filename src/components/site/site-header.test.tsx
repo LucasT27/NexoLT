@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { usePathname } from 'next/navigation';
-import { SiteHeader } from './site-header';
+import { SiteHeader, hasContactSection } from './site-header';
 
 vi.mock('next/navigation', () => ({ usePathname: vi.fn(() => '/') }));
 
@@ -44,13 +44,40 @@ describe('SiteHeader', () => {
     expect(logo).toHaveAttribute('src', '/brand/sdt-logo.svg');
   });
 
-  it('on /contacto keeps the action on the page, which holds the form', () => {
+  it('on /contacto keeps the contact action and item on the page, which holds the form', () => {
     vi.mocked(usePathname).mockReturnValue('/contacto');
     render(<SiteHeader />);
     expect(screen.getByRole('link', { name: 'Contá tu problema' })).toHaveAttribute('href', '#contacto');
-    for (const [name, anchor] of navLinks) {
-      expect(screen.getByRole('link', { name })).toHaveAttribute('href', `/#${anchor}`);
-    }
+    expect(screen.getByRole('link', { name: 'Contacto' })).toHaveAttribute('href', '#contacto');
+    expect(screen.getByRole('link', { name: 'Servicios' })).toHaveAttribute('href', '/#servicios');
+    expect(screen.getByRole('link', { name: 'Proceso' })).toHaveAttribute('href', '/#proceso');
+  });
+
+  it('hides Proyectos until a project is published', () => {
+    const names = () =>
+      screen.getAllByRole('link', { name: /^(Servicios|Proyectos|Proceso|Contacto)$/ }).map((a) => a.textContent);
+    const { unmount } = render(<SiteHeader />);
+    expect(names()).toEqual(['Servicios', 'Proceso', 'Contacto']);
+    unmount();
+    render(<SiteHeader showProjects />);
+    expect(names()).toEqual(['Servicios', 'Proyectos', 'Proceso', 'Contacto']);
+    expect(screen.getByRole('link', { name: 'Proyectos' })).toHaveAttribute('href', '#proyectos');
+  });
+
+  it('keeps the contact action on a solution page', () => {
+    vi.mocked(usePathname).mockReturnValue('/soluciones/integraciones');
+    render(<SiteHeader />);
+    expect(screen.getByRole('link', { name: 'Contá tu problema' })).toHaveAttribute('href', '#contacto');
+    expect(screen.getByRole('link', { name: 'Contacto' })).toHaveAttribute('href', '#contacto');
+    expect(screen.getByRole('link', { name: 'Servicios' })).toHaveAttribute('href', '/#servicios');
+  });
+
+  it('knows which pages hold the contact section', () => {
+    expect(hasContactSection('/')).toBe(true);
+    expect(hasContactSection('/contacto')).toBe(true);
+    expect(hasContactSection('/soluciones/webs-y-tiendas')).toBe(true);
+    expect(hasContactSection('/otra')).toBe(false);
+    expect(hasContactSection('/soluciones')).toBe(false);
   });
 
   it('mobile menu button toggles aria-expanded', async () => {

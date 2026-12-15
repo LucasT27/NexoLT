@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { solutions, solutionPath } from '@/content/solutions';
 import { SiteFooter } from './site-footer';
 
 describe('SiteFooter', () => {
@@ -18,5 +19,23 @@ describe('SiteFooter', () => {
     for (const element of container.querySelectorAll('[aria-label], [alt]')) {
       expect(`${element.getAttribute('aria-label') ?? ''} ${element.getAttribute('alt') ?? ''}`).not.toMatch(/nexo/i);
     }
+  });
+
+  it('lists the four solution pages', () => {
+    render(<SiteFooter />);
+    expect(solutions).toHaveLength(4);
+    for (const solution of solutions) {
+      expect(screen.getByRole('link', { name: solution.title })).toHaveAttribute('href', solutionPath(solution.slug));
+    }
+    expect(screen.getByText('Servicios')).toBeInTheDocument();
+  });
+
+  it('hides Proyectos until a project is published', () => {
+    const { unmount } = render(<SiteFooter />);
+    expect(screen.queryByRole('link', { name: 'Proyectos' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Contacto' })).toHaveAttribute('href', '/contacto');
+    unmount();
+    render(<SiteFooter showProjects />);
+    expect(screen.getByRole('link', { name: 'Proyectos' })).toHaveAttribute('href', '/#proyectos');
   });
 });

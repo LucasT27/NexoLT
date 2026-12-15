@@ -6,11 +6,11 @@ describe('next.config redirects', () => {
     const r = await nextConfig.redirects!();
     const map = Object.fromEntries(r.map((x) => [x.source, [x.destination, x.permanent]]));
     expect(map).toEqual({
-      '/soluciones': ['/#problemas', true],
-      '/integraciones': ['/#problemas', true],
-      '/rubros': ['/#rubros', true],
+      '/soluciones': ['/#servicios', true],
+      '/integraciones': ['/soluciones/integraciones', true],
+      '/rubros': ['/#problemas', true],
       '/implementacion': ['/#proceso', true],
-      '/proyectos': ['/', true]
+      '/proyectos': ['/#proyectos', true]
     });
   });
 });

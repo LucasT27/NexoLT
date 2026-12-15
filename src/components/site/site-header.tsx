@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { navItems } from '@/content/site';
+import { publishedProjects } from '@/content/projects';
 import { Logo } from './logo';
 
 const PANEL_ID = 'menu-principal';
@@ -19,16 +20,21 @@ function HeaderLink({ href, ...props }: ComponentProps<'a'> & { href: string }) 
   return href.startsWith('#') ? <a href={href} {...props} /> : <Link href={href} {...props} />;
 }
 
-export function SiteHeader() {
+/** Pages that render the contact section themselves (id "contacto"). */
+export function hasContactSection(pathname: string): boolean {
+  return pathname === '/' || pathname === '/contacto' || pathname.startsWith('/soluciones/');
+}
+
+export function SiteHeader({ showProjects = publishedProjects().length > 0 }: { showProjects?: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   // The section anchors live on the home; elsewhere they lead back to it.
-  // /contacto holds the contact section itself, so its action stays there.
+  // Pages with their own contact section keep both contact links on the page.
   const onHome = pathname === '/';
   const toSection = (hash: string) => (onHome ? hash : `/${hash}`);
-  const contactHref = pathname === '/contacto' ? '#contacto' : toSection('#contacto');
+  const contactHref = hasContactSection(pathname) ? '#contacto' : '/#contacto';
 
   useEffect(() => {
     if (!open) return;
@@ -66,9 +72,9 @@ export function SiteHeader() {
         <div id={PANEL_ID} className="site-header__panel" data-open={open}>
           <nav aria-label="Principal">
             <ul className="site-nav__list">
-              {navItems(false).map((item) => (
+              {navItems(showProjects).map((item) => (
                 <li key={item.href}>
-                  <HeaderLink className="site-nav__link" href={toSection(item.href)} onClick={close}>
+                  <HeaderLink className="site-nav__link" href={item.href === '#contacto' ? contactHref : toSection(item.href)} onClick={close}>
                     {item.label}
                   </HeaderLink>
                 </li>

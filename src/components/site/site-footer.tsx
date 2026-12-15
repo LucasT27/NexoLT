@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { slogan, socialLinks } from '@/content/site';
+import { solutionPath, solutions } from '@/content/solutions';
+import { publishedProjects } from '@/content/projects';
 import { Logo } from './logo';
 
-export function SiteFooter() {
+export function SiteFooter({ showProjects = publishedProjects().length > 0 }: { showProjects?: boolean }) {
   return (
     <footer className="site-footer">
       <div className="site-footer__inner shell">
@@ -14,8 +16,26 @@ export function SiteFooter() {
           <p className="site-footer__slogan">{slogan}</p>
         </div>
 
+        <nav className="site-footer__services" aria-labelledby="footer-servicios">
+          <p id="footer-servicios" className="group-label">
+            Servicios
+          </p>
+          <ul className="site-footer__links site-footer__links--stacked">
+            {solutions.map((solution) => (
+              <li key={solution.slug}>
+                <Link href={solutionPath(solution.slug)}>{solution.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <nav aria-label="Contacto y redes">
           <ul className="site-footer__links">
+            {showProjects && (
+              <li>
+                <Link href="/#proyectos">Proyectos</Link>
+              </li>
+            )}
             <li>
               <Link href="/contacto">Contacto</Link>
             </li>

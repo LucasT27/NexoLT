@@ -527,6 +527,17 @@ p {
   list-style: none;
 }
 
+.site-footer__services {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.site-footer__links--stacked {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0;
+}
+
 .site-footer__links a {
   display: inline-flex;
   align-items: center;
@@ -556,7 +567,8 @@ p {
 
 @media (min-width: 768px) {
   .site-footer__inner {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    column-gap: clamp(2rem, 5vw, 4rem);
     align-items: end;
   }
 
