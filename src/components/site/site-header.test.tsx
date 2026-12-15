@@ -7,10 +7,9 @@ import { SiteHeader } from './site-header';
 vi.mock('next/navigation', () => ({ usePathname: vi.fn(() => '/') }));
 
 const navLinks = [
-  ['Problemas', 'problemas'],
-  ['A medida', 'a-medida'],
+  ['Servicios', 'servicios'],
   ['Proceso', 'proceso'],
-  ['Rubros', 'rubros']
+  ['Contacto', 'contacto']
 ] as const;
 
 describe('SiteHeader', () => {

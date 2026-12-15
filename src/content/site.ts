@@ -1,12 +1,23 @@
-export const navItems: readonly {
+export function navItems(showProjects: boolean): readonly {
   label: string;
-  href: '#problemas' | '#a-medida' | '#proceso' | '#rubros';
-}[] = [
-  { label: 'Problemas', href: '#problemas' },
-  { label: 'A medida', href: '#a-medida' },
-  { label: 'Proceso', href: '#proceso' },
-  { label: 'Rubros', href: '#rubros' }
-];
+  href: '#servicios' | '#proyectos' | '#proceso' | '#contacto';
+}[] {
+  return [
+    { label: 'Servicios', href: '#servicios' },
+    ...(showProjects ? [{ label: 'Proyectos', href: '#proyectos' } as const] : []),
+    { label: 'Proceso', href: '#proceso' },
+    { label: 'Contacto', href: '#contacto' }
+  ];
+}
+
+/** Owner's WhatsApp number. Empty until provided: nothing renders without it. */
+export const whatsappNumber = '';
+
+/** wa.me link from the digits of a number, or null when it is too short. */
+export function whatsappHref(number: string): string | null {
+  const digits = number.replace(/\D/g, '');
+  return digits.length >= 8 ? `https://wa.me/${digits}` : null;
+}
 
 export const socialLinks = [
   ['LinkedIn', 'https://www.linkedin.com/in/nexo-lt-8b2152410'],

@@ -66,7 +66,7 @@ export function SiteHeader() {
         <div id={PANEL_ID} className="site-header__panel" data-open={open}>
           <nav aria-label="Principal">
             <ul className="site-nav__list">
-              {navItems.map((item) => (
+              {navItems(false).map((item) => (
                 <li key={item.href}>
                   <HeaderLink className="site-nav__link" href={toSection(item.href)} onClick={close}>
                     {item.label}

@@ -1,7 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { problems, heroProblemIds, isProblemId, getProblem } from './problems';
 import { modules } from './modules';
-import { faqs, navItems, processSteps } from './site';
+import { faqs, navItems, processSteps, whatsappNumber, whatsappHref } from './site';
+import { solutions, getSolution, solutionModules, type SolutionSlug } from './solutions';
+import { projects, publishedProjects, featuredProject, projectAddress, type Project } from './projects';
+import { clients } from './clients';
 
 describe('content catalogs', () => {
   it('has the seven spec problems in order', () => {
@@ -38,8 +41,9 @@ describe('content catalogs', () => {
     expect(isProblemId(undefined)).toBe(false);
   });
   it('navigation and process match the spec', () => {
-    expect(navItems.map((n) => n.label)).toEqual(['Problemas', 'A medida', 'Proceso', 'Rubros']);
-    expect(navItems.map((n) => n.href)).toEqual(['#problemas', '#a-medida', '#proceso', '#rubros']);
+    expect(navItems(false).map((n) => n.label)).toEqual(['Servicios', 'Proceso', 'Contacto']);
+    expect(navItems(true).map((n) => n.label)).toEqual(['Servicios', 'Proyectos', 'Proceso', 'Contacto']);
+    expect(navItems(true).map((n) => n.href)).toEqual(['#servicios', '#proyectos', '#proceso', '#contacto']);
     expect(processSteps.map((s) => s.title)).toEqual(['Diagnóstico', 'Diseño', 'Desarrollo', 'Acompañamiento']);
   });
   it('FAQ answers never open with a bare "Sí."', () => {
@@ -49,5 +53,75 @@ describe('content catalogs', () => {
     const copy = JSON.stringify({ processSteps, faqs });
     expect(copy).not.toMatch(/\b(nosotros|nuestr[oa]s?|podemos|hacemos)\b/i);
     expect(copy).not.toMatch(/potenci|soluciones integrales|transformación digital/i);
+  });
+
+  it('every problem belongs to exactly one solution', () => {
+    for (const p of problems) expect(solutions.filter((s) => s.problemIds.includes(p.id))).toHaveLength(1);
+  });
+  it('a solution preselects a problem only when it has one', () => {
+    for (const s of solutions) {
+      expect(s.contactProblem).toBe(s.problemIds.length === 1 ? s.problemIds[0] : null);
+    }
+  });
+  it('solution modules follow the catalog order', () => {
+    const mods = (slug: SolutionSlug) => solutionModules(getSolution(slug)!);
+    expect(mods('integraciones')).toEqual(['stock', 'ventas', 'integraciones']);
+    expect(mods('webs-y-tiendas')).toEqual(['stock', 'ventas', 'tienda']);
+    expect(mods('automatizaciones')).toEqual(['facturacion', 'reportes', 'whatsapp']);
+    expect(mods('sistemas-de-gestion')).toEqual(['stock', 'ventas', 'caja', 'clientes', 'turnos', 'ordenes', 'expensas', 'reclamos', 'reportes', 'whatsapp']);
+  });
+  it('getSolution rejects unknown slugs', () => {
+    expect(getSolution('foo')).toBeUndefined();
+  });
+  it('ships no project, client or WhatsApp number', () => {
+    expect(projects).toEqual([]);
+    expect(clients).toEqual([]);
+    expect(whatsappNumber).toBe('');
+  });
+  it('every catalog project is complete', () => {
+    const slugs = new Set<string>();
+    for (const p of projects) {
+      expect(slugs.has(p.slug)).toBe(false);
+      slugs.add(p.slug);
+      expect(p.name).not.toBe('');
+      expect(p.rubro).not.toBe('');
+      expect(p.summary).not.toBe('');
+      expect(p.solutions.length).toBeGreaterThan(0);
+      for (const shot of [p.screenshots.desktop, p.screenshots.mobile]) {
+        expect(shot.src.startsWith(`/projects/${p.slug}/`)).toBe(true);
+        expect(shot.width).toBeGreaterThan(0);
+        expect(shot.height).toBeGreaterThan(0);
+      }
+      if (p.url) expect(p.url.startsWith('https://')).toBe(true);
+    }
+  });
+  it('every catalog client has a logo', () => {
+    for (const c of clients) {
+      expect(c.name).not.toBe('');
+      expect(c.logo.src.startsWith('/clients/')).toBe(true);
+      expect(c.logo.width).toBeGreaterThan(0);
+      expect(c.logo.height).toBeGreaterThan(0);
+    }
+  });
+  it('featuredProject prefers a featured published project', () => {
+    const shot = { src: '/projects/x/d.png', width: 1, height: 1 };
+    const base: Project = { slug: 'a', name: 'A', rubro: 'r', summary: 's', tags: [], solutions: ['integraciones'], screenshots: { desktop: shot, mobile: shot }, published: true };
+    const a = base;
+    const b = { ...base, slug: 'b', featured: true };
+    const c = { ...base, slug: 'c', featured: true, published: false };
+    expect(featuredProject([a, b, c])).toBe(b);
+    expect(featuredProject([a, c])).toBe(a);
+    expect(featuredProject([c])).toBeNull();
+    expect(publishedProjects([a, b, c])).toEqual([a, b]);
+  });
+  it('projectAddress shows the host or the name', () => {
+    const shot = { src: '/projects/x/d.png', width: 1, height: 1 };
+    const base: Project = { slug: 'a', name: 'Taller', rubro: 'r', summary: 's', tags: [], solutions: ['integraciones'], screenshots: { desktop: shot, mobile: shot }, published: true };
+    expect(projectAddress({ ...base, url: 'https://www.taller.com.ar/x' })).toBe('taller.com.ar');
+    expect(projectAddress(base)).toBe('Taller');
+  });
+  it('whatsappHref keeps only digits', () => {
+    expect(whatsappHref('+54 9 11 1234-5678')).toBe('https://wa.me/5491112345678');
+    expect(whatsappHref('')).toBeNull();
   });
 });
