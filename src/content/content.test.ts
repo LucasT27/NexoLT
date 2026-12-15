@@ -1,0 +1,41 @@
+import { describe, it, expect } from 'vitest';
+import { problems, heroProblemIds, isProblemId, getProblem } from './problems';
+import { modules } from './modules';
+import { rubros, navItems, processSteps } from './site';
+
+describe('content catalogs', () => {
+  it('has the seven spec problems in order', () => {
+    expect(problems.map((p) => p.id)).toEqual(['stock', 'planillas', 'repetitivo', 'online', 'integraciones', 'turnos', 'consorcios']);
+    expect(getProblem('stock').phrase).toBe('El stock nunca coincide');
+    expect(getProblem('consorcios').phrase).toBe('Expensas y reclamos por todos lados');
+  });
+  it('every suggested module exists and every problem has 3 inputs, 3 outputs, chaos and events', () => {
+    const ids = new Set(modules.map((m) => m.id));
+    for (const p of problems) {
+      expect(p.modules.length).toBeGreaterThan(0);
+      p.modules.forEach((m) => expect(ids.has(m)).toBe(true));
+      expect(p.inputs).toHaveLength(3);
+      expect(p.outputs).toHaveLength(3);
+      expect(p.chaos.length).toBeGreaterThanOrEqual(3);
+      expect(p.events.length).toBeGreaterThanOrEqual(3);
+    }
+  });
+  it('consorcios and integraciones use their own modules', () => {
+    expect(getProblem('consorcios').modules).toEqual(expect.arrayContaining(['expensas', 'reclamos']));
+    expect(getProblem('integraciones').modules).toContain('integraciones');
+  });
+  it('hero ids and rubros point at real problems', () => {
+    heroProblemIds.forEach((id) => expect(isProblemId(id)).toBe(true));
+    rubros.forEach((r) => expect(isProblemId(r.problemId)).toBe(true));
+    expect(rubros.map((r) => r.label)).toContain('Asociaciones y clubes');
+  });
+  it('isProblemId rejects unknown values', () => {
+    expect(isProblemId('Stock')).toBe(false);
+    expect(isProblemId('')).toBe(false);
+    expect(isProblemId(undefined)).toBe(false);
+  });
+  it('navigation and process match the spec', () => {
+    expect(navItems.map((n) => n.href)).toEqual(['#problemas', '#a-medida', '#proceso', '#rubros']);
+    expect(processSteps.map((s) => s.title)).toEqual(['Diagnóstico', 'Diseño', 'Desarrollo', 'Acompañamiento']);
+  });
+});
