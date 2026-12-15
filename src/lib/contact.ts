@@ -1,4 +1,3 @@
-import { modules, type ModuleId } from '@/content/modules';
 import { getProblem, isProblemId, type ProblemId } from '@/content/problems';
 
 /** Public Formspree form id: not a secret, it only accepts submissions. */
@@ -57,26 +56,17 @@ function problemText(problema: ContactFields['problema']): string {
 
 /**
  * What Formspree receives. `problema` is the visitor's phrase, so the email
- * reads in their words; `modulos` lists labels in catalog order, the order
- * the assembled mockup showed them, and is empty when `modules` is null
- * (the visitor never engaged with them).
+ * reads in their words.
  */
 export function buildContactPayload(
   fields: ContactFields,
-  ctx: { modules: ModuleId[] | null; origin: string | null; gotcha: string }
+  ctx: { origin: string | null; gotcha: string }
 ): Record<string, string> {
-  const on = ctx.modules;
   return {
     nombre: fields.nombre.trim(),
     email: fields.email.trim(),
     mensaje: fields.mensaje.trim(),
     problema: problemText(fields.problema),
-    modulos: on
-      ? modules
-          .filter((module) => on.includes(module.id))
-          .map((module) => module.label)
-          .join(', ')
-      : '',
     origen: ctx.origin ?? '',
     _gotcha: ctx.gotcha
   };

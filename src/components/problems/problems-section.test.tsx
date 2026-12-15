@@ -135,30 +135,6 @@ describe('ProblemsSection', () => {
     await user.click(cta);
     expect(probe()).toHaveTextContent('stock chosen');
   });
-
-  it('"Me pasa esto" keeps the modules the visitor already edited', async () => {
-    function ModulesProbe() {
-      const { state, toggleModule } = useProblemState();
-      return (
-        <>
-          <button type="button" onClick={() => toggleModule('reportes')}>
-            Sumar reportes
-          </button>
-          <p data-testid="modules">{state.modules.join(',')}</p>
-        </>
-      );
-    }
-    const user = userEvent.setup();
-    renderSection(<ModulesProbe />);
-
-    await user.click(screen.getByRole('button', { name: 'Sumar reportes' }));
-    const edited = [...stock.modules, 'reportes'].join(',');
-    expect(screen.getByTestId('modules')).toHaveTextContent(edited);
-
-    await user.click(screen.getByRole('link', { name: 'Me pasa esto' }));
-    expect(probe()).toHaveTextContent('stock chosen');
-    expect(screen.getByTestId('modules')).toHaveTextContent(edited);
-  });
 });
 
 /** Stands in for the browser's IntersectionObserver (jsdom has none): a test

@@ -9,9 +9,9 @@ const ENDPOINT = 'https://formspree.io/f/mbdwbgag';
 const SUCCESS = 'Consulta recibida. La respuesta llega a tu email.';
 const FAILURE = 'No se pudo enviar la consulta. Probá de nuevo en unos segundos.';
 
-/** Stands in for the rest of the page: picks problems and switches modules. */
+/** Stands in for the rest of the page: picks problems. */
 function PageProbe() {
-  const { selectProblem, toggleModule } = useProblemState();
+  const { selectProblem } = useProblemState();
   return (
     <>
       <button type="button" onClick={() => selectProblem('consorcios')}>
@@ -19,9 +19,6 @@ function PageProbe() {
       </button>
       <button type="button" onClick={() => selectProblem('turnos')}>
         Elegir turnos
-      </button>
-      <button type="button" onClick={() => toggleModule('stock')}>
-        Alternar stock
       </button>
     </>
   );
@@ -206,7 +203,6 @@ describe('ContactForm: sending', () => {
     const user = userEvent.setup();
     renderForm();
     await user.click(screen.getByRole('button', { name: 'Elegir consorcios' }));
-    await user.click(screen.getByRole('button', { name: 'Alternar stock' }));
     await fillValid(user);
     await user.click(submitButton());
 
@@ -221,7 +217,6 @@ describe('ContactForm: sending', () => {
       email: 'ana@mail.com',
       mensaje: 'Necesito ordenar el stock',
       problema: 'Expensas y reclamos por todos lados',
-      modulos: 'Stock, Expensas, Reclamos, Avisos por WhatsApp',
       origen: 'mail:talleres',
       _gotcha: ''
     });
@@ -297,32 +292,18 @@ describe('ContactForm: sending', () => {
   });
 });
 
-// Spec 7.8: the modules travel only if the visitor touched one in the builder.
-describe('ContactForm: which modules travel', () => {
-  it('sends no modules when the visitor never chose a problem nor touched a module', async () => {
+describe('ContactForm: which problem travels', () => {
+  it('sends no problem when the visitor never chose one', async () => {
     const user = userEvent.setup();
     renderForm();
     await fillValid(user);
     await user.click(submitButton());
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
-    expect(sentBody(fetchMock)).toMatchObject({ problema: '', modulos: '', origen: '' });
+    expect(sentBody(fetchMock)).toMatchObject({ problema: '', origen: '' });
   });
 
-  it('sends the switched-on modules, in catalog order, once the visitor touched them', async () => {
-    const user = userEvent.setup();
-    renderForm();
-    // Off and on again: the state now lists stock last.
-    await user.click(screen.getByRole('button', { name: 'Alternar stock' }));
-    await user.click(screen.getByRole('button', { name: 'Alternar stock' }));
-    await fillValid(user);
-    await user.click(submitButton());
-
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
-    expect(sentBody(fetchMock)).toMatchObject({ problema: '', modulos: 'Stock, Ventas, Caja' });
-  });
-
-  it('sends the problem but not its suggested modules when no module was touched', async () => {
+  it('sends the chosen problem phrase and no module field', async () => {
     const user = userEvent.setup();
     renderForm();
     await user.click(screen.getByRole('button', { name: 'Elegir turnos' }));
@@ -330,21 +311,7 @@ describe('ContactForm: which modules travel', () => {
     await user.click(submitButton());
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
-    expect(sentBody(fetchMock)).toMatchObject({ problema: 'Turnos y órdenes de trabajo en papel', modulos: '' });
-  });
-
-  it('sends the chosen problem’s modules as shaped once the visitor touched one', async () => {
-    const user = userEvent.setup();
-    renderForm();
-    await user.click(screen.getByRole('button', { name: 'Elegir turnos' }));
-    await user.click(screen.getByRole('button', { name: 'Alternar stock' }));
-    await fillValid(user);
-    await user.click(submitButton());
-
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
-    expect(sentBody(fetchMock)).toMatchObject({
-      problema: 'Turnos y órdenes de trabajo en papel',
-      modulos: 'Stock, Clientes, Turnos, Órdenes de trabajo, Avisos por WhatsApp'
-    });
+    expect(sentBody(fetchMock)).toMatchObject({ problema: 'Turnos y órdenes de trabajo en papel' });
+    expect(sentBody(fetchMock)).not.toHaveProperty('modulos');
   });
 });

@@ -58,45 +58,39 @@ describe('collectContactErrors', () => {
 });
 
 describe('buildContactPayload', () => {
-  it('builds the Formspree payload with problem phrase, module labels and origin', () => {
+  it('builds the Formspree payload with problem phrase and origin', () => {
     const p = buildContactPayload(
       { nombre: 'Ana', email: 'ana@mail.com', problema: 'stock', mensaje: 'Hola, necesito ayuda' },
-      { modules: ['stock', 'caja'], origin: 'mail:talleres', gotcha: '' }
+      { origin: 'mail:talleres', gotcha: '' }
     );
     expect(p).toEqual({
       nombre: 'Ana',
       email: 'ana@mail.com',
       mensaje: 'Hola, necesito ayuda',
       problema: 'El stock nunca coincide',
-      modulos: 'Stock, Caja',
       origen: 'mail:talleres',
       _gotcha: ''
     });
     expect(
       buildContactPayload(
         { nombre: 'Ana', email: 'a@b.co', problema: 'otro', mensaje: 'xxxxxxxxxxxx' },
-        { modules: null, origin: null, gotcha: '' }
+        { origin: null, gotcha: '' }
       )
-    ).toMatchObject({ problema: 'Otro', modulos: '', origen: '' });
+    ).toMatchObject({ problema: 'Otro', origen: '' });
   });
 
   it('sends an empty problem when none was picked', () => {
-    expect(buildContactPayload(ok, { modules: null, origin: null, gotcha: '' }).problema).toBe('');
+    expect(buildContactPayload(ok, { origin: null, gotcha: '' }).problema).toBe('');
   });
 
-  it('lists module labels in catalog order, as the assembled mockup shows them', () => {
-    const p = buildContactPayload(ok, { modules: ['whatsapp', 'caja', 'stock'], origin: null, gotcha: '' });
-    expect(p.modulos).toBe('Stock, Caja, Avisos por WhatsApp');
-  });
-
-  it('sends an empty module list when every module was switched off', () => {
-    expect(buildContactPayload(ok, { modules: [], origin: null, gotcha: '' }).modulos).toBe('');
+  it('the payload has no modulos field', () => {
+    expect(buildContactPayload(ok, { origin: null, gotcha: '' })).not.toHaveProperty('modulos');
   });
 
   it('trims the typed text and passes the honeypot through', () => {
     const p = buildContactPayload(
       { nombre: '  Ana ', email: ' ana@mail.com ', problema: '', mensaje: '\nNecesito ordenar el stock  ' },
-      { modules: null, origin: null, gotcha: 'bot' }
+      { origin: null, gotcha: 'bot' }
     );
     expect(p).toMatchObject({ nombre: 'Ana', email: 'ana@mail.com', mensaje: 'Necesito ordenar el stock', _gotcha: 'bot' });
   });

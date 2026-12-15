@@ -1,5 +1,3 @@
-import type { ProblemId } from './problems';
-
 export const navItems: readonly {
   label: string;
   href: '#problemas' | '#a-medida' | '#proceso' | '#rubros';
@@ -14,17 +12,6 @@ export const socialLinks = [
   ['LinkedIn', 'https://www.linkedin.com/in/nexo-lt-8b2152410'],
   ['Instagram', 'https://www.instagram.com/nexolt.ar/']
 ] as const;
-
-export type Rubro = { id: string; label: string; problemId: ProblemId };
-
-export const rubros: readonly Rubro[] = [
-  { id: 'talleres', label: 'Talleres', problemId: 'turnos' },
-  { id: 'consorcios', label: 'Consorcios', problemId: 'consorcios' },
-  { id: 'comercios', label: 'Comercios', problemId: 'stock' },
-  { id: 'servicios', label: 'Servicios', problemId: 'repetitivo' },
-  { id: 'distribucion', label: 'Distribución', problemId: 'planillas' },
-  { id: 'asociaciones', label: 'Asociaciones y clubes', problemId: 'planillas' }
-];
 
 export const processSteps: readonly { title: string; text: string }[] = [
   { title: 'Diagnóstico', text: 'Contás cómo trabajás hoy y dónde se traba. Se revisan las planillas y los programas que ya usás, y se elige qué resolver primero.' },

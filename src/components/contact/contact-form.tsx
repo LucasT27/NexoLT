@@ -53,8 +53,7 @@ function Field({ id, label, hint, error, children }: FieldProps) {
 /**
  * The contact form. The problem select follows the problem chosen on the
  * page until the visitor picks in it. Alongside what the visitor types it
- * sends the visit context: the modules, only if the visitor touched one in
- * the builder (spec 7.8), and where they came from.
+ * sends where the visitor came from.
  *
  * Validation runs on submit, then on blur. While sending, the button stays
  * focusable but inert (aria-disabled), so the focus is not lost and a second
@@ -132,8 +131,7 @@ export function ContactForm() {
 
     sendingRef.current = true;
     setStatus('sending');
-    const modules = state.modulesTouched ? state.modules : null;
-    const ok = await sendContact(buildContactPayload(fields, { modules, origin: state.origin, gotcha }));
+    const ok = await sendContact(buildContactPayload(fields, { origin: state.origin, gotcha }));
     sendingRef.current = false;
     setStatus(ok ? 'sent' : 'error');
   }

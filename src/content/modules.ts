@@ -17,30 +17,23 @@ export type ModuleId =
 export type SystemModule = {
   id: ModuleId;
   label: string;
-  /**
-   * What the module's tile on the builder board says when the chosen
-   * problem does not suggest it (the problem's own board says more, see
-   * Problem.board). A state of the illustrative system, never a business
-   * figure: no counts of clients or sales, no percentages.
-   */
-  state: string;
 };
 
 export const modules: readonly SystemModule[] = [
-  { id: 'stock', label: 'Stock', state: 'Stock sincronizado' },
-  { id: 'ventas', label: 'Ventas', state: 'Ventas anotadas al momento' },
-  { id: 'caja', label: 'Caja', state: 'Caja cerrada' },
-  { id: 'clientes', label: 'Clientes', state: 'Una ficha por cliente' },
-  { id: 'socios', label: 'Socios', state: 'Padrón al día' },
-  { id: 'turnos', label: 'Turnos', state: 'Agenda al día' },
-  { id: 'ordenes', label: 'Órdenes de trabajo', state: 'Órdenes con historial' },
-  { id: 'expensas', label: 'Expensas', state: 'Expensas al día' },
-  { id: 'reclamos', label: 'Reclamos', state: 'Reclamos con seguimiento' },
-  { id: 'facturacion', label: 'Facturación', state: 'Comprobante emitido' },
-  { id: 'reportes', label: 'Reportes', state: 'Reporte listo' },
-  { id: 'whatsapp', label: 'Avisos por WhatsApp', state: 'Aviso enviado' },
-  { id: 'integraciones', label: 'Integraciones', state: 'Herramientas conectadas' },
-  { id: 'tienda', label: 'Tienda online', state: 'Pedido nuevo en la tienda' }
+  { id: 'stock', label: 'Stock' },
+  { id: 'ventas', label: 'Ventas' },
+  { id: 'caja', label: 'Caja' },
+  { id: 'clientes', label: 'Clientes' },
+  { id: 'socios', label: 'Socios' },
+  { id: 'turnos', label: 'Turnos' },
+  { id: 'ordenes', label: 'Órdenes de trabajo' },
+  { id: 'expensas', label: 'Expensas' },
+  { id: 'reclamos', label: 'Reclamos' },
+  { id: 'facturacion', label: 'Facturación' },
+  { id: 'reportes', label: 'Reportes' },
+  { id: 'whatsapp', label: 'Avisos por WhatsApp' },
+  { id: 'integraciones', label: 'Integraciones' },
+  { id: 'tienda', label: 'Tienda online' }
 ];
 
 export function getModule(id: ModuleId): SystemModule {

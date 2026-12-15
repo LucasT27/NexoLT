@@ -1,4 +1,4 @@
-import { getModule, type ModuleId } from './modules';
+import type { ModuleId } from './modules';
 
 export type ProblemId = 'stock' | 'planillas' | 'repetitivo' | 'online' | 'integraciones' | 'turnos' | 'consorcios';
 
@@ -13,12 +13,6 @@ export type Problem = {
   chaos: ChaosItem[];
   events: string[];
   modules: ModuleId[];
-  /**
-   * The builder board once this problem is solved: one state per suggested
-   * module, answering the chaos above ("Stock: 14 / Real: 9" becomes
-   * "Stock: 9 · sincronizado"). Illustrative system states, not results.
-   */
-  board: Partial<Record<ModuleId, string>>;
 };
 
 export const problems: readonly Problem[] = [
@@ -35,8 +29,7 @@ export const problems: readonly Problem[] = [
       { kind: 'message', text: 'Me dijeron que había' }
     ],
     events: ['Venta registrada', 'Stock −1', 'Aviso por WhatsApp', 'Caja actualizada'],
-    modules: ['stock', 'ventas', 'caja'],
-    board: { stock: 'Stock: 9 · sincronizado', ventas: 'Las 3 ventas, anotadas', caja: 'Caja cerrada, sin diferencias' }
+    modules: ['stock', 'ventas', 'caja']
   },
   {
     id: 'planillas',
@@ -51,13 +44,7 @@ export const problems: readonly Problem[] = [
       { kind: 'sheet', text: 'Dos filas para el mismo cliente' }
     ],
     events: ['Dato cargado una sola vez', 'Cliente actualizado', 'Aviso por WhatsApp', 'Reporte listo'],
-    modules: ['clientes', 'ventas', 'whatsapp', 'reportes'],
-    board: {
-      clientes: 'Una sola fila por cliente',
-      ventas: 'Lo de ayer, cargado',
-      whatsapp: 'Dato enviado sin pedirlo',
-      reportes: 'Una sola versión, sin _final_v3'
-    }
+    modules: ['clientes', 'ventas', 'whatsapp', 'reportes']
   },
   {
     id: 'repetitivo',
@@ -72,8 +59,7 @@ export const problems: readonly Problem[] = [
       { kind: 'note', text: 'Cargar la misma factura dos veces' }
     ],
     events: ['Dato recibido', 'Paso automático ejecutado', 'Comprobante emitido', 'Aviso enviado'],
-    modules: ['whatsapp', 'reportes', 'facturacion'],
-    board: { whatsapp: 'Aviso de hoy, enviado', reportes: 'Informe del lunes, listo', facturacion: 'Factura cargada una vez' }
+    modules: ['whatsapp', 'reportes', 'facturacion']
   },
   {
     id: 'online',
@@ -88,8 +74,7 @@ export const problems: readonly Problem[] = [
       { kind: 'sheet', text: 'Pedidos anotados a mano' }
     ],
     events: ['Pedido nuevo en la tienda', 'Cobro acreditado', 'Stock −1', 'Aviso al cliente'],
-    modules: ['tienda', 'ventas', 'stock'],
-    board: { tienda: 'Catálogo con precios, al día', ventas: 'Cobro acreditado, pedido anotado', stock: 'Stock sincronizado con la tienda' }
+    modules: ['tienda', 'ventas', 'stock']
   },
   {
     id: 'integraciones',
@@ -104,8 +89,7 @@ export const problems: readonly Problem[] = [
       { kind: 'sheet', text: 'Tres listados, tres totales' }
     ],
     events: ['Venta en MercadoLibre', 'Cobro en MercadoPago', 'Stock actualizado', 'Planilla al día'],
-    modules: ['integraciones', 'ventas', 'stock'],
-    board: { integraciones: 'Cada cobro figura en la planilla', ventas: 'Un listado, un total', stock: 'Stock sincronizado con MercadoLibre' }
+    modules: ['integraciones', 'ventas', 'stock']
   },
   {
     id: 'turnos',
@@ -120,13 +104,7 @@ export const problems: readonly Problem[] = [
       { kind: 'note', text: 'Dos clientes a la misma hora' }
     ],
     events: ['Turno reservado', 'Orden de trabajo abierta', 'Aviso por WhatsApp', 'Trabajo entregado'],
-    modules: ['turnos', 'ordenes', 'clientes', 'whatsapp'],
-    board: {
-      turnos: 'Un cliente por horario',
-      ordenes: 'Orden 118 · repuesto pedido',
-      clientes: 'Turno guardado en su ficha',
-      whatsapp: 'Recordatorio con la hora, enviado'
-    }
+    modules: ['turnos', 'ordenes', 'clientes', 'whatsapp']
   },
   {
     id: 'consorcios',
@@ -141,8 +119,7 @@ export const problems: readonly Problem[] = [
       { kind: 'message', text: '¿Cuánto se paga este mes?' }
     ],
     events: ['Expensa emitida', 'Reclamo registrado', 'Aviso por WhatsApp', 'Reclamo resuelto'],
-    modules: ['expensas', 'reclamos', 'whatsapp'],
-    board: { expensas: '6 unidades identificadas', reclamos: 'Luz del palier · en curso', whatsapp: 'Aviso enviado a cada unidad' }
+    modules: ['expensas', 'reclamos', 'whatsapp']
   }
 ];
 
@@ -150,12 +127,6 @@ export const heroProblemIds: readonly ProblemId[] = ['stock', 'planillas', 'repe
 
 export function isProblemId(value: unknown): value is ProblemId {
   return typeof value === 'string' && problems.some((p) => p.id === value);
-}
-
-/** What a module's tile says on the board for the chosen problem: the
- *  problem's own state for its suggested modules, the module's otherwise. */
-export function boardState(problem: Problem, moduleId: ModuleId): string {
-  return problem.board[moduleId] ?? getModule(moduleId).state;
 }
 
 export function getProblem(id: ProblemId): Problem {
