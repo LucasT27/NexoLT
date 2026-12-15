@@ -6,15 +6,18 @@ type SectionHeadingProps = {
   eyebrow: string;
   title: string;
   intro?: string;
+  /** 1 when the section is the whole page (e.g. /contacto); same look. */
+  level?: 1 | 2;
 };
 
-export function SectionHeading({ id, eyebrow, title, intro }: SectionHeadingProps) {
+export function SectionHeading({ id, eyebrow, title, intro, level = 2 }: SectionHeadingProps) {
+  const Title = level === 1 ? 'h1' : 'h2';
   return (
     <div className="section-heading">
       <div className="section-heading__row">
-        <h2 id={id} className="section-heading__title">
+        <Title id={id} className="section-heading__title">
           {title}
-        </h2>
+        </Title>
         <div className="section-heading__tag">
           <span className="mono-label">{eyebrow}</span>
         </div>

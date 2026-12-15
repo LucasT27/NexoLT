@@ -1,10 +1,11 @@
+import { ContactSection } from '@/components/contact/contact-section';
 import { CustomBuilderSection } from '@/components/custom/custom-builder-section';
 import { HeroSection } from '@/components/hero/hero-section';
 import { ProblemsSection } from '@/components/problems/problems-section';
 import { ProcessSection } from '@/components/process/process-section';
 import { RubrosSection } from '@/components/rubros/rubros-section';
 
-// Section anchors of the home, in order. Later tasks fill each one.
+// The home sections, in order.
 export default function HomePage() {
   return (
     <>
@@ -13,7 +14,7 @@ export default function HomePage() {
       <CustomBuilderSection />
       <ProcessSection />
       <RubrosSection />
-      <section id="contacto" />
+      <ContactSection />
     </>
   );
 }

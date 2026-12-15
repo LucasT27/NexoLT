@@ -2614,3 +2614,329 @@ textarea {
 .process__steps[data-armed='true'] .process__step[data-lit='false']::before {
   background: var(--line);
 }
+
+/* ------------------------------------------------------------------
+   Contact (section 06 and /contacto): the form panel, then who answers
+   and the social profiles. From 1024px the notes sit beside the form.
+   Fields are wells a shade darker than the panel; red marks a field to
+   fix, green the consultation received.
+------------------------------------------------------------------- */
+
+.contact {
+  --grid-focus: 30% 45%;
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+/* On /contacto the title is the page's h1, at the sections' h2 scale. */
+h1.section-heading__title {
+  font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3rem);
+  font-weight: 720;
+  letter-spacing: -0.022em;
+}
+
+.contact__layout {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .contact__layout {
+    grid-template-columns: minmax(0, 1fr) clamp(15rem, 24vw, 19rem);
+    column-gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+}
+
+.contact-form {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+.contact-form[data-status='sent'] {
+  border-color: rgba(52, 211, 153, 0.45);
+  border-color: color-mix(in srgb, var(--solved) 45%, var(--line));
+}
+
+.contact-form__form {
+  display: grid;
+  gap: 1.375rem;
+}
+
+.contact-form__row {
+  display: grid;
+  gap: 1.375rem;
+}
+
+@media (min-width: 640px) {
+  .contact-form__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+  }
+}
+
+.contact-field {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.contact-field__label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.contact-field__hint {
+  margin-left: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* 1rem on every control: phones do not zoom into a focused field. */
+.contact-form :is(input, select, textarea) {
+  font-size: 1rem;
+  line-height: 1.5;
+  background: var(--bg);
+}
+
+.contact-form :is(input, select, textarea):focus-visible {
+  border-color: var(--accent);
+  outline-offset: 2px;
+}
+
+.contact-form :is(input, textarea)[aria-invalid='true'] {
+  border-color: var(--problem);
+}
+
+@media (hover: hover) {
+  .contact-form :is(input, select, textarea):not([aria-invalid='true'], :focus):hover {
+    border-color: var(--muted);
+  }
+}
+
+.contact-field__select {
+  position: relative;
+}
+
+.contact-field__select select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.75rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.contact-field__select option {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* Same chevron as the FAQ rows. */
+.contact-field__select::after {
+  content: '';
+  position: absolute;
+  right: 1.125rem;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.contact-field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--problem-ink);
+}
+
+.contact-field__error svg {
+  flex: none;
+  margin-top: 0.0625rem;
+  color: var(--problem);
+}
+
+.contact-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.25rem;
+}
+
+.contact-form__submit {
+  min-width: 11.5rem;
+}
+
+.contact-form__submit[aria-disabled='true'] {
+  cursor: progress;
+}
+
+.contact-form__submit[aria-disabled='true']:active {
+  transform: none;
+}
+
+@media (max-width: 639.98px) {
+  .contact-form__submit {
+    width: 100%;
+  }
+}
+
+.contact-form__spinner {
+  animation: contact-spin 900ms linear infinite;
+}
+
+@keyframes contact-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-form__spinner {
+    animation: none;
+  }
+}
+
+/* The live region stays in place; only what it holds takes room. */
+.contact-form__status > * {
+  margin-top: 1.25rem;
+}
+
+.contact-form__status:focus {
+  outline: none;
+}
+
+.contact-form__alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid rgba(224, 113, 107, 0.5);
+  border-color: color-mix(in srgb, var(--problem) 50%, transparent);
+  border-radius: var(--radius);
+  background: var(--problem-soft);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--problem-ink);
+}
+
+.contact-form__alert svg {
+  flex: none;
+  margin-top: 0.0625rem;
+  color: var(--problem);
+}
+
+/* Received: the square node of the process steps, lit green. */
+.contact-form[data-status='sent'] .contact-form__status > * {
+  margin-top: 0;
+}
+
+.contact-form__done {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1rem;
+  row-gap: 0.25rem;
+  align-items: center;
+}
+
+.contact-form__done-icon {
+  grid-row: span 2;
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--solved);
+  border-radius: var(--radius);
+  background: var(--solved-soft);
+  color: var(--solved-ink);
+}
+
+.contact-form__done-title {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  font-weight: 650;
+  font-stretch: 110%;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.contact-form__done-text {
+  color: var(--muted);
+}
+
+.contact__aside {
+  display: grid;
+  gap: 2rem;
+  align-content: start;
+}
+
+/* Under the form on tablets: the two notes side by side. */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .contact__aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+}
+
+.contact__block {
+  display: grid;
+  gap: 0.625rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.contact__text {
+  max-width: 40ch;
+  color: var(--muted);
+}
+
+.contact__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.contact__social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  font-weight: 550;
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--line-strong);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    text-decoration-color var(--dur-fast) var(--ease-out);
+}
+
+.contact__social svg {
+  color: var(--muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .contact__social a:hover {
+    color: var(--accent-ink);
+    text-decoration-color: var(--accent);
+  }
+
+  .contact__social a:hover svg {
+    color: var(--accent);
+  }
+}

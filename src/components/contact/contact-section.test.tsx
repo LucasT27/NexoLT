@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest';
+import { render, screen, within } from '@testing-library/react';
+import { socialLinks } from '@/content/site';
+import { ProblemProvider } from '@/lib/problem-state';
+import { ContactSection } from './contact-section';
+
+function renderSection(props: Parameters<typeof ContactSection>[0] = {}) {
+  return render(
+    <ProblemProvider>
+      <ContactSection {...props} />
+    </ProblemProvider>
+  );
+}
+
+describe('ContactSection', () => {
+  it('is the #contacto landmark, named by its heading, with the form inside', () => {
+    renderSection();
+    const section = screen.getByRole('region', { name: 'Contá tu problema' });
+    expect(section).toHaveAttribute('id', 'contacto');
+    expect(within(section).getByRole('heading', { level: 2, name: 'Contá tu problema' })).toBeInTheDocument();
+    expect(within(section).getByRole('button', { name: 'Enviar consulta' })).toBeInTheDocument();
+  });
+
+  it('can carry the page title as an h1 on /contacto', () => {
+    renderSection({ titleLevel: 1 });
+    expect(screen.getByRole('heading', { level: 1, name: 'Contá tu problema' })).toBeInTheDocument();
+  });
+
+  it('links the social profiles in a new tab, saying so', () => {
+    renderSection();
+    for (const [label, href] of socialLinks) {
+      const link = screen.getByRole('link', { name: `${label} (se abre en una pestaña nueva)` });
+      expect(link).toHaveAttribute('href', href);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+  });
+
+  it('speaks to the visitor, never as "nosotros" or in first person', () => {
+    const { container } = renderSection();
+    const text = container.textContent ?? '';
+    expect(text).not.toMatch(/\b(nosotros|nuestr[oa]s?|contanos|te respondemos|podemos|yo|contame)\b/i);
+  });
+});
