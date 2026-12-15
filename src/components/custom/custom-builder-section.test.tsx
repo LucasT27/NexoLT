@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { getModule, modules, type ModuleId } from '@/content/modules';
-import { getProblem } from '@/content/problems';
+import { boardState, getProblem } from '@/content/problems';
 import { illustrativeNote } from '@/content/site';
 import { ProblemProvider, useProblemState } from '@/lib/problem-state';
 import { AssembledMockup } from './assembled-mockup';
@@ -60,12 +60,12 @@ describe('CustomBuilderSection', () => {
     await user.click(toggle('Turnos'));
     expect(toggle('Turnos')).toHaveAttribute('aria-pressed', 'true');
     expect(within(sidebar()).getByText('Turnos')).toBeInTheDocument();
-    expect(within(board()).getByText(getModule('turnos').metric.label)).toBeInTheDocument();
+    expect(within(board()).getByText(boardState(getProblem('stock'), 'turnos'))).toBeInTheDocument();
 
     await user.click(toggle('Turnos'));
     expect(toggle('Turnos')).toHaveAttribute('aria-pressed', 'false');
     await waitFor(() => expect(within(sidebar()).queryByText('Turnos')).not.toBeInTheDocument());
-    await waitFor(() => expect(within(board()).queryByText(getModule('turnos').metric.label)).not.toBeInTheDocument());
+    await waitFor(() => expect(within(board()).queryByText(boardState(getProblem('stock'), 'turnos'))).not.toBeInTheDocument());
   });
 
   it('toggles work from the keyboard', async () => {
@@ -100,6 +100,8 @@ describe('CustomBuilderSection', () => {
     expect(toggle('Stock')).toHaveAttribute('aria-pressed', 'false');
     expect(toggle('Turnos')).toHaveAttribute('aria-pressed', 'false');
     await waitFor(() => expect(sidebarLabels()).toEqual(getProblem('consorcios').modules.map(label)));
+    // The board now answers the consorcio chaos.
+    await waitFor(() => expect(within(board()).getByText('6 unidades identificadas')).toBeInTheDocument());
   });
 
   it('after switching everything off, picking a problem brings its suggestions back', async () => {
@@ -147,7 +149,7 @@ describe('CustomBuilderSection with reduced motion', () => {
   it('tiles appear whole and leave at once, with no layout animation', async () => {
     const user = userEvent.setup();
     renderSection();
-    const tileOf = (id: ModuleId) => within(board()).queryByText(getModule(id).metric.label)?.closest('li') ?? null;
+    const tileOf = (id: ModuleId) => within(board()).queryByText(boardState(getProblem('stock'), id))?.closest('li') ?? null;
 
     await user.click(toggle('Turnos'));
     const tile = tileOf('turnos');
@@ -162,22 +164,22 @@ describe('CustomBuilderSection with reduced motion', () => {
 });
 
 describe('AssembledMockup', () => {
-  it('lists the modules in catalog order with a tile showing each metric', () => {
-    render(<AssembledMockup moduleIds={['whatsapp', 'stock', 'turnos']} />);
+  it('lists the modules in catalog order with a tile showing each state for the chosen problem', () => {
+    render(<AssembledMockup problemId="stock" moduleIds={['whatsapp', 'stock', 'turnos']} />);
     expect(sidebarLabels()).toEqual(['Stock', 'Turnos', 'Avisos por WhatsApp']);
 
     const tiles = within(board()).getAllByRole('listitem');
     expect(tiles).toHaveLength(3);
-    (['stock', 'turnos', 'whatsapp'] as const).forEach((id, index) => {
-      const { metric } = getModule(id);
-      expect(within(tiles[index]).getByText(metric.label)).toBeInTheDocument();
-      expect(within(tiles[index]).getByText(metric.value)).toBeInTheDocument();
-    });
+    // Stock answers the problem's chaos; the others are not part of it and show their own state.
+    expect(within(tiles[0]).getByText('Stock: 9 · sincronizado')).toBeInTheDocument();
+    expect(within(tiles[1]).getByText(getModule('turnos').state)).toBeInTheDocument();
+    expect(within(tiles[2]).getByText(getModule('whatsapp').state)).toBeInTheDocument();
+    tiles.forEach((tile, index) => expect(tile).toHaveTextContent(label((['stock', 'turnos', 'whatsapp'] as const)[index])));
     expect(within(mockup()).getByText(illustrativeNote)).toBeInTheDocument();
   });
 
   it('shows the empty state with no modules', () => {
-    render(<AssembledMockup moduleIds={[]} />);
+    render(<AssembledMockup problemId="stock" moduleIds={[]} />);
     expect(within(mockup()).getByText(EMPTY_TEXT)).toBeInTheDocument();
     expect(within(mockup()).queryByRole('list', { name: 'Tablero' })).not.toBeInTheDocument();
     expect(within(mockup()).getByText(illustrativeNote)).toBeInTheDocument();

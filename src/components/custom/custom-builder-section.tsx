@@ -43,7 +43,7 @@ export function CustomBuilderSection() {
             </p>
           </div>
           <div className="builder__stage">
-            <AssembledMockup id={mockupId} moduleIds={state.modules} />
+            <AssembledMockup id={mockupId} problemId={problem.id} moduleIds={state.modules} />
             <div className="builder__cta">
               <p className="builder__cta-text">Esto es un ejemplo. El tuyo se diseña con vos.</p>
               <a className="btn btn--primary" href="#contacto">

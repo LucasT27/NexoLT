@@ -5,10 +5,13 @@ import { AnimatePresence, motion, useIsPresent, type Transition } from 'framer-m
 import { Plus } from 'lucide-react';
 import { MODULE_ICONS } from '@/components/modules/module-icons';
 import { modules, type ModuleId, type SystemModule } from '@/content/modules';
+import { boardState, getProblem, type ProblemId } from '@/content/problems';
 import { illustrativeNote } from '@/content/site';
 import { useMotionAllowed } from '@/lib/use-motion-allowed';
 
 export type AssembledMockupProps = {
+  /** The chosen problem: the board says how its chaos looks once solved. */
+  problemId: ProblemId;
   moduleIds: ModuleId[];
   /** Id of the figure, so the toggles can point at it. */
   id?: string;
@@ -57,8 +60,8 @@ function MenuItem({ module, animated, active, ref }: PieceProps & { active: bool
   );
 }
 
-/** A module's tile on the board: its fictitious metric from the catalog. */
-function Tile({ module, animated, ref }: PieceProps) {
+/** A module's tile on the board: its state in the illustrative system. */
+function Tile({ module, state, animated, ref }: PieceProps & { state: string }) {
   const isPresent = useIsPresent();
   const Icon = MODULE_ICONS[module.id];
   return (
@@ -76,8 +79,7 @@ function Tile({ module, animated, ref }: PieceProps) {
         <Icon size={14} strokeWidth={1.75} aria-hidden="true" />
         {module.label}
       </span>
-      <span className="tile__value">{module.metric.value}</span>
-      <span className="tile__label">{module.metric.label}</span>
+      <span className="tile__state">{state}</span>
     </motion.li>
   );
 }
@@ -107,13 +109,15 @@ function countLabel(count: number): string {
 
 /**
  * Fictitious, generic app assembled from the modules that are on: their
- * labels in the sidebar (catalog order) and a tile per module on the board.
+ * labels in the sidebar (catalog order) and a tile per module on the board,
+ * saying what that module shows once the chosen problem is solved.
  * With none on, the board invites the visitor to switch one on. Below 768px
  * it sits in a phone frame, like the simulator. It always carries the
  * illustrative note.
  */
-export function AssembledMockup({ moduleIds, id }: AssembledMockupProps) {
+export function AssembledMockup({ problemId, moduleIds, id }: AssembledMockupProps) {
   const animated = useMotionAllowed();
+  const problem = getProblem(problemId);
   const menuId = useId();
   const boardId = useId();
   const on = modules.filter((module) => moduleIds.includes(module.id));
@@ -161,7 +165,7 @@ export function AssembledMockup({ moduleIds, id }: AssembledMockupProps) {
                   <ul className="tiles" aria-labelledby={boardId} aria-hidden={empty || undefined}>
                     <AnimatePresence initial={false} mode="popLayout">
                       {on.map((module) => (
-                        <Tile key={module.id} module={module} animated={animated} />
+                        <Tile key={module.id} module={module} state={boardState(problem, module.id)} animated={animated} />
                       ))}
                       {/* An open slot after the last tile: the board always
                           has room for one more module. */}

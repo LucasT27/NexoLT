@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { problems, heroProblemIds, isProblemId, getProblem } from './problems';
-import { modules } from './modules';
+import { problems, heroProblemIds, isProblemId, getProblem, boardState } from './problems';
+import { getModule, modules } from './modules';
 import { faqs, rubros, navItems, processSteps } from './site';
 
 describe('content catalogs', () => {
@@ -20,6 +20,31 @@ describe('content catalogs', () => {
       expect(p.chaos.length).toBeGreaterThanOrEqual(3);
       expect(p.events.length).toBeGreaterThanOrEqual(3);
     }
+  });
+  it('every problem gives each of its suggested modules a board state, and only those', () => {
+    for (const p of problems) {
+      expect(Object.keys(p.board).sort()).toEqual([...p.modules].sort());
+      for (const state of Object.values(p.board)) expect(state?.trim()).toBeTruthy();
+    }
+  });
+  it('board states read as states of the illustrative system, not business figures', () => {
+    const states = [...modules.map((m) => m.state), ...problems.flatMap((p) => Object.values(p.board))];
+    for (const state of states) {
+      expect(state).not.toMatch(/%/);
+      // A bare number is a metric; a state says what happened to something.
+      expect(state).not.toMatch(/^[\d.,\s]+$/);
+      expect(state).toMatch(/[a-záéíóúñ]/i);
+    }
+  });
+  it('the board answers the chaos of the chosen problem', () => {
+    expect(getProblem('stock').chaos).toContainEqual({ kind: 'sheet', text: 'Stock: 14 / Real: 9' });
+    expect(boardState(getProblem('stock'), 'stock')).toBe('Stock: 9 · sincronizado');
+    expect(getProblem('turnos').chaos).toContainEqual({ kind: 'sheet', text: 'Orden 118: falta el repuesto' });
+    expect(boardState(getProblem('turnos'), 'ordenes')).toBe('Orden 118 · repuesto pedido');
+  });
+  it('a module the problem does not suggest shows its own state', () => {
+    expect(getProblem('stock').modules).not.toContain('turnos');
+    expect(boardState(getProblem('stock'), 'turnos')).toBe(getModule('turnos').state);
   });
   it('consorcios and integraciones use their own modules', () => {
     expect(getProblem('consorcios').modules).toEqual(expect.arrayContaining(['expensas', 'reclamos']));
