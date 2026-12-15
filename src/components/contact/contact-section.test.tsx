@@ -15,15 +15,15 @@ function renderSection(props: Parameters<typeof ContactSection>[0] = {}) {
 describe('ContactSection', () => {
   it('is the #contacto landmark, named by its heading, with the form inside', () => {
     renderSection();
-    const section = screen.getByRole('region', { name: 'Contá tu problema' });
+    const section = screen.getByRole('region', { name: 'Contá qué se traba en tu negocio' });
     expect(section).toHaveAttribute('id', 'contacto');
-    expect(within(section).getByRole('heading', { level: 2, name: 'Contá tu problema' })).toBeInTheDocument();
+    expect(within(section).getByRole('heading', { level: 2, name: 'Contá qué se traba en tu negocio' })).toBeInTheDocument();
     expect(within(section).getByRole('button', { name: 'Enviar consulta' })).toBeInTheDocument();
   });
 
   it('can carry the page title as an h1 on /contacto', () => {
     renderSection({ titleLevel: 1 });
-    expect(screen.getByRole('heading', { level: 1, name: 'Contá tu problema' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Contá qué se traba en tu negocio' })).toBeInTheDocument();
   });
 
   it('links the social profiles in a new tab, saying so', () => {

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { problems, heroProblemIds, isProblemId, getProblem } from './problems';
 import { modules } from './modules';
-import { rubros, navItems, processSteps } from './site';
+import { faqs, rubros, navItems, processSteps } from './site';
 
 describe('content catalogs', () => {
   it('has the seven spec problems in order', () => {
@@ -39,5 +39,13 @@ describe('content catalogs', () => {
     expect(navItems.map((n) => n.label)).toEqual(['Problemas', 'A medida', 'Proceso', 'Rubros']);
     expect(navItems.map((n) => n.href)).toEqual(['#problemas', '#a-medida', '#proceso', '#rubros']);
     expect(processSteps.map((s) => s.title)).toEqual(['Diagnóstico', 'Diseño', 'Desarrollo', 'Acompañamiento']);
+  });
+  it('FAQ answers never open with a bare "Sí."', () => {
+    for (const [, answer] of faqs) expect(answer).not.toMatch(/^Sí\./);
+  });
+  it('process and FAQ copy speak to the visitor, with no first person and no stock phrases', () => {
+    const copy = JSON.stringify({ processSteps, faqs });
+    expect(copy).not.toMatch(/\b(nosotros|nuestr[oa]s?|podemos|hacemos)\b/i);
+    expect(copy).not.toMatch(/potenci|soluciones integrales|transformación digital/i);
   });
 });

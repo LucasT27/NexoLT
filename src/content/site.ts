@@ -27,17 +27,17 @@ export const rubros: readonly Rubro[] = [
 ];
 
 export const processSteps: readonly { title: string; text: string }[] = [
-  { title: 'Diagnóstico', text: 'Contá cómo trabajás hoy y dónde se traba. Se revisan las herramientas que ya usás y se define qué conviene resolver primero.' },
-  { title: 'Diseño', text: 'Ves cómo va a funcionar antes de construirlo: pantallas, pasos y avisos pensados para tu manera de trabajar.' },
-  { title: 'Desarrollo', text: 'Se construye por etapas, con entregas que podés probar y ajustar sobre la marcha.' },
-  { title: 'Acompañamiento', text: 'Después de la puesta en marcha, el sistema se ajusta y crece con lo que tu negocio necesite.' }
+  { title: 'Diagnóstico', text: 'Contás cómo trabajás hoy y dónde se traba. Se revisan las planillas y los programas que ya usás, y se elige qué resolver primero.' },
+  { title: 'Diseño', text: 'Antes de construir nada, ves cómo van a ser las pantallas y los avisos, pensados para tu manera de trabajar.' },
+  { title: 'Desarrollo', text: 'Se construye por etapas. Cada entrega la probás y se ajusta sobre la marcha.' },
+  { title: 'Acompañamiento', text: 'Con el sistema ya en uso, se sigue ajustando y se le suman módulos cuando tu negocio los necesita.' }
 ];
 
 export const faqs: readonly [string, string][] = [
-  ['¿Sirve para cualquier rubro?', 'Sí. El alcance se adapta al rubro, al tamaño del equipo y a la forma en que ya trabajás. No hace falta ser una empresa grande.'],
-  ['¿Se puede conectar con las herramientas que ya uso?', 'Sí. Primero se revisan las APIs, exportaciones o alternativas disponibles y después se define el camino más estable.'],
-  ['¿Es una web o un sistema completo?', 'Puede ser cualquiera de las dos, o una combinación: una web comercial, una plataforma interna o ambas conectadas.'],
-  ['¿Cómo empieza un proyecto?', 'Con un mensaje contando qué te pasa. A partir de ahí se hace un relevamiento y se arma una propuesta de alcance. No hace falta tener todo definido.']
+  ['¿Sirve para mi rubro?', 'Depende de lo que se traba en tu negocio, y eso se ve cuando contás tu caso. El alcance se adapta al tamaño del equipo y a cómo trabajás hoy. No hace falta ser una empresa grande.'],
+  ['¿Se puede conectar con las herramientas que ya uso?', 'Se puede, y el cómo depende de cada herramienta: primero se revisa si deja conectarse directo o exportar los datos, y después se elige el camino más estable.'],
+  ['¿Es una web o un sistema completo?', 'Puede ser una web para vender, un sistema interno para el día a día o las dos cosas conectadas.'],
+  ['¿Cómo empieza un proyecto?', 'Con un mensaje contando qué te pasa. Después se mira en detalle cómo trabajás y se arma una propuesta con lo que entra y lo que no. No hace falta tener todo definido.']
 ];
 
 /**

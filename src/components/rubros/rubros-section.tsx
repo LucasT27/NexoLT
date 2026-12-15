@@ -20,8 +20,8 @@ export function RubrosSection() {
       <div className="shell">
         <SectionHeading
           id="rubros-title"
-          title="Pensado para tu rubro"
-          intro="Cada negocio arranca por un lugar distinto. Elegí el tuyo y mirá un problema típico."
+          title="Elegí tu rubro"
+          intro="Cada uno lleva a un problema típico, antes y con sistema."
         />
         <ul className="rubros__list">
           {rubros.map((rubro) => (

@@ -19,8 +19,8 @@ export function ContactSection({ titleLevel = 2 }: ContactSectionProps) {
         <SectionHeading
           id="contacto-title"
           level={titleLevel}
-          title="Contá tu problema"
-          intro="Escribí cómo trabajás hoy y qué se traba. No hace falta tener todo definido."
+          title="Contá qué se traba en tu negocio"
+          intro="Alcanza con contar cómo trabajás hoy: no hace falta tener todo definido. La respuesta llega a tu email."
         />
         <div className="contact__layout">
           <ContactForm />

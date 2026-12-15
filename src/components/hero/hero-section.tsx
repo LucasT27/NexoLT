@@ -22,8 +22,7 @@ export function HeroSection() {
             </span>
           </h1>
           <p className="hero__intro">
-            Sistemas de gestión, automatizaciones, integraciones y webs diseñados para cómo trabaja tu negocio y
-            conectados con lo que ya usás. Nada enlatado.
+            Se arma según cómo trabajás y se conecta con lo que ya usás, como WhatsApp o MercadoLibre. Nada enlatado.
           </p>
           <div className="hero__actions">
             <a className="btn btn--primary" href="#contacto">

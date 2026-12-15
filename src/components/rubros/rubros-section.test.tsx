@@ -41,7 +41,8 @@ describe('RubrosSection', () => {
 
   it('offers a typical problem per rubro, with no claim about how often it happens', () => {
     const { container } = renderSection();
-    expect(screen.getByText(/Elegí el tuyo y mirá un problema típico\./)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Elegí tu rubro' })).toBeInTheDocument();
+    expect(screen.getByText('Cada uno lleva a un problema típico, antes y con sistema.')).toBeInTheDocument();
     for (const rubro of rubros) {
       const link = screen.getByRole('link', { name: new RegExp(rubro.label) });
       expect(link).toHaveTextContent(`«${getProblem(rubro.problemId).phrase}»`);

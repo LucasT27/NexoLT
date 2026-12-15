@@ -9,12 +9,12 @@ export function ProcessSection() {
       <div className="shell">
         <SectionHeading
           id="proceso-title"
-          title="Cómo es el proceso"
-          intro="Cuatro pasos. En cada uno ves qué se hace y qué viene después."
+          title="Así se pasa de las planillas a tu sistema"
+          intro="En cada paso sabés qué se está haciendo y qué viene después."
         />
         <ProcessSteps />
         <div className="process__faq">
-          <h3 className="process__faq-title">Preguntas frecuentes</h3>
+          <h3 className="process__faq-title">Dudas antes de escribir</h3>
           <div className="process__faq-list">
             {faqs.map(([question, answer]) => (
               <details key={question} className="faq">
