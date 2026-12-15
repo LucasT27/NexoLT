@@ -239,3 +239,78 @@ Texto: 4,5:1. Controles, bordes de campos, marcadores y anillo de foco: 3:1. Los
 - No se corrió `npm run build`: la tarjeta social leyendo `public/brand/` en el build de Netlify queda para el primer deploy (en desarrollo y en los tests funciona).
 - El tema de Tailwind sigue extendiendo (no reemplazando) la paleta por defecto; reemplazarlo es la fila 12 del informe, junto con el DESIGN.md.
 - Coral y verde siguen siendo un par rojo/verde para personas con deuteranopía; como antes, el significado no depende solo del color (rótulos "Entra" / "Sale", línea cortada contra línea continua, tilde en los resultados).
+
+## Sitio con estructura de portafolio (2026-12-15)
+
+Spec: `docs/superpowers/specs/2026-12-15-sitio-sdt-estructura-osole-design.md`. Plan: `docs/superpowers/plans/2026-12-15-sitio-sdt-estructura-osole.md`. El sitio pasa a tener la estructura de un estudio de software con trabajo real: servicios, portafolio de proyectos en marcos de compu y celular, el simulador de problemas, proceso, logos de clientes y contacto, más una página por solución.
+
+### Qué salió y por qué
+
+| Qué salió | Por qué |
+|---|---|
+| Escena 3D del hero (`three`, `@react-three/fiber`, `@react-three/drei` y `@types/three` desinstalados; `flow-scene-3d.tsx`, `hero-visual.tsx` y `src/lib/capability.ts` borrados) | El portafolio ocupa su lugar como prueba, y el 3D pesaba (unos 253 kB) solo para computadoras. El hero conserva el diagrama 2D (`FlowDiagram2D`). |
+| Configurador de módulos ("armado a medida", `src/components/custom/`, ancla `#a-medida`) | Repetía la idea del simulador y alargaba la página en el celular. `modules.ts` se queda: las páginas de solución usan sus módulos como ejemplos de "qué se construye". Salen `state` y `board`/`boardState()` de `problems.ts`. |
+| Sección de rubros (`src/components/rubros/`, `rubros` en `site.ts`, ancla `#rubros`) | Distribución y Asociaciones compartían problema y la sección repetía el simulador. Los mails por rubro siguen entrando por `/?problema=<id>`. |
+
+### Estructura nueva
+
+- Contenido: `src/content/solutions.ts` (cuatro soluciones), `src/content/projects.ts` (`Project`, `Screenshot`, `projects = []`, `published`, `featured`) y `src/content/clients.ts` (`clients = []`, `published`). En `src/content/site.ts`, `whatsappNumber = ''` y `whatsappHref`.
+- Componentes: `src/components/portfolio/` (marcos de navegador y de celular, pantalla con recorrido, vitrina y sección), `src/components/services/`, `src/components/clients/`, `src/components/solutions/` (página de solución y `SolutionEntry`) y el bloque de WhatsApp dentro de la sección de contacto.
+- Orden de la home: hero (`#inicio`), servicios (`#servicios`), portafolio (`#proyectos`, solo con proyectos publicados), simulador (`#problemas`), proceso y FAQ (`#proceso`), logos (`#clientes`, solo con clientes publicados) y contacto (`#contacto`).
+- Rutas: `/`, `/contacto` y `/soluciones/[slug]` (cuatro páginas estáticas, cada una con su `opengraph-image`). Redirecciones permanentes en `next.config.ts`: `/soluciones` → `/#servicios`, `/integraciones` → `/soluciones/integraciones`, `/rubros` → `/#problemas`, `/implementacion` → `/#proceso`, `/proyectos` → `/#proyectos`.
+- Estado compartido: `ProblemState` pasa a `{ problemId, problemChosen, origin, problemFromPage, originFromPage }`. Cada página de solución fija su problema y su origen con la acción `pageEntry`; los parámetros de la URL y lo que eligió el visitante ganan siempre.
+- Encabezado y pie: "Proyectos" aparece solo con un proyecto publicado; el pie suma el grupo "Servicios".
+
+### Decisiones de la revisión previa
+
+Un revisor leyó el diseño y planteó siete dudas que no necesitaban al dueño. Se resolvieron como decisiones de Claude; el dueño puede corregirlas.
+
+1. **Sin proyectos publicados** (lo más probable en el primer deploy): "Proyectos" aparece en la navegación (encabezado y pie) solo si hay al menos uno publicado. La redirección `/proyectos` → `/#proyectos` queda fija; si el ancla no existe, el navegador cae arriba de la portada, sin error.
+2. **Problemas → soluciones:** `stock`, `planillas`, `turnos` y `consorcios` van a `sistemas-de-gestion`; `integraciones` a `integraciones`; `online` a `webs-y-tiendas`; `repetitivo` a `automatizaciones`. El contacto de cada página lleva `origen=<slug>` y preselecciona el problema solo cuando la solución tiene uno solo (`integraciones`, `webs-y-tiendas` y `automatizaciones`); `sistemas-de-gestion` no preselecciona nada.
+3. **Mails fríos por rubro:** siguen llevando a `/?problema=<id>`. No hay páginas por rubro.
+4. **`modules.ts` se queda:** las páginas de solución usan sus módulos como ejemplos de "qué se construye".
+5. **PRODUCT.md:** los proyectos y logos reales se muestran con el OK de cada cliente (reemplaza las dos líneas que lo prohibían). Siguen prohibidas las cifras, testimonios y casos inventados.
+6. **Página de solución sin proyectos de su tipo:** se publica igual, sin el bloque de proyectos. No hay mensajes del tipo "próximamente".
+7. **Sin página `/soluciones`:** la redirección va a `/#servicios`. Cada página de solución linkea a las otras tres y a `/#servicios`.
+
+Decisión adicional: los botones de problemas del hero siguen ocultos por debajo de 768 px (decisión anterior del dueño, hecha cuando el simulador venía enseguida del hero). Ahora entre el hero y el simulador están los servicios, así que conviene revisar si en el celular esos botones deberían volver.
+
+### Textos nuevos para que el dueño revise
+
+Todos armados con contenido existente y sin promesas nuevas.
+
+- Las cuatro introducciones de las soluciones (`src/content/solutions.ts`):
+  - Sistemas de gestión: "Stock, ventas, caja, turnos o expensas en un solo sistema, armado según cómo trabaja tu negocio."
+  - Integraciones: "Las herramientas que ya usás, como MercadoLibre, MercadoPago y tus planillas, pasándose los datos solas."
+  - Webs y tiendas: "Una web para que te encuentren y una tienda para vender online, que se puede conectar con tu stock y tus cobros."
+  - Automatizaciones: "Los pasos que hoy repetís a mano, como avisos, reportes o comprobantes, los hace el sistema."
+- Títulos y rótulos: "Qué se puede resolver" (servicios), "Proyectos" (título del portafolio), "Trabajos entregados, con el permiso de cada cliente." (bajada del portafolio), "Elegí un proyecto" (rótulo del selector), "Con quiénes se trabajó" (logos), "Lo que se suele trabar", "Qué se construye", "Proyectos de <solución en minúscula>" (título del portafolio en cada página de solución), "Otras soluciones", "Ver todos los servicios", el rótulo "WhatsApp" y el botón "Escribir por WhatsApp".
+- Nombres accesibles: el enlace "Visitar" y cada pantalla se anuncian a los lectores de pantalla como "Captura de <nombre> en compu" y "Captura de <nombre> en celular".
+
+### Cómo agregar un proyecto
+
+1. Agregar un registro a `projects` en `src/content/projects.ts`, con estos campos:
+   - `slug`: identificador en minúsculas y sin espacios; es también el nombre de la carpeta de las capturas.
+   - `name` y `rubro`.
+   - `url`: la dirección pública. Se omite en los sistemas internos; sin `url` no hay enlace "Visitar" y la barra de direcciones del marco muestra el nombre del proyecto.
+   - `summary`: qué se hizo, en voz impersonal y sin promesas.
+   - `tags`: etiquetas cortas.
+   - `solutions`: una o más de `sistemas-de-gestion`, `integraciones`, `webs-y-tiendas`, `automatizaciones`; con eso aparece en la página de cada solución.
+   - `screenshots`: `{ desktop, mobile }`, cada una con `src`, `width` y `height` reales de la imagen.
+   - `featured`: opcional; el destacado sale en el hero. Si ninguno lo tiene, sale el primero publicado.
+   - `published`: `true` solo con el OK del cliente.
+2. Capturas de página completa, una a 1440 px de ancho (compu) y otra a 390 px (celular), en `public/projects/<slug>/` (por ejemplo `desktop.webp` y `mobile.webp`). Las imágenes largas se recorren dentro del marco, así que van enteras. Se cargan en diferido con `next/image`; ninguna es prioritaria.
+3. Los sistemas internos se capturan con datos de prueba, nunca con datos reales de los clientes del cliente.
+4. `published: true` solo cuando el cliente dio el OK. Con `published: false` el proyecto no se muestra en ningún lado.
+5. Probar con `npm test`, `npx tsc --noEmit` y `npm run build`, y mirar la home en 1440 y 390 px.
+
+### Cómo agregar clientes y el número de WhatsApp
+
+- **Clientes:** agregar un registro a `clients` en `src/content/clients.ts` con `name`, `logo` (`src`, `width` y `height`) y `published`. Los logos van en `public/clients/`. Se muestran atenuados y en escala de grises sobre el azul marino, así que hacen falta versiones claras o con fondo transparente para que se lean. `published: true` solo con el OK del cliente. Sin clientes publicados no hay sección ni ancla `#clientes`.
+- **WhatsApp:** completar `whatsappNumber` en `src/content/site.ts` (con código de país, por ejemplo solo dígitos; `whatsappHref` descarta todo lo que no es dígito y necesita al menos 8). Con número aparece el bloque "WhatsApp" en el contacto de la home y de `/contacto`; sin número no aparece nada.
+
+### Pendientes de esta tarea
+
+- El dueño aporta: qué proyectos van (con el OK de cada cliente) y sus capturas, los logos con permiso y el número de WhatsApp. Hasta entonces el sitio sale sin portafolio, sin logos y sin WhatsApp.
+- Revisar los textos nuevos listados arriba.
+- Decidir si los botones de problemas del hero vuelven en el celular (ver arriba).

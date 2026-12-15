@@ -4,7 +4,7 @@ Sitio de SDT para conseguir clientes de soluciones IT a medida: sistemas de gest
 
 URL pública: <https://nexolt.netlify.app/> (el dominio todavía lleva el nombre anterior; cambiarlo es una decisión aparte).
 
-La home es un "Centro de control" en el azul marino del logo: el visitante elige su problema, ve cómo se resolvería, arma su propio sistema y escribe con el problema ya cargado. Contexto de producto en [PRODUCT.md](PRODUCT.md); diseño aprobado en [docs/superpowers/specs/2026-12-14-home-centro-control-design.md](docs/superpowers/specs/2026-12-14-home-centro-control-design.md).
+La home es un "Centro de control" en el azul marino del logo: el visitante ve los servicios y los proyectos publicados, elige su problema, ve cómo se resolvería y escribe con el problema ya cargado. Cada solución tiene además su propia página. Contexto de producto en [PRODUCT.md](PRODUCT.md); diseño base en [docs/superpowers/specs/2026-12-14-home-centro-control-design.md](docs/superpowers/specs/2026-12-14-home-centro-control-design.md) y estructura actual (servicios, soluciones y portafolio) en [docs/superpowers/specs/2026-12-15-sitio-sdt-estructura-osole-design.md](docs/superpowers/specs/2026-12-15-sitio-sdt-estructura-osole-design.md).
 
 ## Flujo de trabajo obligatorio
 
@@ -24,25 +24,25 @@ Cada tarea cerrada deja un reporte numerado en `docs/`.
 | Lenguaje | TypeScript 5 |
 | Estilos | Tailwind CSS 3 (sin preflight) + `src/app/globals.css` con los tokens y estilos del sitio |
 | Animación | framer-motion 12 (respeta `prefers-reduced-motion`) |
-| Escena 3D del hero | three 0.182 + @react-three/fiber 9 + @react-three/drei (solo `Line`), cargada a demanda |
 | Íconos | lucide-react |
 | Tipografías | `next/font/google`: Archivo (variable, eje `wdth`) para títulos y texto, JetBrains Mono para etiquetas técnicas |
-| Imagen social | `next/og` (`src/app/opengraph-image.tsx`, generada en el build; baja Archivo de Google Fonts y, si no hay red, usa la fuente por defecto) |
+| Imagen social | `next/og` (`src/app/opengraph-image.tsx` y la de cada solución, generadas en el build; baja Archivo de Google Fonts y, si no hay red, usa la fuente por defecto) |
 | Formulario | Formspree (envío desde el cliente, sin backend propio) |
 | Tests | Vitest 5 + Testing Library + jsdom |
 | Hosting | Netlify + `@netlify/plugin-nextjs` |
 
 No hay base de datos, API propia, analítica ni cookies.
 
-`three` está fijado por debajo de 0.183: desde esa versión avisa que `THREE.Clock` está deprecado y @react-three/fiber 9.8 todavía lo usa.
+El sitio no usa ninguna librería 3D: el hero dibuja el diagrama 2D (SVG).
 
 ## Rutas
 
 | Ruta | Qué es |
 |------|--------|
-| `/` | Home: 01 hero (`#inicio`), 02 simulador de problemas (`#problemas`), 03 armado a medida (`#a-medida`), 04 proceso (`#proceso`), 05 rubros (`#rubros`), 06 contacto (`#contacto`) |
+| `/` | Home: hero (`#inicio`), servicios (`#servicios`), proyectos (`#proyectos`, solo con proyectos publicados), simulador de problemas (`#problemas`), proceso y preguntas frecuentes (`#proceso`), logos de clientes (`#clientes`, solo con clientes publicados) y contacto (`#contacto`) |
 | `/contacto` | El formulario de contacto como página propia |
-| `/opengraph-image`, `/contacto/opengraph-image` | Imagen social 1200×630, generada en el build (Next la enlaza sola como `og:image` y `twitter:image`) |
+| `/soluciones/[slug]` | Una página por solución (`sistemas-de-gestion`, `integraciones`, `webs-y-tiendas`, `automatizaciones`), estáticas |
+| `/opengraph-image`, `/contacto/opengraph-image`, `/soluciones/[slug]/opengraph-image` | Imagen social 1200×630, generada en el build (Next la enlaza sola como `og:image` y `twitter:image`) |
 | `/icon.svg` | Favicon |
 
 Parámetros de entrada (para los links de los mails por rubro):
@@ -54,11 +54,11 @@ Las rutas del sitio anterior redirigen de forma permanente (308, en `next.config
 
 | Ruta vieja | Destino |
 |------|--------|
-| `/soluciones` | `/#problemas` |
-| `/integraciones` | `/#problemas` |
-| `/rubros` | `/#rubros` |
+| `/soluciones` | `/#servicios` |
+| `/integraciones` | `/soluciones/integraciones` |
+| `/rubros` | `/#problemas` |
 | `/implementacion` | `/#proceso` |
-| `/proyectos` | `/` |
+| `/proyectos` | `/#proyectos` |
 
 ## Estructura
 
@@ -72,31 +72,36 @@ Las rutas del sitio anterior redirigen de forma permanente (308, en `next.config
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx         # Fuentes, metadata SEO/OG, header, footer y estado compartido
-│   │   ├── page.tsx           # Home: las seis secciones en orden
+│   │   ├── page.tsx           # Home: las secciones en orden (portafolio y logos solo con datos publicados)
 │   │   ├── contacto/          # Página de contacto (con su propia imagen social, la misma tarjeta)
+│   │   ├── soluciones/[slug]/ # Página de cada solución y su imagen social
 │   │   ├── opengraph-image.tsx # Imagen social: logo, titular y slogan
 │   │   ├── icon.svg           # Favicon: la D del logo sobre azul marino
 │   │   └── globals.css        # Tokens (colores del logo, con significado fijo) y estilos de cada sección
 │   ├── content/               # Textos del sitio, tipados
 │   │   ├── problems.ts        # Catálogo de problemas: frase, caos, resultados, módulos, eventos
-│   │   ├── modules.ts         # Módulos que se prenden y apagan en "Armalo a tu manera"
-│   │   └── site.ts            # Navegación, redes, rubros, pasos del proceso, FAQs, slogan
+│   │   ├── modules.ts         # Módulos que las páginas de solución usan como ejemplos de "qué se construye"
+│   │   ├── solutions.ts       # Las cuatro soluciones: textos, problemas que cubren y contacto
+│   │   ├── projects.ts        # Proyectos del portafolio (sale vacío; `published` con el OK del cliente)
+│   │   ├── clients.ts         # Logos de clientes (sale vacío; `published` con el OK del cliente)
+│   │   └── site.ts            # Navegación, redes, WhatsApp, pasos del proceso, FAQs, slogan
 │   ├── lib/                   # Lógica pura, con tests
-│   │   ├── problem-state.tsx  # ProblemProvider: problema elegido, módulos y origen
+│   │   ├── problem-state.tsx  # ProblemProvider: problema elegido y origen (también el que fija cada página de solución)
 │   │   ├── url-params.ts      # Lectura de ?problema= / ?origen= / utm_*
-│   │   ├── capability.ts      # Decide si el equipo puede cargar el 3D
 │   │   ├── use-motion-allowed.ts
 │   │   ├── contact.ts         # Validación, armado del envío y endpoint de Formspree
-│   │   ├── palette.ts         # Copia de los colores para el 3D, la imagen social y el color del navegador (test: igual a globals.css)
+│   │   ├── palette.ts         # Copia de los colores para la imagen social y el color del navegador (test: igual a globals.css)
 │   │   └── metadata.ts        # Campos Open Graph compartidos
 │   └── components/
 │       ├── site/              # Header, footer, logo, encabezado de sección
-│       ├── hero/              # 01: chips, diagrama 2D permanente y escena 3D a demanda
-│       ├── problems/          # 02: lista de problemas y maqueta Antes / Con sistema
-│       ├── custom/            # 03: interruptores de módulos y maqueta armada en vivo
-│       ├── process/           # 04: pasos y preguntas frecuentes
-│       ├── rubros/            # 05: rubros que eligen su problema típico
-│       ├── contact/           # 06: sección y formulario de contacto
+│       ├── hero/              # Hero: chips, diagrama 2D y proyecto destacado en marcos (si hay uno publicado)
+│       ├── services/          # Servicios: las cuatro soluciones
+│       ├── portfolio/         # Proyectos: marcos de compu y celular, pantalla con recorrido, vitrina y sección
+│       ├── problems/          # Simulador: lista de problemas y maqueta Antes / Con sistema
+│       ├── process/           # Proceso: pasos y preguntas frecuentes
+│       ├── clients/           # Logos de clientes publicados
+│       ├── solutions/         # Página de cada solución y su entrada al estado compartido
+│       ├── contact/           # Contacto: sección (con WhatsApp si hay número) y formulario
 │       └── modules/           # Íconos de módulos compartidos
 ├── public/brand/sdt-logo.svg  # Logo aprobado (vector); lo usan el header, el footer y la imagen social
 ├── public/assets/             # Restos del sitio anterior que Next sigue sirviendo (no los usa la home)
@@ -109,9 +114,9 @@ Los textos se editan en `src/content/`. Toda maqueta usa datos ficticios y muest
 
 > `index.html` y `assets/` en la raíz son restos de la versión estática anterior: Next no los usa.
 
-### Escena 3D
+### Proyectos, logos y WhatsApp
 
-El hero siempre pinta el diagrama 2D (SVG). La escena 3D se carga recién después del evento `load` y en un momento ocioso, y solo si el equipo cumple todo esto (`src/lib/capability.ts`): ventana de 1024 px o más, puntero fino (mouse o trackpad), memoria suficiente cuando el navegador la informa, WebGL disponible, sin `prefers-reduced-motion` y sin ahorro de datos. Celulares y tablets nunca la descargan. Si el chunk falla, se pierde el contexto WebGL o caen los cuadros por segundo, el hero vuelve al 2D sin saltos.
+Lo que depende de datos del dueño sale vacío y no se muestra hasta que se carga: `projects` en `src/content/projects.ts`, `clients` en `src/content/clients.ts` y `whatsappNumber` en `src/content/site.ts`. Cada proyecto y cada cliente lleva `published`, que solo va en `true` con el OK del cliente. Las capturas van en `public/projects/<slug>/` (página completa, a 1440 y 390 px) y los logos en `public/clients/`. Cómo cargarlos, paso a paso: sección "Sitio con estructura de portafolio" de [docs/26](docs/26-decisiones-y-pendientes-home.md).
 
 ## Desarrollo local
 
@@ -151,7 +156,7 @@ npm test
 
 Corre `vitest run --configLoader runner` sobre `src/**/*.test.{ts,tsx}`: lógica de `src/lib`, catálogos de contenido, redirecciones, metadata y comportamiento de cada sección con Testing Library. Vite muestra un aviso de que el config loader `runner` está deprecado: es conocido y no afecta los resultados.
 
-Lo visual (responsive, 3D, movimiento) se revisa en el navegador; ver la checklist de QA abajo.
+Lo visual (responsive, marcos con recorrido, movimiento) se revisa en el navegador; ver la checklist de QA abajo.
 
 ## Variables de entorno
 
@@ -167,7 +172,7 @@ Si en el futuro se agregan claves, van en `.env.local` (ignorado por Git) y en l
 - Probar todo con teclado (foco visible).
 - Probar formulario vacío, inválido y válido (sin enviar a Formspree desde pruebas).
 - Probar `?problema=` válido, con mayúsculas o espacios y desconocido.
-- Revisar movimiento reducido: el hero queda en 2D y nada se mueve solo.
+- Revisar movimiento reducido: nada se mueve solo (ni el diagrama ni el recorrido de las capturas).
 - Revisar metadata SEO/OG si se tocó `layout.tsx`, una página o `opengraph-image.tsx`.
 - Lighthouse mobile contra el build de producción: rendimiento ≥ 85, accesibilidad ≥ 95, LCP < 2,5 s.
 
@@ -178,7 +183,7 @@ Checklist detallado: [docs/03-checklist-qa-security.md](docs/03-checklist-qa-sec
 - No guardar claves, tokens ni credenciales en el repo.
 - Mantener `rel="noopener noreferrer"` en enlaces `target="_blank"`.
 - El formulario valida en el cliente, corta el envío a los 15 segundos y usa un campo trampa (`_gotcha`) contra bots.
-- No mostrar nombres, logos ni datos de clientes reales, ni cifras o testimonios inventados.
+- Mostrar proyectos y logos de clientes solo con `published` y el OK de cada cliente; nunca cifras o testimonios inventados.
 
 ## Deploy
 

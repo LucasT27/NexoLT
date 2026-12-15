@@ -34,17 +34,17 @@ El sitio existe para conseguir clientes para soluciones IT a medida: sistemas de
 
 ## Capabilities and Constraints
 
-- Sitio en Next.js 15 + TypeScript + Tailwind, deploy en Netlify. Contenido centralizado en `src/content/` (catálogos de problemas y módulos, y los textos del sitio).
+- Sitio en Next.js 15 + TypeScript + Tailwind, deploy en Netlify. Contenido centralizado en `src/content/` (problemas, módulos, soluciones, proyectos, clientes y los textos del sitio). `projects.ts` y `clients.ts` salen vacíos y `whatsappNumber` sale como `''`: lo que depende de datos del dueño no se muestra hasta que se cargan.
 - Tipos de solución que se ofrecen: sistemas de gestión y ERP para pymes, sistemas para talleres (autos/motos), sistemas para administración de consorcios, automatizaciones, integraciones, webs y ecommerce.
 - SDT es una sola persona y el sitio es anónimo: sin nombre ni foto del dueño. No mostrar ni insinuar un equipo que no existe.
 - Voz: neutral y centrada en el visitante (voseo imperativo: "Elegí", "Contá"), sin "nosotros" ni primera persona.
-- No mostrar nombres, logos ni datos de clientes reales en esta etapa. A futuro puede haber un apartado de empresas con las que se trabajó, con imágenes y validación, solo con permiso de cada empresa.
+- Los proyectos y logos reales se muestran solo con el OK de cada cliente, mediante `published` en `src/content/projects.ts` y `src/content/clients.ts`. Sin esa marca, o sin datos cargados, la sección no se muestra. Las capturas no deben traer datos reales de los clientes de los clientes.
 - Campaña CannaERP (asociaciones y clubes): el sitio general les muestra un ERP genérico y lo que se puede hacer con él, no el producto específico.
 - No mostrar cifras, testimonios ni casos inventados. Las estadísticas actuales del sitio (18+ procesos, 240+ horas, 32+ integraciones, 12+ proyectos) no son reales y deben eliminarse.
 - Idioma: español rioplatense (voseo), con tildes correctas.
 - Indecisos:
   - Páginas de entrada por rubro (talleres, consorcios, ERP pyme) para linkear desde cada mail: confirmadas como necesidad futura, sin diseñar todavía.
-  - Si se suma WhatsApp como canal de contacto.
+  - Si se publica el número de WhatsApp: el bloque de contacto ya existe y aparece solo cuando `whatsappNumber` en `src/content/site.ts` tiene un número.
 
 ## Brand Commitments
 
@@ -57,7 +57,7 @@ El sitio existe para conseguir clientes para soluciones IT a medida: sistemas de
 
 ## Evidence on Hand
 
-- Existen proyectos reales entregados (gestión con ventas multicanal y MercadoLibre, gestión para asociaciones con WhatsApp, ecommerce con MercadoPago, automatización de publicaciones en redes). Sirven para respaldar qué se sabe hacer, pero no se muestran por nombre ni como casos.
+- Existen proyectos reales entregados (gestión con ventas multicanal y MercadoLibre, gestión para asociaciones con WhatsApp, ecommerce con MercadoPago, automatización de publicaciones en redes). Sirven para respaldar qué se sabe hacer; se muestran como proyectos solo con el OK de cada cliente (ver Capabilities and Constraints).
 - No hay testimonios, métricas verificadas, logos de clientes ni prensa. No inventarlos.
 - Imágenes actuales en `public/assets/images/` (fotos de stock).
 
