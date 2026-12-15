@@ -3,9 +3,11 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isValidElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { solutions } from '@/content/solutions';
 import { palette } from '@/lib/palette';
 import * as contacto from './contacto/opengraph-image';
 import * as root from './opengraph-image';
+import * as solucion from './soluciones/[slug]/opengraph-image';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -21,6 +23,17 @@ describe('social image', () => {
     expect(contacto.contentType).toBe(root.contentType);
     expect(root.size).toEqual({ width: 1200, height: 630 });
     expect(root.contentType).toBe('image/png');
+  });
+
+  // Same for the solution pages. The card sits in a dynamic segment, so it
+  // lists the four slugs itself to be generated at build time.
+  it('/soluciones/[slug] re-exports the root card, for the four slugs only', async () => {
+    expect(solucion.default).toBe(root.default);
+    expect(solucion.alt).toBe(root.alt);
+    expect(solucion.size).toEqual(root.size);
+    expect(solucion.contentType).toBe(root.contentType);
+    expect(await solucion.generateStaticParams()).toEqual(solutions.map(({ slug }) => ({ slug })));
+    expect(solucion.dynamicParams).toBe(false);
   });
 
   it('still renders a PNG when the font download fails (offline build)', async () => {

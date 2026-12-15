@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { metadata as contactoMetadata } from './contacto/page';
 import { metadata as rootMetadata, viewport } from './layout';
 import { metadata as homeMetadata } from './page';
+import { generateMetadata as solutionMetadata } from './soluciones/[slug]/page';
 
 // next/font only works inside the Next compiler; the layout just needs the
 // class names. The options each loader got are kept so they can be checked.
@@ -48,6 +49,25 @@ describe('route metadata', () => {
       type: 'website'
     });
     expect(contactoMetadata.openGraph).not.toHaveProperty('images');
+  });
+
+  it('/soluciones/<slug>: its own title, description, canonical and og fields', async () => {
+    const metadata = await solutionMetadata({ params: Promise.resolve({ slug: 'integraciones' }) });
+    const description =
+      'Las herramientas que ya usás, como MercadoLibre, MercadoPago y tus planillas, pasándose los datos solas.';
+    expect(metadata.title).toBe('Integraciones · SDT');
+    expect(metadata.description).toBe(description);
+    expect(metadata.alternates).toEqual({ canonical: '/soluciones/integraciones' });
+    // The image comes from soluciones/[slug]/opengraph-image.tsx, not from here.
+    expect(metadata.openGraph).toEqual({
+      siteName: 'SDT',
+      locale: 'es_AR',
+      type: 'website',
+      title: 'Integraciones · SDT',
+      description,
+      url: '/soluciones/integraciones'
+    });
+    expect(JSON.stringify(metadata)).not.toMatch(/nexo/i);
   });
 
   it('names the brand only as SDT (the site URL is left as it is)', () => {
