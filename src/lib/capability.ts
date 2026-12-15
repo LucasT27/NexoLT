@@ -97,3 +97,55 @@ export function isSustainedDrop(
   }
   return false;
 }
+
+export type FrameMonitor = {
+  /** Records a frame drawn at `now` (ms). True once: on the frame that
+   *  confirms a sustained drop. */
+  frame(now: number): boolean;
+  /** Rendering paused (off screen, hidden tab): the gap is not a slow frame. */
+  pause(): void;
+};
+
+/**
+ * Watches the first seconds of rendering for a sustained frame drop, judged
+ * on every frame by isSustainedDrop. The first `skipFrames` frames are not
+ * timed: the first one waits on shader compilation and GPU uploads, which
+ * can take over a second on a weak integrated GPU and would otherwise sink
+ * the first window's average. After `watchMs` of timed frames it stops.
+ */
+export function createFrameMonitor({
+  skipFrames = 2,
+  watchMs = 4000,
+  minFps,
+  windowMs
+}: { skipFrames?: number; watchMs?: number; minFps?: number; windowMs?: number } = {}): FrameMonitor {
+  const samples: number[] = [];
+  let frames = 0;
+  let last = -1;
+  let measured = 0;
+  let done = false;
+
+  return {
+    frame(now) {
+      frames += 1;
+      if (done) return false;
+      if (last < 0 || frames <= skipFrames) {
+        last = now;
+        return false;
+      }
+      const frameTime = now - last;
+      last = now;
+      samples.push(frameTime);
+      measured += frameTime;
+      if (isSustainedDrop(samples, { minFps, windowMs })) {
+        done = true;
+        return true;
+      }
+      if (measured >= watchMs) done = true;
+      return false;
+    },
+    pause() {
+      last = -1;
+    }
+  };
+}

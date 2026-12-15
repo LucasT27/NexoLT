@@ -5,7 +5,8 @@ import { Canvas, useFrame, type RootState } from '@react-three/fiber';
 import { Line } from '@react-three/drei';
 import * as THREE from 'three';
 import type { Problem } from '@/content/problems';
-import { isSustainedDrop } from '@/lib/capability';
+import { createFrameMonitor } from '@/lib/capability';
+import { CYCLE, FADE, FLASH_END, FLASH_PEAK, IN_ARRIVAL, OUT_START } from './flow-timing';
 import type { FlowSceneProps } from './hero-visual';
 
 /*
@@ -69,12 +70,7 @@ const DISORDER = [
   { z: -0.2, ry: 0.24, rz: 0.02 }
 ] as const;
 
-/* One cycle, as in the 2D diagram: the problems reach the core together,
-   the core registers them, the results leave at once. Seconds. */
-const CYCLE = 4.8;
-const FADE = 0.12;
-const IN_ARRIVAL = 1.8;
-const OUT_START = 2.1;
+/* Packets run on the cycle the 2D diagram shares (./flow-timing). */
 const SPEED = 1.76; // world units per second (88 design px per second)
 
 type NodeSpec = {
@@ -334,9 +330,10 @@ function setLineOpacity(line: LineObject | null, opacity: number) {
 
 /** 0 → 1 → 0 when the problems reach the core. */
 function coreFlash(t: number): number {
-  if (t < IN_ARRIVAL || t > IN_ARRIVAL + 0.6) return 0;
-  if (t < IN_ARRIVAL + 0.1) return (t - IN_ARRIVAL) / 0.1;
-  return 1 - (t - IN_ARRIVAL - 0.1) / 0.5;
+  const since = t - IN_ARRIVAL;
+  if (since < 0 || since > FLASH_END) return 0;
+  if (since < FLASH_PEAK) return since / FLASH_PEAK;
+  return 1 - (since - FLASH_PEAK) / (FLASH_END - FLASH_PEAK);
 }
 
 const tangent = new THREE.Vector3();
@@ -616,41 +613,23 @@ function CameraRig({ pointer }: { pointer: MutableRefObject<PointerTarget> }) {
 
 /* ------------------------------------------------------------------ */
 /* Health: ready after the first drawn frame; fallback on a sustained  */
-/* frame drop in the first seconds of rendering.                       */
+/* frame drop in the first seconds of rendering (lib/capability.ts).   */
 /* ------------------------------------------------------------------ */
 
-const WATCH_MS = 4000;
-
 function FrameWatch({ active, onReady, onDrop }: { active: boolean; onReady: () => void; onDrop: () => void }) {
-  const watch = useRef({ frames: 0, last: -1, samples: [] as number[], measured: 0, done: false });
+  const frames = useRef(0);
+  const [monitor] = useState(createFrameMonitor);
 
   useEffect(() => {
     // A pause is not a slow frame: start timing afresh when frames resume.
-    if (!active) watch.current.last = -1;
-  }, [active]);
+    if (!active) monitor.pause();
+  }, [active, monitor]);
 
   useFrame(() => {
-    const w = watch.current;
-    w.frames += 1;
+    frames.current += 1;
     // Frame 2 runs once frame 1 is on screen.
-    if (w.frames === 2) onReady();
-    if (w.done) return;
-
-    const now = performance.now();
-    if (w.last < 0) {
-      w.last = now;
-      return;
-    }
-    const frameTime = now - w.last;
-    w.last = now;
-    w.samples.push(frameTime);
-    w.measured += frameTime;
-    if (isSustainedDrop(w.samples)) {
-      w.done = true;
-      onDrop();
-    } else if (w.measured >= WATCH_MS) {
-      w.done = true;
-    }
+    if (frames.current === 2) onReady();
+    if (monitor.frame(performance.now())) onDrop();
   });
 
   return null;
@@ -722,7 +701,10 @@ export default function FlowScene3D({ problem, onReady, onFallback }: FlowSceneP
 
   return (
     <div ref={root} className="flow-scene">
+      {/* r3f gives its wrapper an inline pointer-events: auto, which would
+          beat .hero-visual__scene's none. The parallax listens on window. */}
       <Canvas
+        style={{ pointerEvents: 'none' }}
         frameloop={active ? 'always' : 'never'}
         dpr={[1, 1.75]}
         flat

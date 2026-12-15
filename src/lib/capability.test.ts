@@ -1,5 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { isSustainedDrop, readCapabilityEnv, shouldUse3D, type CapabilityEnv } from './capability';
+import {
+  createFrameMonitor,
+  isSustainedDrop,
+  readCapabilityEnv,
+  shouldUse3D,
+  type CapabilityEnv,
+  type FrameMonitor
+} from './capability';
 
 const desktop: CapabilityEnv = {
   reducedMotion: false,
@@ -57,7 +64,9 @@ describe('isSustainedDrop', () => {
   });
 
   it('judges only the frames covering the last window', () => {
-    // A slow start (shader compile, first layout) followed by two smooth seconds is fine.
+    // Judged once over the whole run, a slow stretch followed by two smooth
+    // seconds is fine. Judged on every frame, the slow stretch alone would
+    // already fill a window: createFrameMonitor handles the first frames.
     expect(isSustainedDrop([...Array(40).fill(60), ...Array(130).fill(16.7)])).toBe(false);
     // Smooth at first, then two slow seconds, is a drop.
     expect(isSustainedDrop([...Array(130).fill(16.7), ...Array(50).fill(45)])).toBe(true);
@@ -68,6 +77,59 @@ describe('isSustainedDrop', () => {
     expect(isSustainedDrop(frames, { minFps: 45, windowMs: 1000 })).toBe(true);
     expect(isSustainedDrop(frames, { minFps: 30, windowMs: 1000 })).toBe(false);
     expect(isSustainedDrop(frames, { windowMs: 2000 })).toBe(false); // only 1.5 s of data
+  });
+});
+
+describe('createFrameMonitor', () => {
+  /** Feeds frames one at a time, as the scene does: a first frame at 0, then
+   *  one per gap. Returns the frame numbers on which a drop was reported. */
+  function run(gapsMs: number[], monitor: FrameMonitor = createFrameMonitor()) {
+    const reports: number[] = [];
+    let now = 0;
+    if (monitor.frame(now)) reports.push(1);
+    gapsMs.forEach((gap, index) => {
+      now += gap;
+      if (monitor.frame(now)) reports.push(index + 2);
+    });
+    return reports;
+  }
+
+  const compileFrame = [1200, ...Array(130).fill(16.7)];
+
+  it('does not count the shader-compile frame as a drop', () => {
+    // Judged frame by frame from the start, that first gap sinks the first window.
+    const timed: number[] = [];
+    const flagged = compileFrame.some((gap) => {
+      timed.push(gap);
+      return isSustainedDrop(timed);
+    });
+    expect(flagged).toBe(true);
+    expect(run(compileFrame)).toEqual([]);
+  });
+
+  it('reports a sustained slow run once', () => {
+    const reports = run([1200, ...Array(120).fill(45)]);
+    expect(reports).toHaveLength(1);
+    // Two seconds of 45 ms frames after the two untimed ones.
+    expect(reports[0]).toBeGreaterThan(40);
+    expect(reports[0]).toBeLessThan(60);
+  });
+
+  it('does not count a pause as a slow frame', () => {
+    const monitor = createFrameMonitor();
+    expect(run(Array(30).fill(16.7), monitor)).toEqual([]);
+    monitor.pause();
+    // The first frame back only restarts the clock, however long the pause.
+    expect(monitor.frame(60_000)).toBe(false);
+    let now = 60_000;
+    for (let i = 0; i < 150; i += 1) {
+      now += 16.7;
+      expect(monitor.frame(now)).toBe(false);
+    }
+  });
+
+  it('stops watching after the first seconds', () => {
+    expect(run([...Array(250).fill(16.7), ...Array(100).fill(60)])).toEqual([]);
   });
 });
 

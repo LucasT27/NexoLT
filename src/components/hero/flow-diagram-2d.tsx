@@ -3,6 +3,7 @@
 import { useId, type CSSProperties } from 'react';
 import { AnimatePresence, motion, useIsPresent } from 'framer-motion';
 import type { Problem } from '@/content/problems';
+import { CYCLE, FADE, FLASH_END, FLASH_PEAK, IN_ARRIVAL, OUT_START } from './flow-timing';
 
 /*
  * One coordinate box (W × H) holds the whole diagram. The SVG wires use it as
@@ -59,15 +60,7 @@ const BRACKETS = (() => {
   return `M${x0} ${y0 + t} V${y0} H${x0 + t} M${x1 - t} ${y0} H${x1} V${y0 + t} M${x1} ${y1 - t} V${y1} H${x1 - t} M${x0 + t} ${y1} H${x0} V${y1 - t}`;
 })();
 
-/*
- * One cycle tells the story: the three problems travel in and reach the core
- * together, the core registers them, then three results leave at once and
- * land on the right, then a short rest. Times in seconds within the cycle.
- */
-const CYCLE = 4.8;
-const FADE = 0.12;
-const IN_ARRIVAL = 1.8;
-const OUT_START = 2.1;
+/* Packet travel, within the cycle the 3D scene shares (./flow-timing). */
 const SPEED = 88; // viewBox units per second, the same on every wire
 const GAP = CORE.x - NODE_W; // straight wire; both sides are symmetric
 const CORNER = RADIUS * 1.623; // arc length of one rounded corner (the quadratic curve above)
@@ -90,7 +83,7 @@ const IN_TIMING = ROWS.map((cy) =>
 const OUT_TIMING = ROWS.map((cy) =>
   cy === MID ? packetTiming(OUT_START, OUT_START + SHORT_TRAVEL) : packetTiming(OUT_START, OUT_START + LONG_TRAVEL)
 );
-const CORE_FLASH_TIMES = `0;${key(IN_ARRIVAL)};${key(IN_ARRIVAL + 0.1)};${key(IN_ARRIVAL + 0.6)};1`;
+const CORE_FLASH_TIMES = `0;${key(IN_ARRIVAL)};${key(IN_ARRIVAL + FLASH_PEAK)};${key(IN_ARRIVAL + FLASH_END)};1`;
 
 const pct = (value: number, total: number) => `${((value / total) * 100).toFixed(3)}%`;
 
