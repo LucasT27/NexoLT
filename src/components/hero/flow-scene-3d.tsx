@@ -730,10 +730,10 @@ export default function FlowScene3D({ problem, onReady, onFallback }: FlowSceneP
         <p ref={slot(labels.current.core)} className="flow-scene__label flow-scene__core">
           Tu sistema a medida
         </p>
-        <span ref={slot(labels.current.heads[0])} className="flow-scene__label flow-scene__head flow-scene__head--in mono-label">
+        <span ref={slot(labels.current.heads[0])} className="flow-scene__label flow-scene__head flow-scene__head--in">
           Entra
         </span>
-        <span ref={slot(labels.current.heads[1])} className="flow-scene__label flow-scene__head flow-scene__head--out mono-label">
+        <span ref={slot(labels.current.heads[1])} className="flow-scene__label flow-scene__head flow-scene__head--out">
           Sale
         </span>
       </div>

@@ -182,7 +182,7 @@ export function FlowDiagram2D({ problem, animated }: FlowDiagram2DProps) {
         ) : null}
       </svg>
 
-      <span id={inHeadId} className="flow__head flow__head--in mono-label" style={box(0, 0, NODE_W, HEAD_H)}>
+      <span id={inHeadId} className="flow__head flow__head--in" style={box(0, 0, NODE_W, HEAD_H)}>
         Entra
       </span>
       <ul className="flow__list" aria-labelledby={inHeadId}>
@@ -197,7 +197,7 @@ export function FlowDiagram2D({ problem, animated }: FlowDiagram2DProps) {
         Tu sistema a medida
       </p>
 
-      <span id={outHeadId} className="flow__head flow__head--out mono-label" style={box(OUT_X, 0, NODE_W, HEAD_H)}>
+      <span id={outHeadId} className="flow__head flow__head--out" style={box(OUT_X, 0, NODE_W, HEAD_H)}>
         Sale
       </span>
       <ul className="flow__list" aria-labelledby={outHeadId}>

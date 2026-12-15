@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { getProblem } from '@/content/problems';
 import { rubros } from '@/content/site';
 import { ProblemProvider, useProblemState } from '@/lib/problem-state';
 import { RubrosSection } from './rubros-section';
@@ -41,7 +42,12 @@ describe('RubrosSection', () => {
   it('offers a typical problem per rubro, with no claim about how often it happens', () => {
     const { container } = renderSection();
     expect(screen.getByText(/Elegí el tuyo y mirá un problema típico\./)).toBeInTheDocument();
-    expect(screen.getAllByText('Problema típico')).toHaveLength(rubros.length);
+    for (const rubro of rubros) {
+      const link = screen.getByRole('link', { name: new RegExp(rubro.label) });
+      expect(link).toHaveTextContent(`«${getProblem(rubro.problemId).phrase}»`);
+    }
+    // The phrase in quotes says it: no repeated label on every card.
+    expect(screen.queryByText('Problema típico')).not.toBeInTheDocument();
     expect(container.textContent ?? '').not.toMatch(/más se repite|se suele decir/i);
   });
 

@@ -24,14 +24,13 @@ export function CustomBuilderSection() {
       <div className="shell">
         <SectionHeading
           id="a-medida-title"
-          eyebrow="Configurador"
           title="Armalo a tu manera"
           intro="Prendé y apagá módulos y mirá cómo se arma tu sistema: solo con lo que tu negocio necesita."
         />
         <div className="builder__layout">
           <div className="builder__controls">
             <p className="builder__origin">
-              <span className="mono-label">Punto de partida</span>
+              <span className="group-label">Punto de partida</span>
               <span className="builder__origin-phrase">
                 <span className="builder__origin-dot" aria-hidden="true" />
                 {problem.phrase}

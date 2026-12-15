@@ -7,8 +7,8 @@ import { ProblemProvider } from '@/lib/problem-state';
 import './globals.css';
 
 const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-sans', display: 'swap' });
-// Not preloaded: the mono font only sets small labels, so it shouldn't
-// compete with Archivo (the headline, the LCP element) for the first bytes.
+// Not preloaded: the mono font only sets small data (chat and log times,
+// spreadsheet cells), so it shouldn't compete with Archivo (the headline, the LCP element) for the first bytes.
 const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', preload: false });
 
 const title = 'NexoLT · Soluciones IT a medida para tu negocio';

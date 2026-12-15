@@ -229,7 +229,7 @@ function SystemScreen({ problem, animated, fadeIn }: { problem: Problem; animate
       </div>
       <div className="app">
         <div className="app__side">
-          <p id={modulesId} className="app__label mono-label">
+          <p id={modulesId} className="app__label group-label">
             Módulos
           </p>
           <ul className="app__modules" aria-labelledby={modulesId}>
@@ -246,7 +246,7 @@ function SystemScreen({ problem, animated, fadeIn }: { problem: Problem; animate
         </div>
         <div className="app__main">
           <p className="app__title">{problem.solution}</p>
-          <p id={feedId} className="app__label mono-label">
+          <p id={feedId} className="app__label group-label">
             Actividad
           </p>
           <ol className="feed" aria-labelledby={feedId}>
@@ -267,7 +267,7 @@ function SystemScreen({ problem, animated, fadeIn }: { problem: Problem; animate
               );
             })}
           </ol>
-          <p id={resultsId} className="app__label mono-label">
+          <p id={resultsId} className="app__label group-label">
             Resultado
           </p>
           <ul className="results" aria-labelledby={resultsId}>

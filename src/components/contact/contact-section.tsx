@@ -19,7 +19,6 @@ export function ContactSection({ titleLevel = 2 }: ContactSectionProps) {
         <SectionHeading
           id="contacto-title"
           level={titleLevel}
-          eyebrow="Contacto"
           title="Contá tu problema"
           intro="Escribí cómo trabajás hoy y qué se traba. No hace falta tener todo definido."
         />
@@ -27,13 +26,13 @@ export function ContactSection({ titleLevel = 2 }: ContactSectionProps) {
           <ContactForm />
           <div className="contact__aside">
             <div className="contact__block">
-              <p className="mono-label">Respuesta</p>
+              <p className="group-label">Respuesta</p>
               <p className="contact__text">
                 Tu consulta la lee y la responde la misma persona que después diseña y construye la solución.
               </p>
             </div>
             <div className="contact__block">
-              <p className="mono-label" id="contacto-redes">
+              <p className="group-label" id="contacto-redes">
                 Redes
               </p>
               <ul className="contact__social" aria-labelledby="contacto-redes">

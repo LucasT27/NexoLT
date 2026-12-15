@@ -133,7 +133,7 @@ export function AssembledMockup({ moduleIds, id }: AssembledMockupProps) {
             </div>
             <div className="app">
               <div className="app__side">
-                <p id={menuId} className="app__label mono-label">
+                <p id={menuId} className="app__label group-label">
                   Módulos
                 </p>
                 {/* The lists stay mounted while empty so the last piece can
@@ -154,7 +154,7 @@ export function AssembledMockup({ moduleIds, id }: AssembledMockupProps) {
                 ) : null}
               </div>
               <div className="app__main">
-                <p id={boardId} className="app__label mono-label">
+                <p id={boardId} className="app__label group-label">
                   Tablero
                 </p>
                 <div className="builder-mockup__board">

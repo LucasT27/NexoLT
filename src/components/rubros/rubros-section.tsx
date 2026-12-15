@@ -21,7 +21,6 @@ export function RubrosSection() {
       <div className="shell">
         <SectionHeading
           id="rubros-title"
-          eyebrow="Rubros"
           title="Pensado para tu rubro"
           intro="Cada negocio arranca por un lugar distinto. Elegí el tuyo y mirá un problema típico."
         />
@@ -30,10 +29,7 @@ export function RubrosSection() {
             <li key={rubro.id}>
               <a className="rubros__item" href="#problemas" onClick={() => selectProblem(rubro.problemId)}>
                 <span className="rubros__name">{rubro.label}</span>
-                <span className="rubros__hint">
-                  <span className="mono-label">Problema típico</span>
-                  <span className="rubros__phrase">«{getProblem(rubro.problemId).phrase}»</span>
-                </span>
+                <span className="rubros__phrase">«{getProblem(rubro.problemId).phrase}»</span>
                 <ArrowUpRight className="rubros__arrow" size={18} strokeWidth={1.75} aria-hidden="true" />
               </a>
             </li>

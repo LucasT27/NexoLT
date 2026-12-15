@@ -9,7 +9,6 @@ export function ProcessSection() {
       <div className="shell">
         <SectionHeading
           id="proceso-title"
-          eyebrow="Proceso"
           title="Cómo es el proceso"
           intro="Cuatro pasos. En cada uno ves qué se hace y qué viene después."
         />

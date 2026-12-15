@@ -93,7 +93,6 @@ export function ProblemsSection() {
       <div className="shell">
         <SectionHeading
           id="problemas-title"
-          eyebrow="Simulador"
           title="¿Qué te pasa hoy?"
           intro="Elegí lo que más se parece a tu día a día y mirá cómo cambia con un sistema pensado para tu negocio."
         />
