@@ -1,3 +1,4 @@
+import { CustomBuilderSection } from '@/components/custom/custom-builder-section';
 import { HeroSection } from '@/components/hero/hero-section';
 import { ProblemsSection } from '@/components/problems/problems-section';
 
@@ -7,7 +8,7 @@ export default function HomePage() {
     <>
       <HeroSection />
       <ProblemsSection />
-      <section id="a-medida" />
+      <CustomBuilderSection />
       <section id="proceso" />
       <section id="rubros" />
       <section id="contacto" />

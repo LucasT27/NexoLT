@@ -2,28 +2,9 @@
 
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useIsPresent, type TargetAndTransition } from 'framer-motion';
-import {
-  Building2,
-  CalendarClock,
-  ChartColumn,
-  Check,
-  ClipboardList,
-  FileSpreadsheet,
-  FileText,
-  IdCard,
-  MessageCircle,
-  MessageSquareWarning,
-  Package,
-  Plug,
-  Receipt,
-  StickyNote,
-  Store,
-  TriangleAlert,
-  Users,
-  Wallet,
-  type LucideIcon
-} from 'lucide-react';
-import { getModule, type ModuleId } from '@/content/modules';
+import { Check, FileSpreadsheet, MessageCircle, StickyNote, TriangleAlert, type LucideIcon } from 'lucide-react';
+import { MODULE_ICONS } from '@/components/modules/module-icons';
+import { getModule } from '@/content/modules';
 import type { ChaosItem, Problem } from '@/content/problems';
 import { illustrativeNote } from '@/content/site';
 import { useMotionAllowed } from '@/lib/use-motion-allowed';
@@ -40,23 +21,6 @@ export type SystemMockupProps = {
 export const EVENT_STEP_MS = 700;
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
-
-const MODULE_ICONS: Record<ModuleId, LucideIcon> = {
-  stock: Package,
-  ventas: Receipt,
-  caja: Wallet,
-  clientes: Users,
-  socios: IdCard,
-  turnos: CalendarClock,
-  ordenes: ClipboardList,
-  expensas: Building2,
-  reclamos: MessageSquareWarning,
-  facturacion: FileText,
-  reportes: ChartColumn,
-  whatsapp: MessageCircle,
-  integraciones: Plug,
-  tienda: Store
-};
 
 const CHAOS_KINDS: Record<ChaosItem['kind'], { label: string; Icon: LucideIcon }> = {
   message: { label: 'WhatsApp', Icon: MessageCircle },
