@@ -3,11 +3,21 @@ import { metadata as contactoMetadata } from './contacto/page';
 import { metadata as rootMetadata } from './layout';
 import { metadata as homeMetadata } from './page';
 
-// next/font only works inside the Next compiler; the layout just needs the class names.
+// next/font only works inside the Next compiler; the layout just needs the
+// class names. The options each loader got are kept so they can be checked.
+const fontOptions = vi.hoisted(() => ({} as Record<string, Record<string, unknown>>));
 vi.mock('next/font/google', () => ({
-  Archivo: () => ({ variable: 'font-sans' }),
-  JetBrains_Mono: () => ({ variable: 'font-mono' })
+  Archivo: (options: Record<string, unknown>) => ((fontOptions.Archivo = options), { variable: 'font-sans' }),
+  JetBrains_Mono: (options: Record<string, unknown>) => ((fontOptions.JetBrains_Mono = options), { variable: 'font-mono' })
 }));
+
+describe('root layout fonts', () => {
+  it('preloads only Archivo (the headline, the LCP element), not the mono labels font', () => {
+    expect(fontOptions.Archivo).toBeDefined();
+    expect(fontOptions.Archivo.preload).not.toBe(false);
+    expect(fontOptions.JetBrains_Mono).toMatchObject({ preload: false });
+  });
+});
 
 describe('route metadata', () => {
   it('root: shared Open Graph fields and no hard-coded image (opengraph-image.tsx supplies it)', () => {
