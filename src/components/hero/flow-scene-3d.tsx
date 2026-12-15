@@ -6,6 +6,7 @@ import { Line } from '@react-three/drei';
 import * as THREE from 'three';
 import type { Problem } from '@/content/problems';
 import { createFrameMonitor } from '@/lib/capability';
+import { accentFill, mixHex, palette } from '@/lib/palette';
 import { CYCLE, FADE, FLASH_END, FLASH_PEAK, IN_ARRIVAL, OUT_START } from './flow-timing';
 import type { FlowSceneProps } from './hero-visual';
 
@@ -18,32 +19,19 @@ import type { FlowSceneProps } from './hero-visual';
  * page is idle (see hero-visual.tsx and lib/capability.ts).
  */
 
-/* Site tokens (globals.css). */
-const BG = '#060a13';
-const ACCENT = '#38bdf8';
-const PROBLEM = '#e0716b';
-const PROBLEM_INK = '#f4c3be';
-const SOLVED = '#34d399';
-const SOLVED_INK = '#a7f0cf';
+/* Site tokens (globals.css, through lib/palette). */
+const BG = palette.bg;
+const ACCENT = palette.accent;
+const PROBLEM = palette.problem;
+const PROBLEM_INK = palette.problemInk;
+const SOLVED = palette.solved;
+const SOLVED_INK = palette.solvedInk;
 
-/** sRGB mix, like CSS color-mix(in srgb, ...), so fills match the 2D boxes. */
-function mixHex(from: string, to: string, amount: number): string {
-  const a = Number.parseInt(from.slice(1), 16);
-  const b = Number.parseInt(to.slice(1), 16);
-  return `#${[16, 8, 0]
-    .map((shift) => {
-      const start = (a >> shift) & 255;
-      const end = (b >> shift) & 255;
-      return Math.round(start + (end - start) * amount)
-        .toString(16)
-        .padStart(2, '0');
-    })
-    .join('')}`;
-}
-
+/* Fills mixed like the 2D boxes' color-mix(in srgb, ...). The core takes
+   --accent-fill, the logo's teal face under the cyan frame. */
 const IN_FILL = mixHex(BG, PROBLEM, 0.09);
 const OUT_FILL = mixHex(BG, SOLVED, 0.08);
-const CORE_FILL = mixHex(BG, ACCENT, 0.11);
+const CORE_FILL = accentFill;
 
 /*
  * Layout in world units: 1 unit = 50 px of the 2D design box (600 × 330),

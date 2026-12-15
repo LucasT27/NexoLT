@@ -3,13 +3,24 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------
-   Centro de control: tokens
-   Colors carry fixed meaning everywhere on the site:
-   accent (cyan) = system, problem (muted red) = chaos, solved (green) = result.
+   Centro de control: tokens, in the SDT logo's colors
+   The page is the logo's navy (#23335d); surfaces step lighter in the
+   same hue, wells step back to the page color. Colors carry fixed meaning
+   everywhere on the site:
+   accent (the logo cyan) = system, problem (coral red) = chaos,
+   solved (green) = result.
+   The logo's teal (--accent-deep) is the cyan's shaded face in the "D":
+   here it is the face under a cyan edge (the core box, a selected control,
+   the system wash) and the text selection.
    Each signal color has an -ink variant: the readable text tint of that hue
-   on dark surfaces. Text placed on a solid accent fill uses --on-accent.
-   Contrast on --bg: ink 16.8:1, muted 7.0:1, accent 9.2:1, problem 6.4:1,
-   solved 10.3:1 (muted stays above 6:1 on --surface-2).
+   on the navy surfaces. Text on a solid accent fill uses --on-accent.
+   Contrast on --bg: ink 11.1:1, muted 6.8:1, accent 6.1:1, accent-ink
+   9.0:1, problem 4.7:1, problem-ink 8.2:1, solved 7.0:1, solved-ink 9.6:1.
+   Muted stays at 5.0:1 on --surface-2, its lightest surface. Every pair is
+   checked in src/lib/palette.test.ts, which also keeps src/lib/palette.ts
+   (the copy for the 3D scene, the social card and the theme color) equal
+   to these values.
+   The -rgb triplets are the same colors as channels, for alpha.
 ------------------------------------------------------------------- */
 
 /* Fallbacks only: next/font sets the real families on <html>, and
@@ -20,27 +31,37 @@
 }
 
 :root {
-  --bg: #060a13;
-  --surface: #0b111d;
-  --surface-2: #111a2a;
-  --line: #1d2a3e;
-  --line-strong: #56698a;
-  --ink: #e6edf6;
-  --muted: #8d9bb0;
+  --bg: #23335d;
+  --bg-rgb: 35 51 93;
+  --surface: #2b3c67;
+  --surface-2: #364773;
+  --line: #42547e;
+  --line-strong: #8493b7;
+  --ink: #f0f3fb;
+  --muted: #b6c1d9;
+  --shadow-rgb: 8 16 37;
 
-  --accent: #38bdf8;
-  --accent-ink: #a5e1fb;
-  --accent-hover: #6fd0fa;
-  --accent-soft: rgba(56, 189, 248, 0.1);
-  --on-accent: #04121f;
+  --accent: #2bc6e9;
+  --accent-ink: #a1e7fc;
+  --accent-hover: #6fd8f5;
+  --on-accent: #0d1730;
+  --accent-deep: #0878a0;
+  --accent-deep-rgb: 8 120 160;
+  --on-accent-deep: #ffffff;
+  /* A selected control's face, opaque over a surface. */
+  --accent-fill: color-mix(in srgb, var(--accent-deep) 34%, var(--surface));
+  /* The system wash: translucent, over whatever sits under it. */
+  --accent-soft: rgb(var(--accent-deep-rgb) / 0.32);
 
-  --problem: #e0716b;
-  --problem-ink: #f4c3be;
-  --problem-soft: rgba(224, 113, 107, 0.12);
+  --problem: #f47c6e;
+  --problem-rgb: 244 124 110;
+  --problem-ink: #fec6be;
+  --problem-soft: rgb(var(--problem-rgb) / 0.14);
 
-  --solved: #34d399;
-  --solved-ink: #a7f0cf;
-  --solved-soft: rgba(52, 211, 153, 0.1);
+  --solved: #69d98d;
+  --solved-rgb: 105 217 141;
+  --solved-ink: #bfefcb;
+  --solved-soft: rgb(var(--solved-rgb) / 0.12);
 
   --radius: 6px;
   --header-h: 4rem;
@@ -140,8 +161,8 @@ button {
 }
 
 ::selection {
-  background: rgba(56, 189, 248, 0.3);
-  color: var(--ink);
+  background: var(--accent-deep);
+  color: var(--on-accent-deep);
 }
 
 :focus-visible {
@@ -323,13 +344,13 @@ p {
   top: 0;
   z-index: 50;
   border-bottom: 1px solid var(--line);
-  background: rgba(6, 10, 19, 0.96);
+  background: rgb(var(--bg-rgb) / 0.96);
 }
 
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   /* Translucent so the page stays legible while it scrolls under the bar. */
   .site-header {
-    background: rgba(6, 10, 19, 0.74);
+    background: rgb(var(--bg-rgb) / 0.74);
     -webkit-backdrop-filter: blur(14px) saturate(140%);
     backdrop-filter: blur(14px) saturate(140%);
   }
@@ -723,7 +744,7 @@ p {
 
 .chip[aria-pressed='true'] {
   border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  background: var(--accent-fill);
 }
 
 .chip[aria-pressed='true'] .chip__dot {
@@ -862,7 +883,7 @@ p {
 
 .flow__core {
   border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 11%, var(--bg));
+  background: var(--accent-fill);
   color: var(--accent-ink);
   font-size: clamp(0.8125rem, 2.7cqi, 1.0625rem);
   font-weight: 650;
@@ -1118,7 +1139,7 @@ p {
 
 .picker__option[aria-checked='true'] {
   border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  background: var(--accent-fill);
 }
 
 .picker__option[aria-checked='true'] .picker__dot {
@@ -1194,7 +1215,7 @@ p {
   border: 1px solid var(--line-strong);
   border-radius: calc(var(--radius) + 2px);
   background: var(--surface);
-  box-shadow: 0 28px 56px -32px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 28px 56px -32px rgb(var(--shadow-rgb) / 0.85);
 }
 
 .mockup__panel {
@@ -1250,7 +1271,7 @@ p {
 .mode-toggle[data-mode='con-sistema'] .mode-toggle__thumb {
   transform: translateX(100%);
   border-color: color-mix(in srgb, var(--accent) 60%, transparent);
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  background: var(--accent-soft);
 }
 
 .mode-toggle__option {
@@ -1401,7 +1422,7 @@ p {
   border: 1px solid color-mix(in srgb, var(--problem) 32%, var(--line));
   border-radius: var(--radius);
   background: var(--surface-2);
-  box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 14px 28px -18px rgb(var(--shadow-rgb) / 0.9);
 }
 
 /* Where the piece came from (WhatsApp, Planilla, Nota); a chat also
@@ -1915,7 +1936,7 @@ p {
 
 .module-toggle[aria-pressed='true'] {
   border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  background: var(--accent-fill);
   color: var(--ink);
 }
 
@@ -2478,7 +2499,7 @@ h1.section-heading__title {
 }
 
 .contact-form[data-status='sent'] {
-  border-color: rgba(52, 211, 153, 0.45);
+  border-color: rgb(var(--solved-rgb) / 0.45);
   border-color: color-mix(in srgb, var(--solved) 45%, var(--line));
 }
 
@@ -2644,7 +2665,7 @@ h1.section-heading__title {
   align-items: flex-start;
   gap: 0.625rem;
   padding: 0.75rem 0.875rem;
-  border: 1px solid rgba(224, 113, 107, 0.5);
+  border: 1px solid rgb(var(--problem-rgb) / 0.5);
   border-color: color-mix(in srgb, var(--problem) 50%, transparent);
   border-radius: var(--radius);
   background: var(--problem-soft);

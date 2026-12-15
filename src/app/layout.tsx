@@ -3,6 +3,7 @@ import { Archivo, JetBrains_Mono } from 'next/font/google';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
 import { openGraphBase } from '@/lib/metadata';
+import { palette } from '@/lib/palette';
 import { ProblemProvider } from '@/lib/problem-state';
 import './globals.css';
 
@@ -26,7 +27,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#060a13',
+  // The browser chrome around the page takes the page's navy.
+  themeColor: palette.bg,
   colorScheme: 'dark'
 };
 

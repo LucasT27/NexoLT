@@ -20,9 +20,12 @@ const config: Config = {
         accent: {
           DEFAULT: 'var(--accent)',
           ink: 'var(--accent-ink)',
-          soft: 'var(--accent-soft)'
+          soft: 'var(--accent-soft)',
+          fill: 'var(--accent-fill)',
+          deep: 'var(--accent-deep)'
         },
         'on-accent': 'var(--on-accent)',
+        'on-accent-deep': 'var(--on-accent-deep)',
         problem: {
           DEFAULT: 'var(--problem)',
           ink: 'var(--problem-ink)',

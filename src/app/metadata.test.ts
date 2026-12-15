@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { metadata as contactoMetadata } from './contacto/page';
-import { metadata as rootMetadata } from './layout';
+import { metadata as rootMetadata, viewport } from './layout';
 import { metadata as homeMetadata } from './page';
 
 // next/font only works inside the Next compiler; the layout just needs the
@@ -16,6 +16,12 @@ describe('root layout fonts', () => {
     expect(fontOptions.Archivo).toBeDefined();
     expect(fontOptions.Archivo.preload).not.toBe(false);
     expect(fontOptions.JetBrains_Mono).toMatchObject({ preload: false });
+  });
+});
+
+describe('viewport', () => {
+  it('colors the browser chrome with the page navy, dark scheme', () => {
+    expect(viewport).toEqual({ themeColor: '#23335d', colorScheme: 'dark' });
   });
 });
 
