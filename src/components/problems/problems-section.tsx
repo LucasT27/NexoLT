@@ -89,7 +89,7 @@ export function ProblemsSection() {
   };
 
   return (
-    <section id="problemas" className="problems tech-grid" aria-labelledby="problemas-title">
+    <section id="problemas" className="problems" aria-labelledby="problemas-title">
       <div className="shell">
         <SectionHeading
           id="problemas-title"

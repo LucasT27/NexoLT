@@ -5,7 +5,7 @@ import { ProcessSteps } from './process-steps';
 /** Section 04: how working together goes, and the questions people ask first. */
 export function ProcessSection() {
   return (
-    <section id="proceso" className="process tech-grid" aria-labelledby="proceso-title">
+    <section id="proceso" className="process" aria-labelledby="proceso-title">
       <div className="shell">
         <SectionHeading
           id="proceso-title"

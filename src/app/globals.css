@@ -47,10 +47,6 @@
   --page-max: 76rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
 
-  --grid-line: rgba(56, 189, 248, 0.07);
-  --grid-size: 32px;
-  --grid-focus: 70% 40%;
-
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 160ms;
   --dur-base: 240ms;
@@ -225,27 +221,6 @@ p {
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
-}
-
-/* Technical grid that fades toward the edges. The grid sits behind the
-   element's content; move its bright spot with --grid-focus. */
-.tech-grid {
-  position: relative;
-  isolation: isolate;
-}
-
-.tech-grid::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: var(--grid-size) var(--grid-size);
-  -webkit-mask-image: radial-gradient(ellipse at var(--grid-focus), #000 25%, transparent 72%);
-  mask-image: radial-gradient(ellipse at var(--grid-focus), #000 25%, transparent 72%);
 }
 
 /* "Ejemplo ilustrativo..." The dashed outline reads as draft/blueprint:
@@ -633,7 +608,6 @@ p {
 ------------------------------------------------------------------- */
 
 .hero {
-  --grid-focus: 50% 62%;
   padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3.5rem, 8vw, 6.5rem);
 }
 
@@ -647,10 +621,6 @@ p {
 }
 
 @media (min-width: 768px) {
-  .hero {
-    --grid-focus: 50% 84%;
-  }
-
   .hero__inner {
     grid-template-areas:
       'copy'
@@ -800,10 +770,6 @@ p {
 }
 
 @media (min-width: 1024px) {
-  .hero {
-    --grid-focus: 78% 46%;
-  }
-
   .hero__inner {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     grid-template-areas:
@@ -1068,7 +1034,6 @@ p {
 ------------------------------------------------------------------- */
 
 .problems {
-  --grid-focus: 50% 62%;
   padding-block: clamp(4rem, 9vw, 7rem);
 }
 
@@ -1117,10 +1082,6 @@ p {
 }
 
 @media (min-width: 1024px) {
-  .problems {
-    --grid-focus: 74% 58%;
-  }
-
   .problems__layout {
     --problems-gap: clamp(2.5rem, 4.5vw, 4.5rem);
     grid-template-columns: clamp(15rem, 24vw, 19rem) minmax(0, 1fr);
@@ -1873,7 +1834,6 @@ p {
 ------------------------------------------------------------------- */
 
 .builder {
-  --grid-focus: 30% 60%;
   padding-block: clamp(4rem, 9vw, 7rem);
 }
 
@@ -2232,10 +2192,6 @@ p {
 }
 
 @media (min-width: 1024px) {
-  .builder {
-    --grid-focus: 22% 58%;
-  }
-
   .builder__layout {
     /* At 1440 every module name fits on one line beside its switch. */
     grid-template-columns: clamp(20rem, 30vw, 27rem) minmax(0, 1fr);
@@ -2316,7 +2272,6 @@ textarea {
 ------------------------------------------------------------------- */
 
 .process {
-  --grid-focus: 50% 30%;
   padding-block: clamp(4rem, 9vw, 7rem);
 }
 
@@ -2637,7 +2592,6 @@ textarea {
 ------------------------------------------------------------------- */
 
 .contact {
-  --grid-focus: 30% 45%;
   padding-block: clamp(4rem, 9vw, 7rem);
 }
 

@@ -206,7 +206,7 @@ function fadeLabel(slot: LabelSlot, presence: number) {
 /* ------------------------------------------------------------------ */
 /* Floor: a grid in the accent color over a fill in the page color.    */
 /* It fades with distance and toward the canvas edges, so it melts    */
-/* into the page's own grid instead of ending at a hard box edge.     */
+/* into the page instead of ending at a hard box edge.                */
 /* ------------------------------------------------------------------ */
 
 const FLOOR_VERTEX = /* glsl */ `
@@ -240,7 +240,7 @@ const FLOOR_FRAGMENT = /* glsl */ `
     vec2 screen = vClip.xy / vClip.w * 0.5 + 0.5;
     float edges = smoothstep(0.0, 0.14, screen.x) * smoothstep(0.0, 0.14, 1.0 - screen.x) * smoothstep(0.0, 0.2, screen.y);
 
-    // Faint, like the page's own grid: a drafting surface, not a light show.
+    // Faint: a drafting surface, not a light show.
     vec3 color = mix(uFill, uLine, line * 0.22);
     float alpha = mix(0.8, 1.0, line) * fade * edges;
     gl_FragColor = vec4(color, alpha);

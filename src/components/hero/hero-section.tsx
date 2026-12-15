@@ -10,7 +10,7 @@ import { HeroStage } from './hero-stage';
  */
 export function HeroSection() {
   return (
-    <section id="inicio" className="hero tech-grid" aria-labelledby="hero-title">
+    <section id="inicio" className="hero" aria-labelledby="hero-title">
       <div className="hero__inner shell">
         <div className="hero__copy">
           {/* One sentence per span, joined by a real space: the text reads as

@@ -20,7 +20,7 @@ export function CustomBuilderSection() {
   const problem = getProblem(state.problemId);
 
   return (
-    <section id="a-medida" className="builder tech-grid" aria-labelledby="a-medida-title">
+    <section id="a-medida" className="builder" aria-labelledby="a-medida-title">
       <div className="shell">
         <SectionHeading
           id="a-medida-title"

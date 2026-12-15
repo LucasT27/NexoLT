@@ -14,7 +14,7 @@ type ContactSectionProps = {
  */
 export function ContactSection({ titleLevel = 2 }: ContactSectionProps) {
   return (
-    <section id="contacto" className="contact tech-grid" aria-labelledby="contacto-title">
+    <section id="contacto" className="contact" aria-labelledby="contacto-title">
       <div className="shell">
         <SectionHeading
           id="contacto-title"
