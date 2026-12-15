@@ -5,7 +5,7 @@ export const navItems: readonly {
   href: '#problemas' | '#a-medida' | '#proceso' | '#rubros';
 }[] = [
   { label: 'Problemas', href: '#problemas' },
-  { label: 'A tu medida', href: '#a-medida' },
+  { label: 'A medida', href: '#a-medida' },
   { label: 'Proceso', href: '#proceso' },
   { label: 'Rubros', href: '#rubros' }
 ];

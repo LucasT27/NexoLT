@@ -6,6 +6,7 @@ import { rubros, navItems, processSteps } from './site';
 describe('content catalogs', () => {
   it('has the seven spec problems in order', () => {
     expect(problems.map((p) => p.id)).toEqual(['stock', 'planillas', 'repetitivo', 'online', 'integraciones', 'turnos', 'consorcios']);
+    expect(problems.map((p) => p.phrase)).toEqual(['El stock nunca coincide', 'Todo vive en planillas y WhatsApp', 'Pierdo horas en tareas repetitivas', 'No me encuentran ni me compran online', 'Mis herramientas no se hablan', 'Turnos y órdenes de trabajo en papel', 'Expensas y reclamos por todos lados']);
     expect(getProblem('stock').phrase).toBe('El stock nunca coincide');
     expect(getProblem('consorcios').phrase).toBe('Expensas y reclamos por todos lados');
   });
@@ -35,6 +36,7 @@ describe('content catalogs', () => {
     expect(isProblemId(undefined)).toBe(false);
   });
   it('navigation and process match the spec', () => {
+    expect(navItems.map((n) => n.label)).toEqual(['Problemas', 'A medida', 'Proceso', 'Rubros']);
     expect(navItems.map((n) => n.href)).toEqual(['#problemas', '#a-medida', '#proceso', '#rubros']);
     expect(processSteps.map((s) => s.title)).toEqual(['Diagnóstico', 'Diseño', 'Desarrollo', 'Acompañamiento']);
   });
