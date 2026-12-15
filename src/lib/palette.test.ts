@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { accentFill, mixHex, palette, type PaletteToken } from './palette';
@@ -109,5 +109,24 @@ describe('palette', () => {
     for (const fill of backgrounds) {
       expect(contrast(palette[text], fills[fill]), `${text} on ${fill}`).toBeGreaterThanOrEqual(minimum);
     }
+  });
+
+  it('leaves no trace of the old near-black, sky-400 cyan or emerald-400 green in the source', () => {
+    const old = [['06', '0a', '13'], ['38', 'bd', 'f8'], ['34', 'd3', '99']];
+    const pattern = new RegExp(
+      old.flatMap((hex) => [`#${hex.join('')}`, `rgba?\\(\\s*${hex.map((h) => Number.parseInt(h, 16)).join(',\\s*')}\\b`]).join('|'),
+      'i'
+    );
+    const files: string[] = [];
+    const walk = (dir: string) => {
+      for (const name of readdirSync(dir)) {
+        const path = join(dir, name);
+        if (statSync(path).isDirectory()) walk(path);
+        else if (/\.(tsx?|css|svg)$/.test(name)) files.push(path);
+      }
+    };
+    walk(join(process.cwd(), 'src'));
+    expect(files.length).toBeGreaterThan(10);
+    for (const file of files) expect(readFileSync(file, 'utf8'), file).not.toMatch(pattern);
   });
 });

@@ -1,26 +1,33 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import { heroHeadlineLines as headline, slogan } from '@/content/site';
+import { accentFill, palette as color } from '@/lib/palette';
 
 /*
  * Social card for every page (Open Graph, and X through og:image).
- * Same world as the hero: night background, a technical grid that fades
- * toward the edges, the wordmark with "LT" in cyan, the hero headline and
- * the slogan. A thin problem → system → solved line keeps the meaning of
- * the three signal colors. Rendered once at build time (no dynamic input).
+ * Same world as the hero: the page navy, the SDT logo file as it is, the
+ * hero headline and the slogan. A thin problem → system → solved line keeps
+ * the meaning of the three signal colors. Rendered once at build time (no
+ * dynamic input).
  */
 
-export const alt = `NexoLT: ${headline.join(' ')}`;
+export const alt = `SDT: ${headline.join(' ')}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-const color = {
-  bg: '#060a13',
-  ink: '#e6edf6',
-  muted: '#8d9bb0',
-  accent: '#38bdf8',
-  problem: '#e0716b',
-  solved: '#34d399'
-};
+/** The logo's viewBox (76 76 2884 712), drawn 50 px tall. */
+const LOGO_HEIGHT = 50;
+const LOGO_WIDTH = Math.round((2884 / 712) * LOGO_HEIGHT);
+
+/**
+ * The approved logo file, as a data URI. Read from public/ at build time
+ * (the card is static), so the card and the site share one file.
+ */
+async function loadLogo(): Promise<string> {
+  const svg = await readFile(join(process.cwd(), 'public/brand/sdt-logo.svg'));
+  return `data:image/svg+xml;base64,${svg.toString('base64')}`;
+}
 
 /**
  * Fetches a static Archivo instance subset to `text` from Google Fonts (the
@@ -43,36 +50,10 @@ async function loadArchivo(axes: string, text: string): Promise<ArrayBuffer | nu
   }
 }
 
-/** The grid as SVG: Satori draws CSS radial gradients without transparency,
- *  so the fade toward the edges is an SVG mask. */
-function Grid() {
-  return (
-    <svg
-      width={size.width}
-      height={size.height}
-      viewBox={`0 0 ${size.width} ${size.height}`}
-      style={{ position: 'absolute', top: 0, left: 0 }}
-    >
-      <defs>
-        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-          <path d="M40 0H0V40" fill="none" stroke="rgba(56, 189, 248, 0.16)" strokeWidth="1" />
-        </pattern>
-        <radialGradient id="fade" cx="0.66" cy="0.44" r="0.62">
-          <stop offset="0.15" stopColor="#fff" />
-          <stop offset="1" stopColor="#000" />
-        </radialGradient>
-        <mask id="fade-mask">
-          <rect width={size.width} height={size.height} fill="url(#fade)" />
-        </mask>
-      </defs>
-      <rect width={size.width} height={size.height} fill="url(#grid)" mask="url(#fade-mask)" />
-    </svg>
-  );
-}
-
 export default async function OpengraphImage() {
-  const [display, body] = await Promise.all([
-    loadArchivo('120,780', `NexoLT${headline.join('')}`),
+  const [logo, display, body] = await Promise.all([
+    loadLogo(),
+    loadArchivo('120,780', headline.join('')),
     loadArchivo('100,450', slogan)
   ]);
 
@@ -102,14 +83,7 @@ export default async function OpengraphImage() {
           fontFamily: 'Archivo'
         }}
       >
-        <Grid />
-
-        {/* Satori leaves a little extra room between two text nodes; the
-            negative margin closes "Nexo" and "LT" up like the site logo. */}
-        <div style={{ display: 'flex', fontFamily: 'Archivo Display', fontSize: 40 }}>
-          <span>Nexo</span>
-          <span style={{ marginLeft: -3, color: color.accent }}>LT</span>
-        </div>
+        <img src={logo} alt="SDT" width={LOGO_WIDTH} height={LOGO_HEIGHT} />
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div
@@ -129,7 +103,8 @@ export default async function OpengraphImage() {
           <div style={{ display: 'flex', marginTop: 28, fontSize: 30, color: color.muted }}>{slogan}</div>
         </div>
 
-        {/* problem → system → solved */}
+        {/* problem → system → solved; the system box wears the logo's
+            cyan edge over its teal face, like the hero's core. */}
         <div style={{ display: 'flex', alignItems: 'center', width: 360 }}>
           <div style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color.problem }} />
           <div style={{ flexGrow: 1, height: 2, backgroundColor: color.problem, opacity: 0.55 }} />
@@ -139,7 +114,7 @@ export default async function OpengraphImage() {
               height: 22,
               border: `2px solid ${color.accent}`,
               borderRadius: 4,
-              backgroundColor: 'rgba(56, 189, 248, 0.14)'
+              backgroundColor: accentFill
             }}
           />
           <div style={{ flexGrow: 1, height: 2, backgroundColor: color.solved, opacity: 0.55 }} />

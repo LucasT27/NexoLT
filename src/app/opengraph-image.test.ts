@@ -1,5 +1,9 @@
 // @vitest-environment node
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { isValidElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { palette } from '@/lib/palette';
 import * as contacto from './contacto/opengraph-image';
 import * as root from './opengraph-image';
 
@@ -31,32 +35,66 @@ describe('social image', () => {
     expect([...png.slice(0, 8)]).toEqual([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   }, 30_000);
 
-  describe('fonts', () => {
-    // Records the options instead of drawing, and serves a fake font for each
-    // Archivo instance whose axes are not in `failing`.
-    async function fontsPassed(failing: string[]) {
-      vi.resetModules();
-      const options: { fonts?: { name: string }[] }[] = [];
-      vi.doMock('next/og', () => ({
-        ImageResponse: class {
-          constructor(_element: unknown, init: (typeof options)[number]) {
-            options.push(init);
-          }
+  // Records what the card would draw instead of drawing it, and serves a
+  // fake font for each Archivo instance whose axes are not in `failing`.
+  async function captured(failing: string[] = []) {
+    vi.resetModules();
+    const calls: { element: ReactNode; init: { fonts?: { name: string }[] } }[] = [];
+    vi.doMock('next/og', () => ({
+      ImageResponse: class {
+        constructor(element: ReactNode, init: (typeof calls)[number]['init']) {
+          calls.push({ element, init });
         }
-      }));
-      vi.stubGlobal(
-        'fetch',
-        vi.fn(async (url: string) => {
-          if (!url.includes('css2')) return new Response(new ArrayBuffer(8));
-          if (failing.some((axes) => url.includes(axes))) throw new Error('offline');
-          return new Response("src: url(https://fonts.gstatic.test/a.ttf) format('truetype');");
-        })
-      );
-      const { default: render } = await import('./opengraph-image');
-      await render();
-      vi.doUnmock('next/og');
-      return options[0].fonts;
-    }
+      }
+    }));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        if (!url.includes('css2')) return new Response(new ArrayBuffer(8));
+        if (failing.some((axes) => url.includes(axes))) throw new Error('offline');
+        return new Response("src: url(https://fonts.gstatic.test/a.ttf) format('truetype');");
+      })
+    );
+    const { default: render } = await import('./opengraph-image');
+    await render();
+    vi.doUnmock('next/og');
+    return calls[0];
+  }
+
+  /** Every element of the card, depth first. */
+  function elements(node: ReactNode): { type: unknown; props: Record<string, unknown> }[] {
+    if (Array.isArray(node)) return node.flatMap(elements);
+    if (!isValidElement<Record<string, unknown>>(node)) return [];
+    return [{ type: node.type, props: node.props }, ...elements(node.props.children as ReactNode)];
+  }
+
+  /** The card's text, joined. */
+  function text(node: ReactNode): string {
+    if (typeof node === 'string' || typeof node === 'number') return String(node);
+    if (Array.isArray(node)) return node.map(text).join(' ');
+    return isValidElement<{ children?: ReactNode }>(node) ? text(node.props.children) : '';
+  }
+
+  it('names the brand SDT in its alt text and nowhere names the previous one', async () => {
+    expect(root.alt).toBe('SDT: Dejá las planillas. Tu negocio en un solo sistema.');
+    const { element } = await captured();
+    expect(text(element)).not.toMatch(/nexo/i);
+  });
+
+  it('carries the approved logo file as it is, on the logo navy', async () => {
+    const { element } = await captured();
+    const logo = elements(element).find((el) => el.type === 'img');
+    const src = String(logo?.props.src);
+    expect(src.startsWith('data:image/svg+xml;base64,')).toBe(true);
+    const svg = Buffer.from(src.split(',')[1], 'base64').toString('utf8');
+    expect(svg).toBe(readFileSync(join(process.cwd(), 'public/brand/sdt-logo.svg'), 'utf8'));
+    expect(logo?.props.alt).toBe('SDT');
+    const card = elements(element)[0];
+    expect((card.props.style as { backgroundColor: string }).backgroundColor).toBe(palette.bg);
+  });
+
+  describe('fonts', () => {
+    const fontsPassed = async (failing: string[]) => (await captured(failing)).init.fonts;
 
     it('passes both Archivo instances when both load', async () => {
       expect((await fontsPassed([]))?.map((font) => font.name)).toEqual(['Archivo Display', 'Archivo']);
