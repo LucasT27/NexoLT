@@ -45,7 +45,7 @@ Toda la rama (tareas 1 a 10), resumida: catálogos tipados de contenido (`src/co
 
 ```bash
 npm install
-npm test                 # 17 archivos, 132 tests
+npm test                 # 18 archivos, 144 tests
 npx tsc --noEmit
 npm run build
 npm run start            # http://localhost:3000
