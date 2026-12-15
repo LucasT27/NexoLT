@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ComponentProps } from 'react';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { navItems } from '@/content/site';
@@ -8,15 +9,26 @@ import { Logo } from './logo';
 
 const PANEL_ID = 'menu-principal';
 
+/**
+ * A fragment on this page stays a plain anchor, so the URL (and its
+ * ?problema=) is left as it is. A link to another page goes through
+ * next/link: a client-side navigation that keeps the shared state (chosen
+ * problem, modules, origin) instead of reloading the site.
+ */
+function HeaderLink({ href, ...props }: ComponentProps<'a'> & { href: string }) {
+  return href.startsWith('#') ? <a href={href} {...props} /> : <Link href={href} {...props} />;
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  // On the home, plain fragments keep the current URL (and its ?problema=)
-  // intact; anywhere else the anchors lead back to the home sections.
+  // The section anchors live on the home; elsewhere they lead back to it.
+  // /contacto holds the contact section itself, so its action stays there.
   const onHome = pathname === '/';
   const toSection = (hash: string) => (onHome ? hash : `/${hash}`);
+  const contactHref = pathname === '/contacto' ? '#contacto' : toSection('#contacto');
 
   useEffect(() => {
     if (!open) return;
@@ -34,9 +46,9 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header__inner shell">
-        <a className="site-header__brand" href={onHome ? '#inicio' : '/'} aria-label="NexoLT, inicio">
+        <HeaderLink className="site-header__brand" href={onHome ? '#inicio' : '/'} aria-label="NexoLT, inicio">
           <Logo />
-        </a>
+        </HeaderLink>
 
         {/* Before the panel in the DOM so Tab moves from the button into the open menu. */}
         <button
@@ -56,16 +68,16 @@ export function SiteHeader() {
             <ul className="site-nav__list">
               {navItems.map((item) => (
                 <li key={item.href}>
-                  <a className="site-nav__link" href={toSection(item.href)} onClick={close}>
+                  <HeaderLink className="site-nav__link" href={toSection(item.href)} onClick={close}>
                     {item.label}
-                  </a>
+                  </HeaderLink>
                 </li>
               ))}
             </ul>
           </nav>
-          <a className="btn btn--primary site-header__cta" href={toSection('#contacto')} onClick={close}>
+          <HeaderLink className="btn btn--primary site-header__cta" href={contactHref} onClick={close}>
             Contá tu problema
-          </a>
+          </HeaderLink>
         </div>
       </div>
     </header>

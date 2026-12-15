@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FocusEvent, type FormEvent, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { ArrowRight, Check, CircleAlert, LoaderCircle } from 'lucide-react';
 import { problems } from '@/content/problems';
 import {
@@ -52,8 +53,8 @@ function Field({ id, label, hint, error, children }: FieldProps) {
 /**
  * The contact form. The problem select follows the problem chosen on the
  * page until the visitor picks in it. Alongside what the visitor types it
- * sends the visit context: the modules they engaged with (ruling R14: only
- * once a problem was chosen or a module touched) and where they came from.
+ * sends the visit context: the modules, only if the visitor touched one in
+ * the builder (spec 7.8), and where they came from.
  *
  * Validation runs on submit, then on blur. While sending, the button stays
  * focusable but inert (aria-disabled), so the focus is not lost and a second
@@ -107,12 +108,16 @@ export function ContactForm() {
     event.preventDefault();
     if (sendingRef.current) return;
 
-    setAttempted(true);
     const found = collectContactErrors(fields);
-    setErrors(found);
     const firstInvalid = CONTACT_FIELDS.find((field) => found[field]);
+    // Commit the messages before moving the focus, so a screen reader lands
+    // on a field that already says it is invalid and why.
+    flushSync(() => {
+      setAttempted(true);
+      setErrors(found);
+      if (firstInvalid) setStatus('idle');
+    });
     if (firstInvalid) {
-      setStatus('idle');
       controlRefs.current[firstInvalid]?.focus();
       return;
     }
@@ -127,7 +132,7 @@ export function ContactForm() {
 
     sendingRef.current = true;
     setStatus('sending');
-    const modules = state.modulesTouched || state.problemChosen ? state.modules : null;
+    const modules = state.modulesTouched ? state.modules : null;
     const ok = await sendContact(buildContactPayload(fields, { modules, origin: state.origin, gotcha }));
     sendingRef.current = false;
     setStatus(ok ? 'sent' : 'error');

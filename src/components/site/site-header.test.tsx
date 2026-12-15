@@ -27,12 +27,22 @@ describe('SiteHeader', () => {
   });
 
   it('points the anchors back to the home when rendered on another page', () => {
-    vi.mocked(usePathname).mockReturnValue('/contacto');
+    vi.mocked(usePathname).mockReturnValue('/otra');
     render(<SiteHeader />);
     for (const [name, anchor] of navLinks) {
       expect(screen.getByRole('link', { name })).toHaveAttribute('href', `/#${anchor}`);
     }
     expect(screen.getByRole('link', { name: 'Contá tu problema' })).toHaveAttribute('href', '/#contacto');
+    expect(screen.getByRole('link', { name: 'NexoLT, inicio' })).toHaveAttribute('href', '/');
+  });
+
+  it('on /contacto keeps the action on the page, which holds the form', () => {
+    vi.mocked(usePathname).mockReturnValue('/contacto');
+    render(<SiteHeader />);
+    expect(screen.getByRole('link', { name: 'Contá tu problema' })).toHaveAttribute('href', '#contacto');
+    for (const [name, anchor] of navLinks) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', `/#${anchor}`);
+    }
   });
 
   it('mobile menu button toggles aria-expanded', async () => {

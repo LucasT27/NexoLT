@@ -142,6 +142,28 @@ describe('ContactForm: validation', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it('marks the first invalid field before the focus lands on it', async () => {
+    const user = userEvent.setup();
+    renderForm();
+    // What a screen reader would read at the moment the focus arrives.
+    const name = nameInput();
+    let atFocus: { invalid: string | null; message: string | null } | null = null;
+    name.addEventListener('focus', () => {
+      const describedBy = name.getAttribute('aria-describedby');
+      atFocus = {
+        invalid: name.getAttribute('aria-invalid'),
+        message: describedBy ? (document.getElementById(describedBy)?.textContent ?? null) : null
+      };
+    });
+
+    await user.click(submitButton());
+
+    expect(document.activeElement).toBe(name);
+    expect(name).toHaveAttribute('aria-invalid', 'true');
+    expect(document.getElementById(name.getAttribute('aria-describedby') ?? '')).toHaveTextContent('Ingresá un nombre válido.');
+    expect(atFocus).toEqual({ invalid: 'true', message: 'Ingresá un nombre válido.' });
+  });
+
   it('focuses the first invalid field when earlier ones are fine', async () => {
     const user = userEvent.setup();
     renderForm();
@@ -184,6 +206,7 @@ describe('ContactForm: sending', () => {
     const user = userEvent.setup();
     renderForm();
     await user.click(screen.getByRole('button', { name: 'Elegir consorcios' }));
+    await user.click(screen.getByRole('button', { name: 'Alternar stock' }));
     await fillValid(user);
     await user.click(submitButton());
 
@@ -198,7 +221,7 @@ describe('ContactForm: sending', () => {
       email: 'ana@mail.com',
       mensaje: 'Necesito ordenar el stock',
       problema: 'Expensas y reclamos por todos lados',
-      modulos: 'Expensas, Reclamos, Avisos por WhatsApp',
+      modulos: 'Stock, Expensas, Reclamos, Avisos por WhatsApp',
       origen: 'mail:talleres',
       _gotcha: ''
     });
@@ -274,7 +297,8 @@ describe('ContactForm: sending', () => {
   });
 });
 
-describe('ContactForm: which modules travel (ruling R14)', () => {
+// Spec 7.8: the modules travel only if the visitor touched one in the builder.
+describe('ContactForm: which modules travel', () => {
   it('sends no modules when the visitor never chose a problem nor touched a module', async () => {
     const user = userEvent.setup();
     renderForm();
@@ -298,7 +322,7 @@ describe('ContactForm: which modules travel (ruling R14)', () => {
     expect(sentBody(fetchMock)).toMatchObject({ problema: '', modulos: 'Stock, Ventas, Caja' });
   });
 
-  it('sends the chosen problem’s modules when a problem was chosen', async () => {
+  it('sends the problem but not its suggested modules when no module was touched', async () => {
     const user = userEvent.setup();
     renderForm();
     await user.click(screen.getByRole('button', { name: 'Elegir turnos' }));
@@ -306,9 +330,21 @@ describe('ContactForm: which modules travel (ruling R14)', () => {
     await user.click(submitButton());
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    expect(sentBody(fetchMock)).toMatchObject({ problema: 'Turnos y órdenes de trabajo en papel', modulos: '' });
+  });
+
+  it('sends the chosen problem’s modules as shaped once the visitor touched one', async () => {
+    const user = userEvent.setup();
+    renderForm();
+    await user.click(screen.getByRole('button', { name: 'Elegir turnos' }));
+    await user.click(screen.getByRole('button', { name: 'Alternar stock' }));
+    await fillValid(user);
+    await user.click(submitButton());
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
     expect(sentBody(fetchMock)).toMatchObject({
       problema: 'Turnos y órdenes de trabajo en papel',
-      modulos: 'Clientes, Turnos, Órdenes de trabajo, Avisos por WhatsApp'
+      modulos: 'Stock, Clientes, Turnos, Órdenes de trabajo, Avisos por WhatsApp'
     });
   });
 });
