@@ -16,10 +16,12 @@ Esta tarea (10):
   - `src/app/contacto/opengraph-image.tsx`: la misma imagen para `/contacto` (al definir su propio `openGraph`, Next deja de heredar la imagen de la raíz).
   - `src/app/icon.svg`: favicon con las letras "LT". Antes `/favicon.ico` daba 404 y dejaba un error en la consola.
   - `src/lib/metadata.ts`: campos de Open Graph que comparten todas las rutas.
-  - `src/app/metadata.test.ts`: tests de la metadata de la raíz, la home y `/contacto`.
+  - `src/app/metadata.test.ts`: tests de la metadata de la raíz, la home y `/contacto`, y de qué fuente se precarga.
+  - `src/app/opengraph-image.test.ts`: `/contacto` usa la misma imagen que la raíz, y la imagen se genera aunque no se pueda bajar la fuente.
   - `docs/25-reporte-home-centro-control.md`: este reporte.
 - Modificados
-  - `src/app/layout.tsx`: metadata sin el jpg viejo; la imagen sale de la convención de archivos.
+  - `src/app/layout.tsx`: metadata sin el jpg viejo; la imagen sale de la convención de archivos. JetBrains Mono ya no se precarga (solo Archivo, la fuente del titular).
+  - `vitest.setup.ts`: el stub de canvas se aplica solo cuando hay DOM (el test de la imagen corre en entorno node).
   - `src/app/page.tsx`: canonical `/` (los links de los mails agregan `?problema=`, `?origen=` y `utm_*`).
   - `src/app/contacto/page.tsx`: canonical `/contacto` y `openGraph` propio (título, descripción y URL).
   - `src/components/hero/hero-section.tsx` y `src/app/globals.css`: el titular es un solo bloque de texto con saltos generados (ver "LCP" abajo). El texto del h1 no cambió.
@@ -43,7 +45,7 @@ Toda la rama (tareas 1 a 10), resumida: catálogos tipados de contenido (`src/co
 
 ```bash
 npm install
-npm test                 # 16 archivos, 129 tests
+npm test                 # 17 archivos, 132 tests
 npx tsc --noEmit
 npm run build
 npm run start            # http://localhost:3000
@@ -53,7 +55,7 @@ Resultados de esta tarea:
 
 | Chequeo | Resultado |
 | --- | --- |
-| `npm test` | 16 archivos, 129 tests pasan. Vitest muestra el aviso "The `runner` config loader is deprecated and will be removed in Vite 9": es conocido y no se cambió. |
+| `npm test` | 17 archivos, 132 tests pasan. Vitest muestra el aviso "The `runner` config loader is deprecated and will be removed in Vite 9": es conocido y no se cambió. |
 | `npx tsc --noEmit` | Sin errores. |
 | `npm run build` | OK. `/` 52,8 kB (161 kB de primera carga), `/contacto` 1,25 kB (109 kB), `/opengraph-image`, `/contacto/opengraph-image`, `/icon.svg`. |
 | `npm audit --audit-level=moderate` | 0 vulnerabilidades. |
@@ -71,20 +73,28 @@ QA en el navegador (build de producción, Chrome sin interfaz, 1440, 1024, 768 y
 - Movimiento reducido: nada se mueve en la primera pantalla y el simulador arranca en "Con sistema".
 - Interrupciones rápidas (clics cada 30 a 40 ms en chips, problemas, vistas y módulos): el estado final es correcto y no queda ningún elemento invisible o duplicado.
 
-Lighthouse mobile contra el build de producción (`npx lighthouse@12`, modo por defecto):
+Lighthouse mobile contra un build de producción limpio, con el código final (`npx lighthouse@12`, modo por defecto):
 
 | Corrida | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | Elemento LCP |
 | --- | --- | --- | --- | --- | --- | --- |
-| 10 | 94 | 100 | 100 | 100 | 2,9 s | `h1#hero-title` |
-| 11 | 93 | 100 | 100 | 100 | 2,9 s | `h1#hero-title` |
-| 12 | 94 | 100 | 100 | 100 | 2,9 s | `h1#hero-title` |
-| **Mediana** | **94** | **100** | **100** | **100** | **2,9 s** | titular |
+| fix1-1 | 94 | 100 | 100 | 100 | 2,88 s | `h1#hero-title` |
+| fix1-2 | 94 | 100 | 100 | 100 | 2,86 s | `h1#hero-title` |
+| fix1-3 | 92 | 100 | 100 | 100 | 3,02 s | `h1#hero-title` |
+| fix1-4 | 93 | 100 | 100 | 100 | 2,86 s | `h1#hero-title` |
+| fix1-5 | 93 | 100 | 100 | 100 | 2,86 s | `h1#hero-title` |
+| **Mediana** | **93** | **100** | **100** | **100** | **2,86 s** | titular |
 
-Las corridas 7 a 9 dieron lo mismo (94, 94, 92; LCP 2,9 s). Con estrangulamiento real (`--throttling-method=devtools`) el LCP medido fue 2,1 a 2,2 s en una primera tanda (rendimiento 89 a 94) y 2,4 a 2,9 s en la última (rendimiento 73 a 76), con un juego abierto en la misma PC. Ese modo depende mucho de la carga de la máquina.
+Desglose del LCP (mediana): TTFB 0,45 s y "render delay" 2,41 s. Las corridas anteriores (7 a 12) dieron lo mismo: rendimiento 92 a 94, LCP 2,9 s. Con estrangulamiento real (`--throttling-method=devtools`) el LCP medido fue 2,1 a 2,2 s en una primera tanda (rendimiento 89 a 94) y 2,4 a 2,9 s en la última (rendimiento 73 a 76), con un juego abierto en la misma PC. Ese modo depende mucho de la carga de la máquina.
 
 ## Riesgos o pendientes
 
-- **LCP simulado de 2,9 s, por encima de la meta de 2,5 s.** El cálculo simulado de Lighthouse suma todo el JavaScript y las fuentes que bajan antes del primer cuadro; en local Chrome pinta después del JS. Ideas para bajarlo, sin aplicar: menos JS compartido (framer-motion pesa 43 kB y usa 29 kB), una sola variante de JetBrains Mono, CSS inline. Conviene medir de nuevo en Netlify antes de tocar código.
+- **LCP simulado de 2,86 s, por encima de la meta de 2,5 s.** El cálculo simulado de Lighthouse pone en el camino del LCP todo lo que termina de bajar antes del primer cuadro. En estas pruebas eso es todo: unos 318 kB (169 kB de JS y 128 kB de fuentes) terminan en los primeros 210 ms y el primer cuadro llega entre 0,4 y 0,9 s. A la velocidad simulada (1,47 Mbps) bajar eso lleva unos 1,8 s, más 0,45 s de TTFB. Se probaron estos recortes, cada uno con 3 corridas:
+  - No precargar JetBrains Mono: queda aplicado. En Lighthouse no cambia el número, porque la fuente igual se pide antes del primer cuadro. Sí evita que compita con Archivo en el build de Netlify.
+  - framer-motion con `LazyMotion` + `m`: descartado. El configurador anima el layout, así que necesita `domMax`, que pesa lo mismo que `motion`. Cargarlo aparte bajó el JS inicial de 44 a 35 kB, pero sumó un chunk de 14 kB que también baja antes del primer cuadro: LCP 3,11 s contra 3,01 s sin el cambio.
+  - CSS inline (`experimental.inlineCss`): descartado, el LCP no cambió (3,01 s, igual que sin el cambio).
+  - `content-visibility` en las secciones de abajo: descartado. Bajó el trabajo del hilo principal de 3,6 a 2,5 s, pero el LCP quedó en 2,86 s, porque lo frena la red y no la CPU.
+- **Precarga de fuentes en builds de Windows**: Next 15.5 no precarga las fuentes de `next/font` cuando se compila en Windows (el plugin busca la ruta del loader con `/` y Windows usa `\`). En Linux, por ejemplo en Netlify, sí las precarga. Probado con un parche temporal, sin commitear: el FCP baja de 1,7 a alrededor de 1,0 s y el LCP simulado queda en 3,0 s.
+- **Qué falta para llegar a 2,5 s**: sacar unos 80 a 100 kB de lo que baja antes del primer cuadro. Las opciones que quedan cambian el diseño o el código de forma más grande y necesitan aprobación: un Archivo propio recortado a los rangos de peso y ancho que se usan (hoy 88 kB), cambiar la fuente mono por una del sistema (40 kB), o pasar las animaciones de framer-motion a CSS (44 kB). Conviene medir antes en Netlify, que usa HTTP/2 y brotli; en local es HTTP/1.1 con gzip.
 - **Texto agrandado por el usuario.** Con el tamaño de letra del navegador en 20 o 24 px aparece scroll horizontal en el marco de teléfono de los mockups (320 y 390 px), en las tarjetas del configurador (1024 px con 24 px) y en 768 px. Con el tamaño normal y con zoom no pasa. El titular sí se corrigió en esta tarea.
 - **Foco en la tira de módulos del celular**: al tabular, un módulo cortado en el borde no se desplaza entero a la vista.
 - **CLS 0,011**: el "LT" del logo se corre un poco cuando carga la fuente. Está muy debajo del límite de 0,1.
