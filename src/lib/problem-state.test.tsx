@@ -30,11 +30,36 @@ describe('problemReducer', () => {
     const touched = problemReducer(chosen, { type: 'toggleModule', id: 'reportes' });
     expect(problemReducer(touched, { type: 'selectProblem', id: 'turnos' })).toBe(touched);
   });
+  it('re-selecting the default problem before any choice marks it chosen and keeps the edited modules', () => {
+    let s = problemReducer(initialProblemState, { type: 'toggleModule', id: 'caja' });
+    s = problemReducer(s, { type: 'toggleModule', id: 'reportes' });
+    const edited = s.modules;
+    expect(s).toMatchObject({ problemId: 'stock', problemChosen: false, modulesTouched: true });
+
+    const next = problemReducer(s, { type: 'selectProblem', id: 'stock' });
+    expect(next).toMatchObject({ problemId: 'stock', problemChosen: true, modulesTouched: true });
+    expect(next.modules).toEqual(edited);
+  });
+  it('re-selecting the chosen problem after switching all its modules off restores the suggestions', () => {
+    let s = problemReducer(initialProblemState, { type: 'selectProblem', id: 'turnos' });
+    for (const id of s.modules) s = problemReducer(s, { type: 'toggleModule', id });
+    expect(s.modules).toEqual([]);
+
+    const next = problemReducer(s, { type: 'selectProblem', id: 'turnos' });
+    expect(next).toMatchObject({ problemId: 'turnos', problemChosen: true, modulesTouched: false });
+    expect(next.modules).toEqual(getProblem('turnos').modules);
+  });
   it('picking a problem after switching everything off restores its modules', () => {
     let s = initialProblemState;
     for (const id of s.modules) s = problemReducer(s, { type: 'toggleModule', id });
     s = problemReducer(s, { type: 'selectProblem', id: 'stock' });
     expect(s.modules).toEqual(getProblem('stock').modules);
+  });
+  it('switching everything off and then picking another problem restores that problem’s modules', () => {
+    let s = initialProblemState;
+    for (const id of s.modules) s = problemReducer(s, { type: 'toggleModule', id });
+    s = problemReducer(s, { type: 'selectProblem', id: 'consorcios' });
+    expect(s.modules).toEqual(getProblem('consorcios').modules);
   });
   it('init with a problem behaves like selectProblem and keeps origin; init without one only sets origin', () => {
     expect(problemReducer(initialProblemState, { type: 'init', problemId: 'consorcios', origin: 'mail' })).toMatchObject({ problemId: 'consorcios', problemChosen: true, origin: 'mail' });

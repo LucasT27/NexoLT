@@ -37,10 +37,13 @@ export function problemReducer(state: ProblemState, action: ProblemAction): Prob
       return { ...base, origin: action.origin };
     }
     case 'selectProblem':
-      // Picking the problem already chosen again would reset the modules
-      // switched on further down, so it changes nothing.
-      if (action.id === state.problemId && state.problemChosen) return state;
-      return choose(state, action.id);
+      // A different problem, or the same one with every module switched
+      // off, starts from that problem's suggested modules.
+      if (action.id !== state.problemId || state.modules.length === 0) return choose(state, action.id);
+      // Picking the problem already shown again keeps the modules the
+      // visitor shaped further down; it only marks the problem as chosen.
+      if (state.problemChosen) return state;
+      return { ...state, problemChosen: true };
     case 'toggleModule': {
       const modules = state.modules.includes(action.id)
         ? state.modules.filter((m) => m !== action.id)
