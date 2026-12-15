@@ -1,166 +1,136 @@
-# NexoLT - Landing web
+# NexoLT - Sitio web
 
-Landing institucional de NexoLT, orientada a comunicar servicios de análisis, desarrollo y acompañamiento de soluciones digitales.
+Sitio institucional de NexoLT para promocionar soluciones IT: sistemas de gestión, automatizaciones, integraciones y desarrollo web para equipos y emprendimientos de Argentina.
+
+URL pública: <https://nexolt.netlify.app/>
 
 ## Flujo de trabajo obligatorio
 
-Este proyecto se trabaja siguiendo `AGENTS.md`.
-
-Ciclo:
+Este proyecto se trabaja siguiendo [AGENTS.md](AGENTS.md):
 
 ```text
 Diagnóstico → Backlog → Tarea 1 → Implementación → QA → Corrección → Tarea 2 → Deploy → Documentación
 ```
 
-Roles internos considerados:
-- Product Manager
-- Business Analyst
-- UX Researcher
-- UI Designer
-- Frontend Developer
-- Backend Developer
-- API Designer
-- Database Specialist
-- QA Expert
-- Security Auditor
-- DevOps / Deployment Engineer
-- Project Manager
-
-## Estructura actual
-
-```text
-.
-├── AGENTS.md
-├── README.md
-├── index.html
-├── docs/
-│   ├── 00-diagnostico.md
-│   ├── 01-backlog.md
-│   ├── 02-plan-tecnico.md
-│   ├── 03-checklist-qa-security.md
-│   ├── 04-reporte-qa.md
-│   ├── 05-reporte-performance-assets.md
-│   ├── 06-reporte-formulario-seguridad.md
-│   ├── 07-reporte-separacion-css-js.md
-│   ├── 08-reporte-versionado-deploy.md
-│   └── 09-reporte-deploy-netlify.md
-├── assets/
-│   ├── css/
-│   │   └── styles.css
-│   ├── js/
-│   │   └── main.js
-│   └── social/
-│       └── og-image.jpg
-├── LOGO_INSTAGRAM.png
-├── LOGO_PAGINA.png
-├── PUBLICACION.png
-├── PUBLICACION_DOS.png
-└── PUBLICAICON_TRES.png
-```
+Cada tarea cerrada deja un reporte numerado en `docs/`.
 
 ## Stack
 
-- HTML5
-- CSS3 en `assets/css/styles.css`
-- JavaScript vanilla en `assets/js/main.js`
-- Formspree para formulario de contacto
-- Google Fonts
+| Capa | Tecnología |
+|------|------------|
+| Framework | Next.js 15 (App Router) + React 19 |
+| Lenguaje | TypeScript 5 |
+| Estilos | Tailwind CSS 3 + `src/app/globals.css` (estilos propios del sitio) |
+| Componentes UI | shadcn / 21st.dev (`src/components/ui`), Base UI, Radix Slot |
+| Animación | framer-motion, tw-animate-css |
+| Íconos | lucide-react |
+| Tipografías | `next/font/google`: Manrope (display), Inter (texto), Geist (sans) |
+| Formulario | Formspree (envío desde el cliente, sin backend propio) |
+| Hosting | Netlify + `@netlify/plugin-nextjs` |
 
-No hay build, dependencias npm ni backend propio.
+No hay base de datos ni API propia.
 
-## Ejecución local
-
-Desde la raíz del proyecto:
-
-```powershell
-python -m http.server 4173 --bind 127.0.0.1
-```
-
-Abrir:
+## Estructura
 
 ```text
-http://127.0.0.1:4173/index.html
+.
+├── AGENTS.md                 # Flujo de trabajo y reglas de calidad
+├── netlify.toml              # Build y headers de Netlify
+├── components.json           # Configuración de shadcn
+├── tailwind.config.ts
+├── public/assets/            # Imágenes, CSS/JS legacy y og-image servidos por Next
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx        # Layout raíz, metadata SEO/OG, fuentes, header y footer
+│   │   ├── page.tsx          # Home
+│   │   ├── data.ts           # Contenido del sitio (servicios, rubros, proyectos, FAQs...)
+│   │   ├── components.tsx    # Header, footer, hero de página, bandas de contacto
+│   │   ├── contact-form.tsx  # Formulario con validación y estados
+│   │   ├── home-diagnostic.tsx
+│   │   ├── model-case-tabs.tsx / model-case-demo.tsx  # Proyectos + demo de software
+│   │   ├── soluciones/  rubros/  integraciones/
+│   │   ├── implementacion/  proyectos/  contacto/
+│   │   └── globals.css
+│   ├── components/ui/        # Componentes reutilizables (bento, navbar, tabs, cards, button)
+│   └── lib/utils.ts          # Helper `cn` (clsx + tailwind-merge)
+├── docs/                     # Diagnóstico, backlog, planes y reportes por tarea
+├── prospecting/              # Material de prospección comercial (no forma parte del sitio)
+└── tools/                    # Scripts auxiliares (no forman parte del sitio)
 ```
 
-También puede abrirse `index.html` directamente en el navegador, aunque se recomienda servidor local para probar comportamiento similar a deploy.
+Los textos del sitio se editan en `src/app/data.ts`.
 
-## QA manual mínimo
+> `index.html` y `assets/` en la raíz son restos de la versión estática anterior: Next no los usa.
 
-Antes de cerrar una tarea:
-- Abrir la landing en desktop y mobile.
-- Revisar consola del navegador.
-- Probar navegación por secciones.
-- Probar menú mobile.
-- Probar tabs de "Cómo trabajamos".
-- Probar filtros de herramientas.
+## Desarrollo local
+
+Requisitos: Node.js 20 o superior y npm.
+
+```powershell
+npm install
+```
+
+```powershell
+npm run dev
+```
+
+Abrir <http://localhost:3000>.
+
+Otros scripts:
+
+```powershell
+npm run build
+```
+
+```powershell
+npm run start
+```
+
+## Variables de entorno
+
+Hoy no se necesitan. El endpoint de Formspree es público por diseño y vive en `src/app/contact-form.tsx`.
+Si en el futuro se agregan claves, van en `.env.local` (ignorado por Git) y en las variables de entorno de Netlify, nunca en el código.
+
+## QA mínimo antes de cerrar una tarea
+
+- `npm run build` sin errores.
+- `npm audit --audit-level=moderate`.
+- Revisar desktop y mobile (390px) sin overflow horizontal.
+- Revisar consola del navegador sin errores.
+- Probar navegación entre páginas y menú.
 - Probar formulario vacío, inválido y válido.
-- Revisar enlaces externos.
-- Revisar metadata SEO/social si se tocaron `<head>` o assets.
+- Revisar metadata SEO/OG si se tocó `layout.tsx` o imágenes sociales.
 
-Checklist detallado:
-
-[docs/03-checklist-qa-security.md](docs/03-checklist-qa-security.md)
+Checklist detallado: [docs/03-checklist-qa-security.md](docs/03-checklist-qa-security.md).
 
 ## Seguridad
 
-Reglas actuales:
-- No guardar claves privadas en `index.html`, `README.md` ni `docs/`.
-- No agregar tokens de Formspree, APIs o hosting al repositorio.
+- No guardar claves, tokens ni credenciales en el repo.
 - Mantener `rel="noopener noreferrer"` en enlaces `target="_blank"`.
-- Revisar cualquier cambio del formulario antes de deploy.
+- El formulario valida en el cliente y usa un campo trampa (`_gotcha`) contra bots.
+- No exponer nombres ni datos de clientes en los proyectos de referencia sin autorización.
 
-## Deploy recomendado
+## Deploy
 
-Proveedor recomendado/configurado:
-- Netlify
+Netlify despliega automáticamente cada push a `main` (repo `LucasT27/NexoLT`).
 
-Para deploy manual, subir:
-- `index.html`
-- `assets/css/styles.css`
-- `assets/js/main.js`
-- `assets/social/og-image.jpg`
-- Imágenes PNG referenciadas
-- Cualquier archivo nuevo que se agregue en futuras tareas
+Configuración (`netlify.toml`):
+- Build command: `npm run build`
+- Publish directory: `.next`
+- Plugin: `@netlify/plugin-nextjs`
 
 ## Rollback
 
-El proyecto usa Git local con rama principal `main`.
+- Un commit por tarea validada por QA.
+- Para volver atrás: en Netlify, *Deploys* → elegir el último deploy estable → *Publish deploy*.
+- Alternativa por Git: `git revert <commit>` y push a `main`.
 
-Para rollback profesional:
-- Crear commits por tarea validada.
-- Desplegar solo commits aprobados por QA.
-- Mantener identificado el último commit estable.
+## Documentación
 
-Ver detalle en [docs/08-reporte-versionado-deploy.md](docs/08-reporte-versionado-deploy.md).
+Historial completo en [`docs/`](docs/). Los más relevantes del estado actual:
 
-## Netlify
-
-URL pública:
-
-```text
-https://nexolt.netlify.app/
-```
-
-El repo incluye `netlify.toml`.
-
-Configuración:
-- Build command: vacío.
-- Publish directory: `.`.
-- Production branch: `main`.
-
-Reporte:
-
-[docs/09-reporte-deploy-netlify.md](docs/09-reporte-deploy-netlify.md)
-
-## Documentación del flujo
-
-- [docs/00-diagnostico.md](docs/00-diagnostico.md)
-- [docs/01-backlog.md](docs/01-backlog.md)
-- [docs/02-plan-tecnico.md](docs/02-plan-tecnico.md)
-- [docs/03-checklist-qa-security.md](docs/03-checklist-qa-security.md)
-- [docs/04-reporte-qa.md](docs/04-reporte-qa.md)
-- [docs/05-reporte-performance-assets.md](docs/05-reporte-performance-assets.md)
-- [docs/06-reporte-formulario-seguridad.md](docs/06-reporte-formulario-seguridad.md)
-- [docs/07-reporte-separacion-css-js.md](docs/07-reporte-separacion-css-js.md)
-- [docs/08-reporte-versionado-deploy.md](docs/08-reporte-versionado-deploy.md)
-- [docs/09-reporte-deploy-netlify.md](docs/09-reporte-deploy-netlify.md)
+- [12 - Migración a Next.js](docs/12-reporte-migracion-next.md)
+- [15 - Sitio multipágina](docs/15-reporte-multipagina.md)
+- [16 - Home orientada a soluciones IT](docs/16-reporte-home-it-solutions.md)
+- [22 - Integración de componentes 21st](docs/22-reporte-integracion-componentes-21st.md)
+- [23 - Proyectos reales y demo de software](docs/23-reporte-proyectos-reales-demo-software.md)
