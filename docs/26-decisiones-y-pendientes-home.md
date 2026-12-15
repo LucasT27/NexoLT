@@ -73,3 +73,41 @@ Detectados en las revisiones. "Resuelto" indica que se arregló en la ronda fina
 - Tipografía mono sin precarga: puede haber un cambio de fuente en las etiquetas (CLS medido 0,011).
 - Con la letra del navegador en 20–24 px, los marcos de los mockups y las fichas del armador se desbordan.
 - Mensajes de commit de las tareas 7 y 9 distintos de los del plan (sin efecto).
+
+## Fase 1 anti-IA: restar (2026-12-15)
+
+Primera fase del informe `reports/Web inmersiva sin aspecto de IA.md` (filas 1 a 6 del plan). Es casi toda resta: se saca la "piel" de plantilla y se reescribe el texto genérico, sin tocar el simulador, el banco de frases del caos, el configurador, el estado compartido (`?problema=`, `origen`), los colores, la lógica 2D/3D del hero ni el titular. No se agregaron animaciones, librerías ni dependencias.
+
+### Qué cambió
+
+1. **Cuadrícula de fondo:** `.tech-grid` sale de las cinco secciones, junto con sus variables (`--grid-line`, `--grid-size`, `--grid-focus`) y los puntos focales por sección.
+2. **Mono solo para datos reales:** `SectionHeading` queda en título y bajada (sin etiqueta mono, en todas las secciones y en `/contacto`); las tarjetas de rubros pierden el "PROBLEMA TÍPICO". La mono queda solo en las horas de los chats, las horas del registro de actividad y las celdas de planilla. Pasan a texto normal (clase `.group-label` o estilos propios): "Entra"/"Sale" del diagrama (2D y 3D), "Módulos", "Actividad", "Resultado", "Tablero", "Punto de partida", "Redes", el origen de cada fragmento (WhatsApp, Planilla, Nota) y el estado de la pantalla ("4 sin resolver", "Al día", "3 módulos"). `.mono-label` se borró.
+3. **Cromo de plantilla:** sin corchetes tipo HUD alrededor del núcleo (2D y 3D), sin flechas decorativas, y el proceso pasa a ser una lista simple: sin 01–04, sin riel y sin el encendido en cascada al hacer scroll (`IntersectionObserver` borrado; el componente ya no es de cliente). Los tests de la cascada se reemplazaron por tests de orden y contenido.
+4. **Texto:** bajada del hero, títulos y bajadas de proceso, rubros y contacto, pasos del proceso y FAQ reescritos como afirmaciones concretas. Ninguna promesa nueva: cada línea reformula una que el sitio ya hacía. El detalle antes/después está en el informe de la tarea.
+5. **Una sola persona:** "La misma persona que lee tu consulta diseña y construye la solución." va debajo de los botones del hero, y "Tu consulta la lee y la responde la misma persona que después diseña y construye la solución." cierra la sección de contacto en letra grande. Sale de la columna lateral gris. Un test de la página la limita a esos dos lugares.
+6. **Tablero del configurador:** las métricas redondas inventadas (12, 38, 240, 86 %, 42 de 48…) se reemplazan por estados del sistema que responden al caos del problema elegido ("Stock: 14 / Real: 9" → "Stock: 9 · sincronizado"; "Orden 118: falta el repuesto" → "Orden 118 · repuesto pedido"). Cada problema define `board` para sus módulos sugeridos; un módulo que el problema no sugiere muestra su `state` propio. La nota "Ejemplo ilustrativo" sigue.
+
+### Decisiones
+
+| # | Decisión | Por qué | Costo si estuvo mal |
+|---|----------|---------|---------------------|
+| F1 | La cuadrícula no se conservó en ningún lado, tampoco en el "Con sistema" del simulador. | El mockup del sistema ya es denso (barra lateral, registro, resultados); una grilla detrás suma ruido. La fase 3 ("dos materiales") decide si vuelve como material del sistema. | Agregarla con una clase acotada al mockup. |
+| F2 | El piso con rejilla del 3D y la grilla de la imagen social (`opengraph-image.tsx`) quedan como están. | El 3D no se toca en esta fase (fila 16 del plan) y la imagen social no es una sección. | Revisarlos en la fase 3. |
+| F3 | El estado de la pantalla ("4 sin resolver", "Al día") pasó a texto normal, no mono. | Es una etiqueta de interfaz, no un dato que el visitante leería en su herramienta. | Volver a poner `font-family` en una regla. |
+| F4 | En 2D el núcleo ya no "parpadea" cuando llegan los problemas: ese destello vivía en los corchetes. En 3D el brillo del piso sigue pulsando. | Pasar el destello a otro elemento habría sido una animación nueva. | Animar el borde del núcleo si se extraña. |
+| F5 | También se sacaron las flechas de los botones ("Me pasa esto", "Contá qué necesitás", "Ver cómo se resuelve", "Enviar consulta"), no solo las de rubros y links de texto. Queda la flecha ↗ en LinkedIn e Instagram, que abren pestaña nueva. | Los únicos íconos que se conservan son los funcionales: menú, cerrar y aviso de pestaña nueva. | Volver a poner la flecha en un botón puntual. |
+| F6 | Los pasos del proceso son una lista vertical (título al lado del texto desde 768 px), no cuatro columnas. | Las cuatro columnas iguales eran parte del molde; la secuencia la da el orden de lectura. La fase 2 reestructura proceso y FAQ. | Volver a la grilla de cuatro columnas sin nodos. |
+| F7 | La bajada del hero nombra WhatsApp y MercadoLibre como ejemplos y no nombra las planillas. | Decir "se conecta con las planillas" justo después de "Dejá las planillas" se contradice. Los dos ejemplos ya aparecen en el sitio (módulos y problemas). | Cambiar los ejemplos. |
+| F8 | El título de contacto pasó de "Contá tu problema" a "Contá qué se traba en tu negocio"; los botones del encabezado y del hero siguen diciendo "Contá tu problema". | El brief pedía titulares concretos; el botón y el título siguen hablando del mismo pedido. | Si se pierde la orientación al llegar desde el botón, volver a igualarlos. |
+| F9 | El subtítulo de la FAQ pasó de "Preguntas frecuentes" a "Dudas antes de escribir". | "Frecuentes" afirma una frecuencia sin datos (misma regla que "problema típico"). | Un texto. |
+| F10 | Dos versiones de la frase "una sola persona": corta en el hero, completa en el cierre de contacto. `/contacto` muestra el mismo cierre (es la misma sección). | Repetirla idéntica dos veces en la misma página se leía como relleno. | Unificar en una sola versión. |
+| F11 | Los estados del tablero viven en `problems.ts` (`board`) con un estado por defecto en `modules.ts` (`state`), y `AssembledMockup` recibe `problemId`. | Un módulo aparece en varios problemas (Ventas está en cuatro); un estado fijo por módulo no podía responder al caos de cada uno. | Mover los estados a un solo catálogo. |
+| F12 | Los números que quedan en el tablero (9, 3, 118, 6) salen del caos de cada problema; ninguno es una cifra de negocio, y un test impide números sueltos y porcentajes. "Una sola versión, sin _final_v3" es un guiño a "clientes_final_v3.xlsx". | Continuidad con el simulador; humor seco como el del banco de frases. | Cambiar un texto si el guiño no convence. |
+| F13 | No se corrió `npm run lint`. | El script es `next lint`, pero no hay ESLint instalado ni configurado: correrlo abre la instalación interactiva. | Configurar ESLint en otra tarea. |
+
+### Pendientes que cambian con esta fase
+
+- Resuelto: la FAQ "¿Sirve para cualquier rubro? Sí." (ahora "¿Sirve para mi rubro?", sin respuesta absoluta).
+- Ya no aplican: la animación de los pasos del proceso, las reglas de los pasos "lejos de las demás" y el riel con degradé que no animaba (no hay riel). La decisión R5 (etiqueta después del título) quedó sin efecto: no hay etiqueta.
+- Baja el riesgo del cambio de fuente de la mono: ahora solo la usan horas y celdas.
+- Siguen: el pie todavía dice "Soluciones IT a medida para negocios de Argentina." y la descripción de la página (metadatos) enumera las cuatro categorías; Distribución y Asociaciones comparten problema (fase 2); el detector de Impeccable no marca estos rasgos (mismo resultado antes y después: solo `nested-cards` en los fragmentos del caos y el marco del celular).
