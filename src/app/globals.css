@@ -2294,3 +2294,323 @@ textarea {
     scroll-behavior: auto !important;
   }
 }
+
+/* ------------------------------------------------------------------
+   Process (section 04): four steps on a line that lights up as they
+   enter the viewport, then the FAQs. Steps are lit by default; the
+   dimmed start only applies once the client has armed the motion.
+------------------------------------------------------------------- */
+
+.process {
+  --grid-focus: 50% 30%;
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+.process__steps {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.process__step {
+  position: relative;
+  padding: 0 0 2rem 3.25rem;
+}
+
+.process__step:last-child {
+  padding-bottom: 0;
+}
+
+/* Vertical rail on phones: from each node down to the next. */
+.process__step::before {
+  content: '';
+  position: absolute;
+  left: 1.1875rem;
+  top: 2.5rem;
+  bottom: 0.25rem;
+  width: 1px;
+  background: var(--line);
+}
+
+.process__step:last-child::before {
+  display: none;
+}
+
+.process__node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--accent-ink);
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+}
+
+.process__title {
+  padding-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.process__text {
+  max-width: 40ch;
+  color: var(--muted);
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+/* Armed (motion allowed): steps start dim and light up in view. */
+.process__steps[data-armed='true'] .process__step[data-lit='false'] .process__node {
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--muted);
+}
+
+.process__steps[data-armed='true'] .process__step[data-lit='false'] .process__title {
+  color: var(--muted);
+}
+
+.process__steps[data-armed='true'] .process__step[data-lit='false'] .process__text {
+  opacity: 0.6;
+}
+
+@media (min-width: 768px) {
+  .process__steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  .process__step {
+    padding: 3.75rem 0 0;
+  }
+
+  /* Horizontal rail: each step's line runs on to the next node. */
+  .process__step::before {
+    left: 2.5rem;
+    right: calc(-1 * clamp(1rem, 2.5vw, 2rem));
+    top: 1.25rem;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+
+  .process__step:last-child::before {
+    display: none;
+  }
+
+  .process__title {
+    padding-top: 0;
+  }
+}
+
+.process__faq {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.process__faq-title {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  font-stretch: 100%;
+  color: var(--muted);
+}
+
+.process__faq-list {
+  display: grid;
+  max-width: 52rem;
+  border-top: 1px solid var(--line);
+}
+
+.faq {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq__summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 3.5rem;
+  padding: 0.75rem 2.5rem 0.75rem 0;
+  font-weight: 550;
+  line-height: 1.35;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq__summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__summary::after {
+  content: '';
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.faq[open] > .faq__summary::after {
+  transform: translateY(-30%) rotate(-135deg);
+}
+
+@media (hover: hover) {
+  .faq__summary:hover {
+    color: var(--accent-ink);
+  }
+}
+
+.faq__answer {
+  max-width: 62ch;
+  padding: 0 2.5rem 1.25rem 0;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------------
+   Rubros (section 05): one link per kind of business, then the way
+   out for those not listed.
+------------------------------------------------------------------- */
+
+.rubros {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+  border-top: 1px solid var(--line);
+}
+
+.rubros__list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rubros__item {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  height: 100%;
+  padding: 1.125rem 3rem 1.125rem 1.125rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.rubros__item:active {
+  transform: translateY(1px);
+}
+
+.rubros__name {
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: 650;
+  font-stretch: 110%;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.rubros__hint {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.rubros__phrase {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.rubros__arrow {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.125rem;
+  color: var(--muted);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .rubros__item:hover {
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
+
+  .rubros__item:hover .rubros__arrow {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+}
+
+.rubros__close {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin-top: 2rem;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  font-weight: 550;
+  color: var(--ink);
+}
+
+.rubros__close-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+
+@media (hover: hover) {
+  .rubros__close-link:hover {
+    color: var(--accent-hover);
+  }
+}
+
+@media (min-width: 640px) {
+  .rubros__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .rubros__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+.process__step[data-lit='true']::before {
+  background: linear-gradient(90deg, var(--accent), var(--line-strong));
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+
+@media (max-width: 767.98px) {
+  .process__step[data-lit='true']::before {
+    background: linear-gradient(180deg, var(--accent), var(--line-strong));
+  }
+}
+
+.process__steps[data-armed='true'] .process__step[data-lit='false']::before {
+  background: var(--line);
+}
