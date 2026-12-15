@@ -21,7 +21,8 @@ describe('root layout fonts', () => {
 
 describe('route metadata', () => {
   it('root: shared Open Graph fields and no hard-coded image (opengraph-image.tsx supplies it)', () => {
-    expect(rootMetadata.openGraph).toMatchObject({ siteName: 'NexoLT', locale: 'es_AR', type: 'website', url: '/' });
+    expect(rootMetadata.title).toBe('SDT · Soluciones IT a medida para tu negocio');
+    expect(rootMetadata.openGraph).toMatchObject({ siteName: 'SDT', locale: 'es_AR', type: 'website', url: '/' });
     expect(rootMetadata.openGraph).not.toHaveProperty('images');
     expect(rootMetadata.twitter).toMatchObject({ card: 'summary_large_image' });
   });
@@ -33,13 +34,20 @@ describe('route metadata', () => {
   it('/contacto: its own og:title and og:url, keeping the shared fields', () => {
     expect(contactoMetadata.alternates).toEqual({ canonical: '/contacto' });
     expect(contactoMetadata.openGraph).toMatchObject({
-      title: 'Contacto · NexoLT',
+      title: 'Contacto · SDT',
       description: contactoMetadata.description,
       url: '/contacto',
-      siteName: 'NexoLT',
+      siteName: 'SDT',
       locale: 'es_AR',
       type: 'website'
     });
     expect(contactoMetadata.openGraph).not.toHaveProperty('images');
+  });
+
+  it('names the brand only as SDT (the site URL is left as it is)', () => {
+    for (const metadata of [rootMetadata, homeMetadata, contactoMetadata]) {
+      const { metadataBase: _url, ...text } = metadata;
+      expect(JSON.stringify(text)).not.toMatch(/nexo/i);
+    }
   });
 });

@@ -9,7 +9,7 @@ import type { Metadata } from 'next';
  * src/app/contacto/opengraph-image.tsx).
  */
 export const openGraphBase = {
-  siteName: 'NexoLT',
+  siteName: 'SDT',
   locale: 'es_AR',
   type: 'website'
 } as const satisfies NonNullable<Metadata['openGraph']>;

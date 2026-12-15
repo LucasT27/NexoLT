@@ -33,7 +33,16 @@ describe('SiteHeader', () => {
       expect(screen.getByRole('link', { name })).toHaveAttribute('href', `/#${anchor}`);
     }
     expect(screen.getByRole('link', { name: 'Contá tu problema' })).toHaveAttribute('href', '/#contacto');
-    expect(screen.getByRole('link', { name: 'NexoLT, inicio' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'SDT, inicio' })).toHaveAttribute('href', '/');
+  });
+
+  it('brands the home link with the SDT logo file, named SDT', () => {
+    render(<SiteHeader />);
+    const home = screen.getByRole('link', { name: 'SDT, inicio' });
+    expect(home).toHaveAttribute('href', '#inicio');
+    const logo = screen.getByRole('img', { name: 'SDT' });
+    expect(home).toContainElement(logo);
+    expect(logo).toHaveAttribute('src', '/brand/sdt-logo.svg');
   });
 
   it('on /contacto keeps the action on the page, which holds the form', () => {

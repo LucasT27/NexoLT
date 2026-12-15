@@ -61,7 +61,7 @@ export const slogan = 'Si tiene solución, no es un problema.';
 export const illustrativeNote = 'Ejemplo ilustrativo. Se diseña a medida de tu negocio.';
 
 /*
- * Who answers. NexoLT is one person (PRODUCT.md), said without first person.
+ * Who answers. SDT is one person (PRODUCT.md), said without first person.
  * Shown in exactly two places: a short line under the hero actions and the
  * close of the contact section. Not repeated anywhere else.
  */

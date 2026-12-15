@@ -8,7 +8,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="site-footer__inner shell">
         <div className="site-footer__brand">
-          <Link href="/" aria-label="NexoLT, inicio">
+          <Link href="/" aria-label="SDT, inicio">
             <Logo />
           </Link>
           <p className="site-footer__slogan">{slogan}</p>

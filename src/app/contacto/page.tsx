@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { ContactSection } from '@/components/contact/contact-section';
 import { openGraphBase } from '@/lib/metadata';
 
-const title = 'Contacto · NexoLT';
+const title = 'Contacto · SDT';
 const description =
   'Contá qué se traba en tu negocio y recibí la respuesta en tu email. Sistemas de gestión, automatizaciones, integraciones y webs a medida.';
 

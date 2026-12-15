@@ -307,19 +307,11 @@ p {
    Logo
 ------------------------------------------------------------------- */
 
+/* The logo file, sized by its letter height: the letters fill the whole
+   height of its viewBox. */
 .logo {
-  display: inline-block;
-  font-family: var(--font-sans);
-  font-size: 1.3125rem;
-  font-weight: 800;
-  font-stretch: 125%;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
-.logo__lt {
-  color: var(--accent);
+  width: auto;
+  height: 1.375rem;
 }
 
 /* ------------------------------------------------------------------

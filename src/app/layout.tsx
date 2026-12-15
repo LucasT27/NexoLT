@@ -11,7 +11,7 @@ const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-
 // spreadsheet cells), so it shouldn't compete with Archivo (the headline, the LCP element) for the first bytes.
 const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', preload: false });
 
-const title = 'NexoLT · Soluciones IT a medida para tu negocio';
+const title = 'SDT · Soluciones IT a medida para tu negocio';
 const description =
   'Sistemas de gestión, automatizaciones, integraciones y webs a medida para pymes y emprendimientos de Argentina. Elegí tu problema y mirá cómo se resuelve.';
 

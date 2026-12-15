@@ -46,7 +46,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header__inner shell">
-        <HeaderLink className="site-header__brand" href={onHome ? '#inicio' : '/'} aria-label="NexoLT, inicio">
+        <HeaderLink className="site-header__brand" href={onHome ? '#inicio' : '/'} aria-label="SDT, inicio">
           <Logo />
         </HeaderLink>
 
