@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Archivo, JetBrains_Mono } from 'next/font/google';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
+import { openGraphBase } from '@/lib/metadata';
 import { ProblemProvider } from '@/lib/problem-state';
 import './globals.css';
 
@@ -12,19 +13,14 @@ const title = 'NexoLT · Soluciones IT a medida para tu negocio';
 const description =
   'Sistemas de gestión, automatizaciones, integraciones y webs a medida para pymes y emprendimientos de Argentina. Elegí tu problema y mirá cómo se resuelve.';
 
+// The social image comes from the file convention (src/app/opengraph-image.tsx):
+// Next adds it as og:image and twitter:image, with size and alt.
 export const metadata: Metadata = {
   metadataBase: new URL('https://nexolt.netlify.app'),
   title,
   description,
-  openGraph: {
-    title,
-    description,
-    url: 'https://nexolt.netlify.app/',
-    siteName: 'NexoLT',
-    images: ['/assets/social/og-image.jpg'],
-    locale: 'es_AR',
-    type: 'website'
-  }
+  openGraph: { ...openGraphBase, title, description, url: '/' },
+  twitter: { card: 'summary_large_image' }
 };
 
 export const viewport: Viewport = {
