@@ -629,6 +629,312 @@ p {
 }
 
 /* ------------------------------------------------------------------
+   Hero: headline, actions, problem chips and the flow diagram.
+   Phones read copy, chips, diagram in one column; from 1024px the
+   diagram sits beside the copy and the chips run under both.
+------------------------------------------------------------------- */
+
+.hero {
+  --grid-focus: 50% 84%;
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-areas:
+    'copy'
+    'chips'
+    'stage';
+  row-gap: clamp(2.25rem, 5vw, 3rem);
+}
+
+.hero__copy {
+  grid-area: copy;
+}
+
+.hero__title {
+  max-width: 15ch;
+  font-size: clamp(2.375rem, 1.5rem + 2.6vw, 3.5rem);
+}
+
+.hero__intro {
+  max-width: 44ch;
+  margin-top: clamp(1rem, 2.5vw, 1.5rem);
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+.hero__actions .btn {
+  flex: 1 1 13rem;
+}
+
+@media (min-width: 560px) {
+  .hero__actions .btn {
+    flex: 0 0 auto;
+  }
+}
+
+.hero-chips {
+  grid-area: chips;
+}
+
+.hero-chips__label {
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.hero-chips__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* A problem chip. The dot is the problem marker: hollow until the chip
+   feeds the diagram, then filled, so the state never rests on color. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-align: left;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.chip:active {
+  transform: translateY(1px);
+}
+
+.chip__dot {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1.5px solid var(--problem);
+  border-radius: 50%;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+.chip[aria-pressed='true'] .chip__dot {
+  background: var(--problem);
+}
+
+@media (hover: hover) {
+  .chip[aria-pressed='false']:hover {
+    border-color: var(--muted);
+    background: var(--surface-2);
+  }
+}
+
+.hero-stage {
+  grid-area: stage;
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 40rem;
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    --grid-focus: 78% 46%;
+  }
+
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-areas:
+      'copy stage'
+      'chips chips';
+    align-items: center;
+    column-gap: clamp(3rem, 5vw, 4.5rem);
+    row-gap: clamp(2.5rem, 4vw, 3.5rem);
+  }
+
+  .hero-stage {
+    max-width: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Flow diagram (2D): inputs (problem) -> core (system) -> outputs
+   (solved). Boxes are placed in percentages of the same box the SVG
+   uses as its viewBox, so wires and boxes stay aligned at any width.
+------------------------------------------------------------------- */
+
+.flow {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 600 / 330;
+  container-type: inline-size;
+}
+
+.flow__wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.flow__wire {
+  fill: none;
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Problems arrive on broken, dashed traces; results leave on clean ones. */
+.flow__wire--in {
+  stroke: var(--problem);
+  stroke-opacity: 0.55;
+  stroke-dasharray: 3 4;
+}
+
+.flow__wire--out {
+  stroke: var(--solved);
+  stroke-opacity: 0.6;
+}
+
+.flow__brackets {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.55;
+}
+
+.flow__packet--in {
+  fill: var(--problem-ink);
+}
+
+.flow__packet--out {
+  fill: var(--solved-ink);
+}
+
+.flow__head {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.flow__head--in {
+  color: var(--problem-ink);
+}
+
+.flow__head--out {
+  color: var(--solved-ink);
+}
+
+.flow__list {
+  padding: 0;
+  list-style: none;
+}
+
+.flow__node,
+.flow__core {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0.125rem 0.3125rem;
+  border: 1px solid;
+  border-radius: 4px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.flow__node {
+  font-size: clamp(0.75rem, 2.4cqi, 0.9375rem);
+}
+
+.flow__node--in {
+  border-color: color-mix(in srgb, var(--problem) 55%, transparent);
+  background: color-mix(in srgb, var(--problem) 9%, var(--bg));
+  color: var(--problem-ink);
+}
+
+.flow__node--out {
+  border-color: color-mix(in srgb, var(--solved) 55%, transparent);
+  background: color-mix(in srgb, var(--solved) 8%, var(--bg));
+  color: var(--solved-ink);
+}
+
+.flow__core {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, var(--bg));
+  color: var(--accent-ink);
+  font-size: clamp(0.8125rem, 2.7cqi, 1.0625rem);
+  font-weight: 650;
+  font-stretch: 108%;
+  text-wrap: balance;
+}
+
+/* Crossfading labels share one grid cell, so the box never resizes. */
+.flow__text {
+  grid-area: 1 / 1;
+}
+
+/* Ports: where a wire plugs into a box. */
+.flow__node::after,
+.flow__core::before,
+.flow__core::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 1px;
+}
+
+.flow__node--in::after {
+  right: -3.5px;
+  background: var(--problem);
+}
+
+.flow__node--out::after {
+  left: -3.5px;
+  background: var(--solved);
+}
+
+.flow__core::before {
+  left: -3.5px;
+  background: var(--accent);
+}
+
+.flow__core::after {
+  right: -3.5px;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow__packets {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
    Form controls (base; the contact form builds on these)
 ------------------------------------------------------------------- */
 

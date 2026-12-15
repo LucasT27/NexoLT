@@ -1,0 +1,101 @@
+import { describe, expect, it } from 'vitest';
+import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { getProblem, heroProblemIds } from '@/content/problems';
+import { illustrativeNote } from '@/content/site';
+import { ProblemProvider } from '@/lib/problem-state';
+import { FlowDiagram2D } from './flow-diagram-2d';
+import { HeroSection } from './hero-section';
+
+function renderHero() {
+  return render(
+    <ProblemProvider>
+      <HeroSection />
+    </ProblemProvider>
+  );
+}
+
+const chipGroup = () => screen.getByRole('group', { name: 'Elegí lo que te pasa hoy' });
+const diagram = () => screen.getByRole('group', { name: /lo que entra/i });
+
+describe('HeroSection', () => {
+  it('clicking a hero chip selects that problem and the diagram shows its inputs and outputs', async () => {
+    const user = userEvent.setup();
+    renderHero();
+
+    const chip = within(chipGroup()).getByRole('button', { name: 'Turnos y órdenes de trabajo en papel' });
+    await user.click(chip);
+    expect(chip).toHaveAttribute('aria-pressed', 'true');
+
+    // jsdom reports no reduced-motion preference, so the labels crossfade:
+    // wait for the new ones to settle and the old ones to leave.
+    const turnos = getProblem('turnos');
+    await waitFor(() => {
+      for (const label of [...turnos.inputs, ...turnos.outputs]) {
+        expect(within(diagram()).getByText(label)).toBeVisible();
+      }
+      expect(within(diagram()).queryByText('Planilla de stock')).not.toBeInTheDocument();
+    });
+  });
+
+  it('renders exactly the five hero chips', () => {
+    renderHero();
+    const group = chipGroup();
+    const pressed = within(group).queryAllByRole('button', { pressed: true });
+    const notPressed = within(group).queryAllByRole('button', { pressed: false });
+
+    expect(pressed.length + notPressed.length).toBe(5);
+    expect(within(group).getAllByRole('button').map((chip) => chip.textContent)).toEqual(
+      heroProblemIds.map((id) => getProblem(id).phrase)
+    );
+    // Before any choice the diagram shows the default problem, and its chip says so.
+    expect(pressed).toHaveLength(1);
+    expect(pressed[0]).toHaveTextContent('El stock nunca coincide');
+  });
+
+  it('leads with the headline and the two actions', () => {
+    renderHero();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Del desorden a un sistema hecho a tu medida.');
+    expect(screen.getByRole('link', { name: 'Contá tu problema' })).toHaveAttribute('href', '#contacto');
+    expect(screen.getByRole('link', { name: /ver cómo se resuelve/i })).toHaveAttribute('href', '#problemas');
+  });
+
+  it('captions the diagram as an illustrative example', () => {
+    renderHero();
+    const figure = screen.getByRole('figure');
+    expect(figure).toContainElement(diagram());
+    expect(within(figure).getByText(illustrativeNote).tagName).toBe('FIGCAPTION');
+  });
+});
+
+describe('FlowDiagram2D', () => {
+  const stock = getProblem('stock');
+  const turnos = getProblem('turnos');
+
+  it('draws three inputs, the core and three outputs', () => {
+    render(<FlowDiagram2D problem={stock} animated={false} />);
+    const flow = diagram();
+    expect(within(flow).getByText('Tu sistema a medida')).toBeInTheDocument();
+    expect(within(within(flow).getByRole('list', { name: 'Entra' })).getAllByRole('listitem').map((li) => li.textContent)).toEqual(stock.inputs);
+    expect(within(within(flow).getByRole('list', { name: 'Sale' })).getAllByRole('listitem').map((li) => li.textContent)).toEqual(stock.outputs);
+  });
+
+  it('moves pulses along the paths only when animated', () => {
+    const { container, rerender } = render(<FlowDiagram2D problem={stock} animated />);
+    expect(container.querySelectorAll('animateMotion')).toHaveLength(6);
+
+    rerender(<FlowDiagram2D problem={stock} animated={false} />);
+    expect(container.querySelectorAll('animateMotion')).toHaveLength(0);
+    expect(container.querySelectorAll('animate')).toHaveLength(0);
+  });
+
+  it('crossfades to the new labels when the problem changes', async () => {
+    const { rerender } = render(<FlowDiagram2D problem={stock} animated />);
+    rerender(<FlowDiagram2D problem={turnos} animated />);
+
+    for (const label of [...turnos.inputs, ...turnos.outputs]) {
+      expect(within(diagram()).getByText(label)).toBeInTheDocument();
+    }
+    await waitFor(() => expect(within(diagram()).queryByText('Planilla de stock')).not.toBeInTheDocument());
+  });
+});
