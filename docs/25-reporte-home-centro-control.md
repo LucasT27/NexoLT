@@ -35,7 +35,7 @@ Toda la rama (tareas 1 a 10), resumida: catálogos tipados de contenido (`src/co
 
 ## Qué se implementó
 
-- **Imagen social**: `og:image` y `twitter:image` con tamaño, tipo y texto alternativo, en `/` y en `/contacto`. Usa Archivo (bajada de Google Fonts en el build); si no hay red, cae a la fuente por defecto de `next/og` y el build no se rompe.
+- **Imagen social**: `og:image` y `twitter:image` con tamaño, tipo y texto alternativo, en `/` y en `/contacto`. Usa Archivo, bajada de Google Fonts en el build. Si la API de fuentes de Google (CSS2) responde con error o no contesta a tiempo, la imagen sale con la fuente por defecto de `next/og` y el build sigue. Sin red, en cambio, el build se corta antes: `next/font` también baja de Google Fonts las fuentes del sitio.
 - **Metadata**: `metadataBase` `https://nexolt.netlify.app`, Open Graph común (`siteName`, `locale es_AR`, `type website`), canonical por página, `summary_large_image` en Twitter.
 - **LCP**: el elemento LCP medido por Lighthouse pasó de ser el párrafo de introducción a ser el titular. Las dos frases del h1 eran dos `span` en bloque y Chrome las medía por separado (cada una más chica que el párrafo). Ahora son inline con saltos generados por CSS, así el titular es un solo bloque. Los cortes de línea quedan igual que antes: "Dejá las planillas. / Tu negocio en / un solo sistema." en 390, 768, 1024 y 1440 px.
 - **Seguridad de dependencias**: `npm audit` pasó de 8 vulnerabilidades (1 crítica en Next, 5 altas, 2 moderadas) a 0 con `npm audit fix`, sin `--force`.
@@ -84,7 +84,7 @@ Lighthouse mobile contra un build de producción limpio, con el código final (`
 | fix1-5 | 93 | 100 | 100 | 100 | 2,86 s | `h1#hero-title` |
 | **Mediana** | **93** | **100** | **100** | **100** | **2,86 s** | titular |
 
-Desglose del LCP (mediana): TTFB 0,45 s y "render delay" 2,41 s. Las corridas anteriores (7 a 12) dieron lo mismo: rendimiento 92 a 94, LCP 2,9 s. Con estrangulamiento real (`--throttling-method=devtools`) el LCP medido fue 2,1 a 2,2 s en una primera tanda (rendimiento 89 a 94) y 2,4 a 2,9 s en la última (rendimiento 73 a 76), con un juego abierto en la misma PC. Ese modo depende mucho de la carga de la máquina.
+Desglose del LCP (mediana): TTFB 0,45 s y "render delay" 2,41 s. Las corridas anteriores (7 a 12) dieron lo mismo: rendimiento 92 a 94, LCP 2,9 s. Con estrangulamiento real (`--throttling-method=devtools`) el LCP medido fue 2,1 a 2,2 s en una primera tanda, con un build anterior (rendimiento 89 a 94), y 2,4 a 2,9 s en la última (rendimiento 73 a 76), con un juego abierto en la misma PC. Ese modo depende mucho de la carga de la máquina.
 
 ## Riesgos o pendientes
 
@@ -105,14 +105,30 @@ Desglose del LCP (mediana): TTFB 0,45 s y "render delay" 2,41 s. Las corridas an
   - WhatsApp como canal de contacto.
   - Alinear los colores de Instagram y de los mails con la paleta nueva.
   - Apartado futuro de empresas que trabajaron con NexoLT, solo con su permiso.
-- **Propuestas de texto para revisar con el dueño** (no se cambiaron):
-  - Rubros: "mirá el problema que más se repite" → "mirá un problema típico".
+- **Propuestas de texto para revisar con el dueño** (no se cambiaron; la de rubros se aplicó en la ronda final, ver abajo):
   - FAQ: "Sí. El alcance se adapta…" afirma demasiado; y "APIs" es jerga para el público.
   - Distribución y Asociaciones y clubes muestran la misma frase ("Todo vive en planillas y WhatsApp"). Una de las dos podría usar "Mis herramientas no se hablan".
 
+## Ronda final de correcciones
+
+Después de la revisión completa de la rama (2026-12-15):
+
+- **Hero en celulares**: debajo de 768 px los chips no se muestran (decisión del dueño): el selector de §02, justo después, es el que elige el problema. La grilla del hero queda con dos filas, así no sobra espacio debajo del diagrama. `?problema=` sigue llegando al diagrama. Tablets y computadoras mantienen los chips.
+- **Formulario**: al enviar con errores, los mensajes quedan aplicados antes de mover el foco al primer campo inválido, así un lector de pantalla llega a un campo que ya dice qué está mal.
+- **Módulos en la consulta**: `modulos` viaja solo si el visitante tocó algún módulo en §03 (spec 7.8, "si tocó alguno"). Elegir un problema sin tocar módulos manda el problema y `modulos` vacío.
+- **Escena 3D**: el canvas ya no toma el puntero (r3f le ponía `pointer-events: auto`); el parallax sigue funcionando porque escucha en `window`. El monitor de cuadros lentos no mide los dos primeros cuadros (compilación de shaders), que en una GPU integrada débil podían forzar el 2D sin motivo; ahora es una función pura con tests (`createFrameMonitor` en `src/lib/capability.ts`).
+- **Mismo ciclo en 2D y 3D**: los tiempos del ciclo (duración, llegada al núcleo, salida, destello) viven en `src/components/hero/flow-timing.ts`.
+- **Header en `/contacto`**: "Contá tu problema" va a `#contacto` de la misma página en lugar de recargar la home. Los links a secciones de la home usan `next/link`, una navegación del lado del cliente que conserva el problema elegido, los módulos y el origen.
+- **Proceso**: los pasos esperan el primer aviso del observer antes de atenuarse, así `/implementacion` (que redirige a `/#proceso`) ya no hace el parpadeo encendido → apagado → encendido.
+- **Rubros**: la bajada dice "Elegí el tuyo y mirá un problema típico." y la etiqueta de cada rubro pasa de "Se suele decir" a "Problema típico", sin afirmar frecuencias.
+- **Imagen social**: usa las dos variantes de Archivo o ninguna (con una sola mezclaba fuentes y le faltaban caracteres). El titular sale de `src/content/site.ts`, el mismo texto que el h1.
+- **Netlify**: encabezados de seguridad básicos para todas las rutas (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, todavía sin CSP) y Node 22 fijado con `NODE_VERSION`. El README pide Node 20.9 o superior (lo exige `sharp`).
+- **Orden**: `*.tsbuildinfo` en `.gitignore`, `PRODUCT.md` apunta a `src/content/`, se borró la clase `.tabular` sin uso y dos detalles de código.
+
+Resultado: 18 archivos y 144 tests pasan, `npx tsc --noEmit` y `npm run build` sin errores.
+
 ## Siguiente paso recomendado
 
-1. Ronda final de correcciones ya decidida: ocultar los chips del hero en celulares (< 768 px), `pointer-events: none` en el canvas 3D y no contar el primer cuadro en el monitor de cuadros lentos.
-2. Revisión completa de la rama y merge a `main`.
-3. Deploy en Netlify, Lighthouse contra la URL publicada y una consulta de prueba del dueño por el formulario.
-4. Revisar las propuestas de texto y empezar por las páginas por rubro.
+1. Merge a `main`.
+2. Deploy en Netlify, Lighthouse contra la URL publicada, revisar con `curl -I` que lleguen los encabezados nuevos y una consulta de prueba del dueño por el formulario.
+3. Revisar las propuestas de texto que quedan y empezar por las páginas por rubro.

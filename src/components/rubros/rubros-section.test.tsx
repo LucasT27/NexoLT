@@ -38,6 +38,13 @@ describe('RubrosSection', () => {
     }
   });
 
+  it('offers a typical problem per rubro, with no claim about how often it happens', () => {
+    const { container } = renderSection();
+    expect(screen.getByText(/Elegí el tuyo y mirá un problema típico\./)).toBeInTheDocument();
+    expect(screen.getAllByText('Problema típico')).toHaveLength(rubros.length);
+    expect(container.textContent ?? '').not.toMatch(/más se repite|se suele decir/i);
+  });
+
   it('lists asociaciones y clubes without mentioning CannaERP', () => {
     const { container } = renderSection();
     expect(screen.getByText('Asociaciones y clubes')).toBeInTheDocument();

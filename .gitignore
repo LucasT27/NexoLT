@@ -21,6 +21,7 @@ build/
 out/
 .vercel/
 .netlify/
+*.tsbuildinfo
 
 # Environment / secrets
 .env

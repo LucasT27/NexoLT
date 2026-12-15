@@ -34,7 +34,7 @@ El sitio existe para conseguir clientes para soluciones IT a medida: sistemas de
 
 ## Capabilities and Constraints
 
-- Sitio en Next.js 15 + TypeScript + Tailwind, deploy en Netlify. Contenido centralizado en `src/app/data.ts`.
+- Sitio en Next.js 15 + TypeScript + Tailwind, deploy en Netlify. Contenido centralizado en `src/content/` (catálogos de problemas y módulos, y los textos del sitio).
 - Tipos de solución que se ofrecen: sistemas de gestión y ERP para pymes, sistemas para talleres (autos/motos), sistemas para administración de consorcios, automatizaciones, integraciones, webs y ecommerce.
 - NexoLT es una sola persona y el sitio es anónimo: sin nombre ni foto del dueño. No mostrar ni insinuar un equipo que no existe.
 - Voz: neutral y centrada en el visitante (voseo imperativo: "Elegí", "Contá"), sin "nosotros" ni primera persona.

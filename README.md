@@ -113,7 +113,7 @@ El hero siempre pinta el diagrama 2D (SVG). La escena 3D se carga recién despu�
 
 ## Desarrollo local
 
-Requisitos: Node.js 20 o superior y npm.
+Requisitos: Node.js 20.9 o superior (lo pide `sharp`, que Next usa para las imágenes) y npm. Netlify compila con Node 22, fijado en `netlify.toml`.
 
 ```powershell
 npm install
@@ -186,6 +186,8 @@ Configuración (`netlify.toml`):
 - Build command: `npm run build`
 - Publish directory: `.next`
 - Plugin: `@netlify/plugin-nextjs`
+- Node: 22 (`[build.environment] NODE_VERSION`)
+- Encabezados de seguridad básicos en todas las rutas: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY` y `Permissions-Policy` sin cámara, micrófono ni ubicación. Todavía sin CSP.
 
 ## Rollback
 

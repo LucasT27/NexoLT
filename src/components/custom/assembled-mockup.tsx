@@ -14,7 +14,7 @@ export type AssembledMockupProps = {
   id?: string;
 };
 
-const EMPTY_STATE_TEXT ='Prendé un módulo para ver cómo se arma tu sistema.';
+const EMPTY_STATE_TEXT = 'Prendé un módulo para ver cómo se arma tu sistema.';
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 

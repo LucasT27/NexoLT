@@ -1,5 +1,5 @@
 type SectionHeadingProps = {
-  /** Id of the <h2>, for the section's aria-labelledby. */
+  /** Id of the title (an <h2>, or the <h1> at level 1), for the section's aria-labelledby. */
   id: string;
   /** Short technical tag (a word or two). Rendered after the title as a
    *  panel label on a hairline, never as a kicker above it. */
