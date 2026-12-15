@@ -675,8 +675,17 @@ p {
   font-size: clamp(2.125rem, 9.6vw, 2.75rem);
 }
 
-.hero__title-line {
-  display: block;
+/* The lines stay inline and the break is generated, so the whole headline
+   is one block of text: the browser then measures it as a single LCP
+   candidate, larger than the intro (two block spans were each smaller).
+   A forced break turns text-wrap: balance off, so the balanced break of
+   the second sentence is forced too: "Tu negocio en / un solo sistema.".
+   The phrase can still wrap, so a narrow screen or a larger text setting
+   never pushes it past the edge. */
+.hero__title-line:first-child::after,
+.hero__title-end::before {
+  content: '\A';
+  white-space: pre;
 }
 
 @media (min-width: 768px) {

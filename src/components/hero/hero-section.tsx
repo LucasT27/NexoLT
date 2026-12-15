@@ -13,11 +13,13 @@ export function HeroSection() {
       <div className="hero__inner shell">
         <div className="hero__copy">
           {/* One sentence per span, joined by a real space: the text reads as
-              the exact headline, and wide screens can set each sentence on
-              its own line (see .hero__title-line). */}
+              the exact headline, and each sentence starts its own line (see
+              .hero__title-line). "un solo sistema." starts a line too. */}
           <h1 id="hero-title" className="hero__title">
             <span className="hero__title-line">Dejá las planillas.</span>{' '}
-            <span className="hero__title-line">Tu negocio en un solo sistema.</span>
+            <span className="hero__title-line">
+              Tu negocio en <span className="hero__title-end">un solo sistema.</span>
+            </span>
           </h1>
           <p className="hero__intro">
             Sistemas de gestión, automatizaciones, integraciones y webs diseñados para cómo trabaja tu negocio y
