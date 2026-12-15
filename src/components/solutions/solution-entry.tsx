@@ -14,9 +14,10 @@ type SolutionEntryProps = {
 /**
  * Tells the shared problem state which solution page the visitor is on, so
  * the page's contact form preselects its problem and sends its origin. What
- * the visitor already has (a ?problema= or ?origen= in the URL, a problem
- * picked earlier) wins. Keyed on the props: going from one solution page to
- * another can reuse this component. Renders nothing.
+ * the visitor brought (a ?problema= or ?origen= in the URL, a problem they
+ * picked) wins; what an earlier solution page set is replaced. Keyed on the
+ * props: going from one solution page to another can reuse this component.
+ * Renders nothing.
  */
 export function SolutionEntry({ problemId, origin }: SolutionEntryProps) {
   const { enterPage } = useProblemState();

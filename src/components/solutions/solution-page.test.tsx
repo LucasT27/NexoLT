@@ -100,6 +100,27 @@ describe('SolutionPage', () => {
     ]);
   });
 
+  // The provider lives in the layout, so its state survives client-side
+  // navigation; the same tree re-rendered with another solution stands in for it.
+  it('the contact form follows the page when the visitor moves to another solution', () => {
+    const page = (slug: SolutionSlug) => (
+      <ProblemProvider>
+        <SolutionPage solution={solution(slug)} projects={[]} />
+        <OriginProbe />
+      </ProblemProvider>
+    );
+    const { rerender } = render(page('integraciones'));
+    expect(problemSelect().value).toBe('integraciones');
+
+    rerender(page('webs-y-tiendas'));
+    expect(problemSelect().value).toBe('online');
+    expect(screen.getByText('origin:webs-y-tiendas')).toBeInTheDocument();
+
+    rerender(page('sistemas-de-gestion'));
+    expect(problemSelect().value).toBe('');
+    expect(screen.getByText('origin:sistemas-de-gestion')).toBeInTheDocument();
+  });
+
   it('shows its published projects under a title of its own, before the other solutions', () => {
     const { container } = renderPage('integraciones', [conector]);
 
