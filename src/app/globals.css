@@ -587,8 +587,8 @@ p {
 
 /* ------------------------------------------------------------------
    Hero: headline, actions, problem chips and the flow diagram.
-   Phones read copy, then the diagram, and no chips: the picker in §02,
-   right below, does the choosing there. Tablets read copy, chips,
+   Phones read copy, then the diagram, and no chips: the simulator's
+   picker (#problemas) does the choosing there. Tablets read copy, chips,
    diagram; from 1024px the diagram sits beside the copy and the chips
    run under both.
 ------------------------------------------------------------------- */
@@ -697,8 +697,8 @@ p {
   }
 }
 
-/* Phones skip the chips: §02's picker, right after the hero, does the
-   choosing (owner, 2026-12-15). A ?problema= link still reaches the
+/* Phones skip the chips: the simulator's picker does the choosing
+   (owner, 2026-12-15). A ?problema= link still reaches the
    diagram through the shared state. */
 @media (max-width: 767.98px) {
   .hero-chips {
@@ -950,6 +950,84 @@ p {
 @media (prefers-reduced-motion: reduce) {
   .flow__packets {
     display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Services: the four solutions as one stacked list with a rule between
+   rows, like the process steps. The title is the link to the solution's
+   page (the row is not); the problems it answers, in the visitor's
+   words, go under it on phones and beside it from 768px. No cards, no
+   icons, no numbers.
+------------------------------------------------------------------- */
+
+.services {
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+.services__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.services__item {
+  display: grid;
+  gap: 0.875rem;
+  padding-block: clamp(1.75rem, 3.5vw, 2.5rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.services__title {
+  font-size: clamp(1.5rem, 0.9rem + 1.9vw, 2rem);
+  font-weight: 700;
+  font-stretch: 118%;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+  overflow-wrap: break-word;
+}
+
+/* Underlined at rest, so the title reads as a link before any hover;
+   cyan on hover, like the site's other text links. */
+.services__link {
+  text-decoration-line: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: max(1.5px, 0.05em);
+  text-underline-offset: 0.18em;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    text-decoration-color var(--dur-fast) var(--ease-out);
+}
+
+.services__link:focus-visible {
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+@media (hover: hover) {
+  .services__link:hover {
+    color: var(--accent-ink);
+    text-decoration-color: var(--accent);
+  }
+}
+
+.services__problems {
+  display: grid;
+  gap: 0.375rem;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .services__item {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: baseline;
   }
 }
 
@@ -1922,8 +2000,45 @@ textarea {
 }
 
 /* ------------------------------------------------------------------
-   Contact (section 06 and /contacto): the form panel, then who answers
-   and the social profiles. From 1024px the notes sit beside the form.
+   Clients: the published clients' logos in one quiet row that wraps.
+   One height for all and muted (gray, softened), so no logo shouts over
+   another. They are not links, so nothing reacts to the pointer.
+------------------------------------------------------------------- */
+
+.clients {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+
+.clients__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 2.5rem) clamp(2rem, 6vw, 4rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clients__logo {
+  width: auto;
+  height: 2rem;
+  max-width: 9rem;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.75;
+}
+
+@media (min-width: 768px) {
+  .clients__logo {
+    height: 2.5rem;
+    max-width: 11rem;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Contact (the home's last section and /contacto): the form panel, then
+   WhatsApp (only with a number), the social profiles and who answers.
+   From 1024px the notes sit beside the form.
    Fields are wells a shade darker than the panel; red marks a field to
    fix, green the consultation received.
 ------------------------------------------------------------------- */
@@ -2217,7 +2332,11 @@ h1.section-heading__title {
   list-style: none;
 }
 
-.contact__social a {
+/* WhatsApp and the profiles: text links that open a new tab. Start
+   aligned, so a link alone in its block does not stretch its hit area
+   across the column. */
+.contact__link {
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
@@ -2231,18 +2350,18 @@ h1.section-heading__title {
     text-decoration-color var(--dur-fast) var(--ease-out);
 }
 
-.contact__social svg {
+.contact__link svg {
   color: var(--muted);
   transition: color var(--dur-fast) var(--ease-out);
 }
 
 @media (hover: hover) {
-  .contact__social a:hover {
+  .contact__link:hover {
     color: var(--accent-ink);
     text-decoration-color: var(--accent);
   }
 
-  .contact__social a:hover svg {
+  .contact__link:hover svg {
     color: var(--accent);
   }
 }

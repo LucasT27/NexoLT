@@ -1,18 +1,32 @@
 import { ArrowUpRight } from 'lucide-react';
 import { SectionHeading } from '@/components/site/section-heading';
-import { onePersonClose, socialLinks } from '@/content/site';
+import { onePersonClose, socialLinks, whatsappHref, whatsappNumber } from '@/content/site';
 import { ContactForm } from './contact-form';
 
 type ContactSectionProps = {
   /** 1 on /contacto, where the section is the page; 2 inside the home. */
   titleLevel?: 1 | 2;
+  /** wa.me link; null hides the block. Defaults to the owner's number, empty until provided. */
+  whatsapp?: string | null;
 };
 
+/** Said after every link that opens a new tab. */
+function NewTabNote() {
+  return (
+    <>
+      {' '}
+      <span className="visually-hidden">(se abre en una pestaña nueva)</span>
+      <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
+    </>
+  );
+}
+
 /**
- * Section 06 and the /contacto page: the form, the social profiles as the
- * other way in, and, to close, who reads the inquiry.
+ * The home's contact section and the /contacto page: the form, WhatsApp
+ * (only with a number) and the social profiles as the other ways in, and,
+ * to close, who reads the inquiry.
  */
-export function ContactSection({ titleLevel = 2 }: ContactSectionProps) {
+export function ContactSection({ titleLevel = 2, whatsapp = whatsappHref(whatsappNumber) }: ContactSectionProps) {
   return (
     <section id="contacto" className="contact" aria-labelledby="contacto-title">
       <div className="shell">
@@ -25,6 +39,15 @@ export function ContactSection({ titleLevel = 2 }: ContactSectionProps) {
         <div className="contact__layout">
           <ContactForm />
           <div className="contact__aside">
+            {whatsapp ? (
+              <div className="contact__block">
+                <p className="group-label">WhatsApp</p>
+                <a className="contact__link" href={whatsapp} target="_blank" rel="noopener noreferrer">
+                  Escribir por WhatsApp
+                  <NewTabNote />
+                </a>
+              </div>
+            ) : null}
             <div className="contact__block">
               <p className="group-label" id="contacto-redes">
                 Redes
@@ -32,10 +55,9 @@ export function ContactSection({ titleLevel = 2 }: ContactSectionProps) {
               <ul className="contact__social" aria-labelledby="contacto-redes">
                 {socialLinks.map(([label, href]) => (
                   <li key={href}>
-                    <a href={href} target="_blank" rel="noopener noreferrer">
-                      {label}{' '}
-                      <span className="visually-hidden">(se abre en una pestaña nueva)</span>
-                      <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
+                    <a className="contact__link" href={href} target="_blank" rel="noopener noreferrer">
+                      {label}
+                      <NewTabNote />
                     </a>
                   </li>
                 ))}

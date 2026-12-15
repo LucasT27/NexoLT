@@ -16,6 +16,20 @@ describe('HomePage', () => {
     expect(container.querySelector('#contacto')).toContainElement(mentions[1]);
   });
 
+  it('orders the home sections', () => {
+    // Launch state: no published project, no client and no WhatsApp number,
+    // so the portfolio and the logos are absent.
+    const { container } = render(
+      <ProblemProvider>
+        <HomePage />
+      </ProblemProvider>
+    );
+    const ids = Array.from(container.querySelectorAll(':scope > section'), (section) => section.id);
+    expect(ids).toEqual(['inicio', 'servicios', 'problemas', 'proceso', 'contacto']);
+    expect(container.querySelector('#clientes')).toBeNull();
+    expect(screen.queryByText('Escribir por WhatsApp')).toBeNull();
+  });
+
   it('shows no portfolio while no project is published', () => {
     const { container } = render(
       <ProblemProvider>

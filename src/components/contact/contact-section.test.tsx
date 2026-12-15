@@ -47,6 +47,27 @@ describe('ContactSection', () => {
     }
   });
 
+  it('offers WhatsApp only with a number', () => {
+    const { unmount } = renderSection({ whatsapp: null });
+    expect(screen.queryByText('Escribir por WhatsApp')).toBeNull();
+    expect(screen.queryByText('WhatsApp')).toBeNull();
+    unmount();
+
+    renderSection({ whatsapp: 'https://wa.me/5491112345678' });
+    const link = screen.getByRole('link', { name: 'Escribir por WhatsApp (se abre en una pestaña nueva)' });
+    expect(link).toHaveAttribute('href', 'https://wa.me/5491112345678');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    // In the aside with the profiles, before the close.
+    const close = screen.getByText(onePersonClose);
+    expect(link.compareDocumentPosition(close) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('shows no WhatsApp at launch, while the number is empty', () => {
+    renderSection();
+    expect(screen.queryByText('Escribir por WhatsApp')).toBeNull();
+  });
+
   it('speaks to the visitor, never as "nosotros" or in first person', () => {
     const { container } = renderSection();
     const text = container.textContent ?? '';
