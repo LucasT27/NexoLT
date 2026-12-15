@@ -1,10 +1,10 @@
-# NexoLT - Sitio web
+# SDT - Sitio web
 
-Sitio de NexoLT para conseguir clientes de soluciones IT a medida: sistemas de gestión, automatizaciones, integraciones y webs para pymes y emprendimientos de Argentina.
+Sitio de SDT para conseguir clientes de soluciones IT a medida: sistemas de gestión, automatizaciones, integraciones y webs para pymes y emprendimientos de Argentina.
 
-URL pública: <https://nexolt.netlify.app/>
+URL pública: <https://nexolt.netlify.app/> (el dominio todavía lleva el nombre anterior; cambiarlo es una decisión aparte).
 
-La home es un "Centro de control" oscuro: el visitante elige su problema, ve cómo se resolvería, arma su propio sistema y escribe con el problema ya cargado. Contexto de producto en [PRODUCT.md](PRODUCT.md); diseño aprobado en [docs/superpowers/specs/2026-12-14-home-centro-control-design.md](docs/superpowers/specs/2026-12-14-home-centro-control-design.md).
+La home es un "Centro de control" en el azul marino del logo: el visitante elige su problema, ve cómo se resolvería, arma su propio sistema y escribe con el problema ya cargado. Contexto de producto en [PRODUCT.md](PRODUCT.md); diseño aprobado en [docs/superpowers/specs/2026-12-14-home-centro-control-design.md](docs/superpowers/specs/2026-12-14-home-centro-control-design.md).
 
 ## Flujo de trabajo obligatorio
 
@@ -74,9 +74,9 @@ Las rutas del sitio anterior redirigen de forma permanente (308, en `next.config
 │   │   ├── layout.tsx         # Fuentes, metadata SEO/OG, header, footer y estado compartido
 │   │   ├── page.tsx           # Home: las seis secciones en orden
 │   │   ├── contacto/          # Página de contacto (con su propia imagen social, la misma tarjeta)
-│   │   ├── opengraph-image.tsx # Imagen social: grilla, logo, titular y slogan
-│   │   ├── icon.svg           # Favicon
-│   │   └── globals.css        # Tokens (colores con significado fijo) y estilos de cada sección
+│   │   ├── opengraph-image.tsx # Imagen social: logo, titular y slogan
+│   │   ├── icon.svg           # Favicon: la D del logo sobre azul marino
+│   │   └── globals.css        # Tokens (colores del logo, con significado fijo) y estilos de cada sección
 │   ├── content/               # Textos del sitio, tipados
 │   │   ├── problems.ts        # Catálogo de problemas: frase, caos, resultados, módulos, eventos
 │   │   ├── modules.ts         # Módulos que se prenden y apagan en "Armalo a tu manera"
@@ -87,6 +87,7 @@ Las rutas del sitio anterior redirigen de forma permanente (308, en `next.config
 │   │   ├── capability.ts      # Decide si el equipo puede cargar el 3D
 │   │   ├── use-motion-allowed.ts
 │   │   ├── contact.ts         # Validación, armado del envío y endpoint de Formspree
+│   │   ├── palette.ts         # Copia de los colores para el 3D, la imagen social y el color del navegador (test: igual a globals.css)
 │   │   └── metadata.ts        # Campos Open Graph compartidos
 │   └── components/
 │       ├── site/              # Header, footer, logo, encabezado de sección
@@ -97,6 +98,7 @@ Las rutas del sitio anterior redirigen de forma permanente (308, en `next.config
 │       ├── rubros/            # 05: rubros que eligen su problema típico
 │       ├── contact/           # 06: sección y formulario de contacto
 │       └── modules/           # Íconos de módulos compartidos
+├── public/brand/sdt-logo.svg  # Logo aprobado (vector); lo usan el header, el footer y la imagen social
 ├── public/assets/             # Restos del sitio anterior que Next sigue sirviendo (no los usa la home)
 ├── docs/                      # Diagnóstico, planes, specs y reportes por tarea
 ├── prospecting/               # Material de prospección comercial (no forma parte del sitio)

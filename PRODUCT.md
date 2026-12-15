@@ -10,9 +10,9 @@ web
 
 Dueños, encargados y administradores de pymes, emprendimientos y empresas de Argentina que sienten que su operación se traba: stock que no coincide, información repartida en planillas y WhatsApp, tareas que se hacen a mano, una web que no trae clientes.
 
-Situación principal de llegada: reciben un mail de NexoLT pensado para su tipo de negocio (por ejemplo talleres de autos o motos, administraciones de consorcios, pymes que necesitan un ERP) y entran al sitio desde el link. Llegan con poco tiempo y algo de desconfianza, muchas veces desde el celular. Su tarea en el sitio: reconocer rápido su propio problema, entender que tiene solución a medida y decidir si vale la pena escribir.
+Situación principal de llegada: reciben un mail de SDT pensado para su tipo de negocio (por ejemplo talleres de autos o motos, administraciones de consorcios, pymes que necesitan un ERP) y entran al sitio desde el link. Llegan con poco tiempo y algo de desconfianza, muchas veces desde el celular. Su tarea en el sitio: reconocer rápido su propio problema, entender que tiene solución a medida y decidir si vale la pena escribir.
 
-Audiencias secundarias: gente que llega por Instagram (@nexolt.ar), LinkedIn o por recomendación.
+Audiencias secundarias: gente que llega por Instagram, LinkedIn o por recomendación.
 
 ## Product Purpose
 
@@ -28,7 +28,7 @@ El sitio existe para conseguir clientes para soluciones IT a medida: sistemas de
 
 ## Operating Context
 
-- El tráfico principal viene de campañas de mail segmentadas por rubro que envía el dueño de NexoLT. Cada mail ofrece la solución que corresponde a ese tipo de empresa.
+- El tráfico principal viene de campañas de mail segmentadas por rubro que envía el dueño de SDT. Cada mail ofrece la solución que corresponde a ese tipo de empresa.
 - El visitante compara mentalmente con planillas, cuadernos, grupos de WhatsApp y sistemas genéricos que ya probó o conoce.
 - Contacto disponible hoy: formulario del sitio (Formspree), Instagram y LinkedIn.
 
@@ -36,7 +36,7 @@ El sitio existe para conseguir clientes para soluciones IT a medida: sistemas de
 
 - Sitio en Next.js 15 + TypeScript + Tailwind, deploy en Netlify. Contenido centralizado en `src/content/` (catálogos de problemas y módulos, y los textos del sitio).
 - Tipos de solución que se ofrecen: sistemas de gestión y ERP para pymes, sistemas para talleres (autos/motos), sistemas para administración de consorcios, automatizaciones, integraciones, webs y ecommerce.
-- NexoLT es una sola persona y el sitio es anónimo: sin nombre ni foto del dueño. No mostrar ni insinuar un equipo que no existe.
+- SDT es una sola persona y el sitio es anónimo: sin nombre ni foto del dueño. No mostrar ni insinuar un equipo que no existe.
 - Voz: neutral y centrada en el visitante (voseo imperativo: "Elegí", "Contá"), sin "nosotros" ni primera persona.
 - No mostrar nombres, logos ni datos de clientes reales en esta etapa. A futuro puede haber un apartado de empresas con las que se trabajó, con imágenes y validación, solo con permiso de cada empresa.
 - Campaña CannaERP (asociaciones y clubes): el sitio general les muestra un ERP genérico y lo que se puede hacer con él, no el producto específico.
@@ -48,9 +48,10 @@ El sitio existe para conseguir clientes para soluciones IT a medida: sistemas de
 
 ## Brand Commitments
 
-- Nombre: NexoLT. Slogan existente: "Si tiene solución, no es un problema."
-- Logos: `LOGO_PAGINA.png`, `LOGO_INSTAGRAM.png` (raíz del repo), en verde `#007d5b`. En la web nueva, el "LT" del logotipo pasa a cian (decisión del dueño, 2026-12-14); Instagram y mails pueden actualizarse después.
-- Perfiles: Instagram `@nexolt.ar`, LinkedIn de NexoLT.
+- Nombre: SDT (decisión del dueño, 2026-12-15; antes NexoLT). Se escribe solo la sigla: qué significa no aparece en ningún lado (textos, metadatos, textos alternativos, comentarios ni imagen social). Slogan existente: "Si tiene solución, no es un problema."
+- Logo: `public/brand/sdt-logo.svg`, vector aprobado por el dueño (2026-12-15) y usado tal cual: letras blancas `#FFFFFF`, el chevron de la D en cian `#2BC6E9` sobre su cara azul petróleo `#0878A0`, fondo transparente pensado para el azul marino `#23335D`. El favicon (`src/app/icon.svg`) es la D del logo sobre un cuadrado azul marino. Los PNG de la raíz (`LOGO_PAGINA.png`, `LOGO_INSTAGRAM.png`, en verde `#007d5b`) son de la marca anterior; Instagram y mails pueden actualizarse después.
+- Paleta (2026-12-15): la del logo. Fondo azul marino `#23335D`, cian del logo para el sistema, azul petróleo como su cara en sombra; rojo y verde ajustados al azul marino. Tokens y contrastes en `src/app/globals.css`, `src/lib/palette.ts` y `docs/26-decisiones-y-pendientes-home.md`.
+- Perfiles: Instagram `@nexolt.ar` y LinkedIn (`nexo-lt-8b2152410`), todavía con el nombre anterior. El sitio los muestra solo como "Instagram" y "LinkedIn"; si cambian de usuario, actualizar los links en `src/content/site.ts`.
 - Dirección visual elegida por el dueño (2026-12-14): base "cibernética profesional", dirección "Centro de control".
 - Requisito explícito: el diseño no tiene que parecer genérico ni hecho con IA.
 

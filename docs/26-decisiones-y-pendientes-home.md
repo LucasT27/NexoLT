@@ -111,3 +111,131 @@ Primera fase del informe `reports/Web inmersiva sin aspecto de IA.md` (filas 1 a
 - Ya no aplican: la animación de los pasos del proceso, las reglas de los pasos "lejos de las demás" y el riel con degradé que no animaba (no hay riel). La decisión R5 (etiqueta después del título) quedó sin efecto: no hay etiqueta.
 - Baja el riesgo del cambio de fuente de la mono: ahora solo la usan horas y celdas.
 - Siguen: el pie todavía dice "Soluciones IT a medida para negocios de Argentina." y la descripción de la página (metadatos) enumera las cuatro categorías; Distribución y Asociaciones comparten problema (fase 2); el detector de Impeccable no marca estos rasgos (mismo resultado antes y después: solo `nested-cards` en los fragmentos del caos y el marco del celular).
+
+## Marca SDT y paleta (2026-12-15)
+
+La marca pasa de NexoLT a **SDT** y la paleta pasa a los colores del logo nuevo. Decisiones del dueño: el sitio muestra solo la sigla "SDT" (qué significa no se escribe en ningún lado: textos, metadatos, textos alternativos, comentarios ni imagen social); la voz sigue como en `PRODUCT.md`; el fondo es el azul marino del logo; el código de color se mantiene (rojo = caos, cian = sistema, verde = resultado) con el rojo y el verde ajustados al azul marino. No cambian el layout, el espaciado, la tipografía, el movimiento ni los resultados de la Fase 1: no vuelven la grilla, las etiquetas mono, el brillo, los degradés ni el vidrio.
+
+### Qué cambió
+
+1. **Nombre:** títulos ("SDT · Soluciones IT a medida para tu negocio", "Contacto · SDT"), `og:site_name` ("SDT"), nombre de los links al inicio del encabezado y el pie ("SDT, inicio"), texto alternativo del logo ("SDT") y de la imagen social ("SDT: Dejá las planillas. Tu negocio en un solo sistema."). `PRODUCT.md` y `README.md` dicen SDT.
+2. **Logo:** el vector aprobado está en `public/brand/sdt-logo.svg`, sin tocar. `Logo` lo muestra como imagen de 22 × 89 px en el encabezado y el pie. Sale el logotipo de texto "Nexo" + "LT" en cian.
+3. **Paleta:** tokens nuevos en `globals.css` (tabla abajo). El azul petróleo del logo entra como `--accent-deep`: la cara del cian.
+4. **Literales copiados a tokens:** la selección de texto, el fondo del encabezado, las sombras y los respaldos del formulario usaban `rgba(...)` copiados; ahora leen `--accent-deep`, `--bg-rgb`, `--shadow-rgb`, `--problem-rgb` y `--solved-rgb`. Los tres rellenos "cian al 11–12 %" de los controles elegidos y la caja del sistema pasan a `--accent-fill`.
+5. **Código que no lee CSS:** la escena 3D (WebGL), la imagen social y el color del navegador toman los valores de `src/lib/palette.ts`. `mixHex` se mudó ahí desde la escena 3D.
+6. **Imagen social:** el logo (el mismo archivo), el titular, el slogan y la línea problema → sistema → resultado sobre el azul marino. Sin grilla de fondo.
+7. **Favicon:** la D del logo (asta blanca, cara petróleo, chevron cian), con los trazos sin modificar, sobre un cuadrado azul marino redondeado.
+8. **Tests nuevos:** `palette.test.ts` (valores iguales a `globals.css`, tripletes iguales a su hex, la mezcla de `--accent-fill`, contraste AA de cada par de la tabla, y que no quede en `src/` el casi negro, el sky-400 ni el emerald-400), `icon.test.ts` (el favicon usa solo colores y trazos del logo), `site-footer.test.tsx`, y casos nuevos en `metadata.test.ts` (título, `themeColor`, ninguna mención a la marca anterior), `site-header.test.tsx` y `opengraph-image.test.ts` (texto alternativo y el archivo del logo dentro de la tarjeta).
+
+### Decisiones
+
+| # | Decisión | Por qué | Costo si estuvo mal |
+|---|----------|---------|---------------------|
+| M1 | El fondo de la página es exactamente el azul marino del logo, `#23335d`, no un paso más oscuro. | Es el fondo para el que se dibujó el logo, y el logo del encabezado se apoya en su propio color. La profundidad sale como antes: superficies un paso más claras en el mismo tono y pozos (campos, interruptores, marco del celular) en el color de la página. Con las capturas a 1440, 768 y 390 se leen bien las capas. | Si falta profundidad (el 3D y las sombras rinden más sobre un fondo más oscuro): bajar `--bg` un paso (`#1d2b52`, mismo tono) y su triplete; `palette.test.ts` avisa si algún par deja de cumplir. |
+| M2 | El azul petróleo `#0878a0` es la cara del cian: relleno de la caja "Tu sistema a medida" (2D y 3D), de los controles elegidos (chip y problema elegidos, módulo prendido), del lavado del sistema (`--accent-soft`: hover del botón secundario, módulo activo, interruptor prendido, pulgar "Con sistema") y de la selección de texto (con texto blanco, 4,99:1). | En el logo es la cara en sombra del chevron cian: borde cian, cara petróleo. Sobre azul marino no sirve como texto ni como borde (2,47:1), solo como relleno. | Si se lee verdoso o pesado: volver `--accent-fill` a cian al 12 % sobre `--surface` (un valor). |
+| M3 | Rojo coral `#f47c6e` (OKLCH 0,72 / 0,15 / 28°) y verde `#69d98d` (0,80 / 0,15 / 152°), con tintes claros para texto (`#fec6be`, `#bfefcb`). | El coral viejo (`#e0716b`) quedaba en 3,4:1 sobre las superficies nuevas y el emerald-400 salía de la paleta de Tailwind. El verde se corrió a 152° para separarse del cian del logo (218°): sistema y resultado no se confunden. El caos sigue cálido, el resultado fresco. | Cambiar dos valores por color (el test controla el contraste). |
+| M4 | El logo es un archivo (`<img>`), no SVG en línea. | Sus trazos pesan unos 16 kB; en línea irían dos veces (encabezado y pie) en el HTML de cada página, en el payload RSC y en el bundle del encabezado, que es un componente de cliente. Como archivo se descarga una vez y queda en caché; ancho y alto reservan el lugar antes de que cargue. | Pasarlo a un componente SVG si hiciera falta animarlo o recolorearlo. |
+| M5 | El logo mide 22 px de alto (1,375rem) en el encabezado y el pie. | Las letras llenan todo el alto de su viewBox; 22 px queda apenas más alto que la mayúscula del logotipo anterior y equilibra con la navegación de 15 px. | Un valor en `.logo`. |
+| M6 | La imagen social pierde la grilla de fondo; el piso del 3D conserva su rejilla, recoloreada. | El sitio ya no tiene grilla (Fase 1) y sobre azul marino la grilla cian se leía como plano técnico; el logo carga la identidad. Revierte F2 solo para la imagen social. El 3D no se rediseña en esta tarea. | Volver a poner el componente `Grid` (está en git). |
+| M7 | La imagen social lee el logo de `public/brand/` al generarse (se genera una vez, en el build). | Un solo archivo de logo para el sitio y la tarjeta. Si el archivo faltara, el build falla a propósito. La descarga de Archivo y su respaldo (ambas fuentes o ninguna) no cambiaron. | Ninguno conocido; no se corrió `npm run build` (el servidor de desarrollo usa `.next`): la tarjeta se probó en desarrollo y en los tests. |
+| M8 | El favicon usa los trazos de la D tal como están en el logo, incluidas 14 astillas petróleo del trazado original (invisibles a 16–64 px). Pesa 12 kB. | "SDT" completo no se lee a 16 px (las letras quedarían de 4 px); la D sí. No editar trazos evita redibujar el logo. | Sacar las astillas baja el archivo a 7 kB sin diferencia visible (diferencia máxima de 2/255 a 64 px). |
+| M9 | Los colores con transparencia usan tripletes (`--bg-rgb: 35 51 93`) con `rgb(var(--bg-rgb) / 0.74)`, no `color-mix`. | Una declaración con `var()` no cae a la anterior si el navegador no la entiende; `rgb()` con barra funciona en todos los navegadores actuales. El encabezado no puede quedar transparente. | Cada triplete repite su hex; el test los compara. |
+| M10 | `src/lib/palette.ts` copia los valores para el 3D, la imagen social y `theme-color`; `palette.test.ts` falla si se separan de `globals.css`. | WebGL y el servidor no leen variables CSS. Atiende el pendiente "3D: colores duplicados entre TS y CSS": siguen duplicados, pero vigilados. | Al cambiar un color hay que tocar dos archivos (el test lo recuerda). |
+| M11 | Las sombras son azul marino muy oscuro (`#081025`), no negras. | Sobre azul, el negro ensucia; la sombra teñida se lee como profundidad del mismo material. | Un valor (`--shadow-rgb`). |
+| M12 | `theme-color` pasa a `#23335d`. | La barra del navegador en el celular continúa la página. | Un valor. |
+| M13 | Siguen diciendo NexoLT, a propósito: la URL y `metadataBase` (`nexolt.netlify.app`), los links a Instagram (`@nexolt.ar`) y LinkedIn (`nexo-lt-…`), `package.json`, el repo y la carpeta, los docs 00–25 y los planes, `index.html` y `assets/` de la raíz, `public/assets/js/main.js` y los PNG viejos del logo. | Decisión del dueño (dominio, repo, historia) o cuentas reales que no se pueden renombrar desde el código. En pantalla los links dicen solo "LinkedIn" e "Instagram". | Cuando cambien el dominio o los usuarios de las redes: `layout.tsx` (`metadataBase`) y `src/content/site.ts`. |
+| M14 | El envío a Formspree no se tocó. | No manda asunto (`_subject`) ni nombra la marca. | Ninguno. |
+| M15 | La lista "conservar" del informe (`reports/`) incluía "el logo con 'LT' en cian". | Queda reemplazada por la decisión del dueño de pasar a SDT. | Ninguno. |
+
+### Tokens
+
+| Token | Antes | Ahora | OKLCH (L / C / h) |
+|---|---|---|---|
+| `--bg` | `#060a13` | `#23335d` (logo) | 0,330 / 0,077 / 267° |
+| `--surface` | `#0b111d` | `#2b3c67` | 0,364 / 0,078 / 266° |
+| `--surface-2` | `#111a2a` | `#364773` | 0,405 / 0,077 / 267° |
+| `--line` | `#1d2a3e` | `#42547e` | 0,450 / 0,073 / 266° |
+| `--line-strong` | `#56698a` | `#8493b7` | 0,664 / 0,056 / 267° |
+| `--ink` | `#e6edf6` | `#f0f3fb` | 0,964 / 0,011 / 270° |
+| `--muted` | `#8d9bb0` | `#b6c1d9` | 0,810 / 0,036 / 266° |
+| `--accent` | `#38bdf8` (sky-400) | `#2bc6e9` (logo) | 0,766 / 0,129 / 218° |
+| `--accent-ink` | `#a5e1fb` | `#a1e7fc` | 0,889 / 0,075 / 219° |
+| `--accent-hover` | `#6fd0fa` | `#6fd8f5` | 0,830 / 0,105 / 218° |
+| `--on-accent` | `#04121f` | `#0d1730` | 0,211 / 0,052 / 266° |
+| `--accent-deep` | — | `#0878a0` (logo) | 0,537 / 0,106 / 231° |
+| `--on-accent-deep` | — | `#ffffff` | — |
+| `--accent-fill` | (cian 12 % sobre surface, repetido) | petróleo 34 % sobre surface = `#1f507a` | — |
+| `--accent-soft` | cian al 10 % | petróleo al 32 % | — |
+| `--problem` | `#e0716b` | `#f47c6e` | 0,720 / 0,150 / 28° |
+| `--problem-ink` | `#f4c3be` | `#fec6be` | 0,874 / 0,065 / 28° |
+| `--problem-soft` | coral al 12 % | coral al 14 % | — |
+| `--solved` | `#34d399` (emerald-400) | `#69d98d` | 0,800 / 0,150 / 152° |
+| `--solved-ink` | `#a7f0cf` | `#bfefcb` | 0,909 / 0,069 / 152° |
+| `--solved-soft` | verde al 10 % | verde al 12 % | — |
+| `--shadow-rgb` | (negro) | `8 16 37` | — |
+
+### Contraste (WCAG 2.x, AA)
+
+Texto: 4,5:1. Controles, bordes de campos, marcadores y anillo de foco: 3:1. Los fondos traslúcidos se calcularon sobre lo que tienen debajo. La misma tabla vive en `src/lib/palette.test.ts`. Referencias: blanco del logo sobre `--bg` 12,33:1; petróleo sobre `--bg` 2,47:1 (por eso solo relleno); `--line` sobre `--bg` 1,64:1 (separadores decorativos, sin requisito).
+
+| Color | Sobre | Fondo resultante | Contraste | Mínimo |
+|---|---|---|---|---|
+| `--ink` #f0f3fb | bg | #23335d | 11.11:1 | 4.5:1 |
+| `--ink` #f0f3fb | surface | #2b3c67 | 9.73:1 | 4.5:1 |
+| `--ink` #f0f3fb | surface-2 | #364773 | 8.20:1 | 4.5:1 |
+| `--ink` #f0f3fb | encabezado (bg 74 % sobre surface-2) | #283863 | 10.30:1 | 4.5:1 |
+| `--ink` #f0f3fb | ficha del tablero (bg 55 % surface) | #273762 | 10.46:1 | 4.5:1 |
+| `--ink` #f0f3fb | --accent-fill (control elegido, caja del sistema) | #1f507a | 7.61:1 | 4.5:1 |
+| `--ink` #f0f3fb | --accent-soft sobre bg (hover secundario, pulgar "Con sistema") | #1a4972 | 8.45:1 | 4.5:1 |
+| `--ink` #f0f3fb | celda en conflicto (problem 12 % surface-2) | #4d4d72 | 7.22:1 | 4.5:1 |
+| `--ink` #f0f3fb | nota (problem 5 % surface) | #353f67 | 9.19:1 | 4.5:1 |
+| `--ink` #f0f3fb | --problem-soft sobre bg (pulgar "Antes") | #403d5f | 9.23:1 | 4.5:1 |
+| `--muted` #b6c1d9 | bg | #23335d | 6.82:1 | 4.5:1 |
+| `--muted` #b6c1d9 | surface | #2b3c67 | 5.97:1 | 4.5:1 |
+| `--muted` #b6c1d9 | surface-2 | #364773 | 5.04:1 | 4.5:1 |
+| `--muted` #b6c1d9 | encabezado (bg 74 % sobre surface-2) | #283863 | 6.33:1 | 4.5:1 |
+| `--muted` #b6c1d9 | barra lateral del mockup (bg 50 % surface) | #273862 | 6.36:1 | 4.5:1 |
+| `--muted` #b6c1d9 | ficha del tablero (bg 55 % surface) | #273762 | 6.42:1 | 4.5:1 |
+| `--muted` #b6c1d9 | nota (problem 5 % surface) | #353f67 | 5.65:1 | 4.5:1 |
+| `--muted` #b6c1d9 | --problem-soft sobre bg (pulgar "Antes") | #403d5f | 5.67:1 | 4.5:1 |
+| `--muted` #b6c1d9 | --accent-soft sobre bg (hover secundario, pulgar "Con sistema") | #1a4972 | 5.19:1 | 4.5:1 |
+| `--accent-ink` #a1e7fc | bg | #23335d | 9.01:1 | 4.5:1 |
+| `--accent-ink` #a1e7fc | surface | #2b3c67 | 7.89:1 | 4.5:1 |
+| `--accent-ink` #a1e7fc | ficha del tablero (bg 55 % surface) | #273762 | 8.49:1 | 4.5:1 |
+| `--accent-ink` #a1e7fc | --accent-fill (control elegido, caja del sistema) | #1f507a | 6.17:1 | 4.5:1 |
+| `--accent-ink` #a1e7fc | --accent-soft sobre barra lateral (módulo activo) | #1d4c76 | 6.54:1 | 4.5:1 |
+| `--accent-hover` #6fd8f5 | bg | #23335d | 7.53:1 | 4.5:1 |
+| `--problem-ink` #fec6be | bg | #23335d | 8.24:1 | 4.5:1 |
+| `--problem-ink` #fec6be | surface | #2b3c67 | 7.22:1 | 4.5:1 |
+| `--problem-ink` #fec6be | surface-2 | #364773 | 6.09:1 | 4.5:1 |
+| `--problem-ink` #fec6be | nodo de entrada (problem 9 % bg) | #363a5f | 7.28:1 | 4.5:1 |
+| `--problem-ink` #fec6be | celda en conflicto (problem 12 % surface-2) | #4d4d72 | 5.36:1 | 4.5:1 |
+| `--problem-ink` #fec6be | nota (problem 5 % surface) | #353f67 | 6.82:1 | 4.5:1 |
+| `--problem-ink` #fec6be | --problem-soft sobre surface (aviso del formulario) | #474568 | 6.05:1 | 4.5:1 |
+| `--solved-ink` #bfefcb | bg | #23335d | 9.64:1 | 4.5:1 |
+| `--solved-ink` #bfefcb | surface | #2b3c67 | 8.44:1 | 4.5:1 |
+| `--solved-ink` #bfefcb | nodo de salida (solved 8 % bg) | #294061 | 8.21:1 | 4.5:1 |
+| `--solved-ink` #bfefcb | --solved-soft sobre surface (resultados, enviado) | #324f6c | 6.65:1 | 4.5:1 |
+| `--on-accent` #0d1730 | accent (botón principal) | #2bc6e9 | 8.76:1 | 4.5:1 |
+| `--on-accent` #0d1730 | accent-hover | #6fd8f5 | 10.84:1 | 4.5:1 |
+| `--on-accent-deep` #ffffff | accent-deep (selección) | #0878a0 | 4.99:1 | 4.5:1 |
+| `--accent` #2bc6e9 | bg | #23335d | 6.08:1 | 3:1 |
+| `--accent` #2bc6e9 | surface | #2b3c67 | 5.33:1 | 3:1 |
+| `--accent` #2bc6e9 | surface-2 | #364773 | 4.49:1 | 3:1 |
+| `--accent` #2bc6e9 | --accent-fill (control elegido, caja del sistema) | #1f507a | 4.16:1 | 3:1 |
+| `--line-strong` #8493b7 | bg | #23335d | 4.02:1 | 3:1 |
+| `--line-strong` #8493b7 | surface | #2b3c67 | 3.52:1 | 3:1 |
+| `--problem` #f47c6e | bg | #23335d | 4.67:1 | 3:1 |
+| `--problem` #f47c6e | surface | #2b3c67 | 4.09:1 | 3:1 |
+| `--problem` #f47c6e | surface-2 | #364773 | 3.45:1 | 3:1 |
+| `--problem` #f47c6e | --accent-fill (control elegido, caja del sistema) | #1f507a | 3.20:1 | 3:1 |
+| `--solved` #69d98d | bg | #23335d | 6.99:1 | 3:1 |
+| `--solved` #69d98d | surface | #2b3c67 | 6.12:1 | 3:1 |
+| `--solved` #69d98d | surface-2 | #364773 | 5.17:1 | 3:1 |
+
+### Pendientes de esta tarea
+
+- Dominio, usuarios de Instagram y LinkedIn, y los PNG viejos del logo (`LOGO_PAGINA.png`, `LOGO_INSTAGRAM.png`): decisión del dueño (M13).
+- No se corrió `npm run build`: la tarjeta social leyendo `public/brand/` en el build de Netlify queda para el primer deploy (en desarrollo y en los tests funciona).
+- El tema de Tailwind sigue extendiendo (no reemplazando) la paleta por defecto; reemplazarlo es la fila 12 del informe, junto con el DESIGN.md.
+- Coral y verde siguen siendo un par rojo/verde para personas con deuteranopía; como antes, el significado no depende solo del color (rótulos "Entra" / "Sale", línea cortada contra línea continua, tilde en los resultados).
