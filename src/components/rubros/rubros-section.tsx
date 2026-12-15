@@ -1,6 +1,5 @@
 'use client';
 
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SectionHeading } from '@/components/site/section-heading';
 import { getProblem } from '@/content/problems';
 import { rubros } from '@/content/site';
@@ -30,7 +29,6 @@ export function RubrosSection() {
               <a className="rubros__item" href="#problemas" onClick={() => selectProblem(rubro.problemId)}>
                 <span className="rubros__name">{rubro.label}</span>
                 <span className="rubros__phrase">«{getProblem(rubro.problemId).phrase}»</span>
-                <ArrowUpRight className="rubros__arrow" size={18} strokeWidth={1.75} aria-hidden="true" />
               </a>
             </li>
           ))}
@@ -39,7 +37,6 @@ export function RubrosSection() {
           <span>¿Tu rubro no está?</span>
           <a className="rubros__close-link" href="#contacto">
             Escribí igual.
-            <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
           </a>
         </p>
       </div>

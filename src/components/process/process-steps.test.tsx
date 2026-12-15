@@ -1,80 +1,26 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { render, screen, within } from '@testing-library/react';
+import { processSteps } from '@/content/site';
 import { ProcessSteps } from './process-steps';
 
-/** jsdom has no IntersectionObserver: a test reports which steps are in view. */
-class FakeObserver {
-  static latest: FakeObserver | null = null;
-  targets: Element[] = [];
-
-  constructor(private readonly callback: IntersectionObserverCallback) {
-    FakeObserver.latest = this;
-  }
-
-  observe(target: Element) {
-    this.targets.push(target);
-  }
-  unobserve() {}
-  disconnect() {}
-  takeRecords() {
-    return [];
-  }
-
-  report(inView: number[]) {
-    const entries = this.targets.map(
-      (target, index) => ({ target, isIntersecting: inView.includes(index) }) as unknown as IntersectionObserverEntry
-    );
-    act(() => this.callback(entries, this as unknown as IntersectionObserver));
-  }
-}
-
-const originalMatchMedia = Object.getOwnPropertyDescriptor(window, 'matchMedia');
-
-beforeEach(() => {
-  FakeObserver.latest = null;
-  vi.stubGlobal('IntersectionObserver', FakeObserver);
-  // Motion allowed: no reduced-motion preference.
-  Object.defineProperty(window, 'matchMedia', {
-    configurable: true,
-    writable: true,
-    value: (query: string) => ({
-      matches: query === '(prefers-reduced-motion: no-preference)',
-      media: query,
-      addEventListener() {},
-      removeEventListener() {}
-    })
-  });
-});
-
-afterEach(() => {
-  vi.unstubAllGlobals();
-  if (originalMatchMedia) Object.defineProperty(window, 'matchMedia', originalMatchMedia);
-  else Reflect.deleteProperty(window, 'matchMedia');
-});
-
-const list = () => screen.getByRole('list');
-const litStates = () => screen.getAllByRole('listitem').map((step) => step.dataset.lit);
-
 describe('ProcessSteps', () => {
-  it('keeps every step lit until the observer first reports, then dims only those out of view', () => {
+  it('lists the steps in order, each with its title and what happens', () => {
     render(<ProcessSteps />);
+    const list = screen.getByRole('list');
+    expect(list.tagName).toBe('OL');
 
-    // Motion is allowed, but nothing is known about the viewport yet.
-    expect(list()).toHaveAttribute('data-armed', 'false');
-    expect(litStates()).toEqual(['true', 'true', 'true', 'true']);
-
-    // Opened on #proceso: the first two steps are already in view.
-    FakeObserver.latest!.report([0, 1]);
-    expect(list()).toHaveAttribute('data-armed', 'true');
-    expect(litStates()).toEqual(['true', 'true', 'false', 'false']);
+    const items = within(list).getAllByRole('listitem');
+    expect(items).toHaveLength(processSteps.length);
+    processSteps.forEach((step, index) => {
+      expect(within(items[index]).getByRole('heading', { level: 3, name: step.title })).toBeInTheDocument();
+      expect(within(items[index]).getByText(step.text)).toBeInTheDocument();
+    });
   });
 
-  it('a step coming into view lights the ones before it', () => {
-    render(<ProcessSteps />);
-    FakeObserver.latest!.report([]);
-    expect(litStates()).toEqual(['false', 'false', 'false', 'false']);
-
-    FakeObserver.latest!.report([2]);
-    expect(litStates()).toEqual(['true', 'true', 'true', 'false']);
+  it('is a plain list: no step numbers and no state that changes on scroll', () => {
+    const { container } = render(<ProcessSteps />);
+    expect(container.textContent).not.toMatch(/\b0[1-9]\b/);
+    expect(screen.getByRole('list')).not.toHaveAttribute('data-armed');
+    for (const item of screen.getAllByRole('listitem')) expect(item).not.toHaveAttribute('data-lit');
   });
 });

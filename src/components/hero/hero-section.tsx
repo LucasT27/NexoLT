@@ -1,4 +1,3 @@
-import { ArrowDown } from 'lucide-react';
 import { heroHeadline } from '@/content/site';
 import { HeroChips } from './hero-chips';
 import { HeroStage } from './hero-stage';
@@ -32,7 +31,6 @@ export function HeroSection() {
             </a>
             <a className="btn btn--ghost" href="#problemas">
               Ver cómo se resuelve
-              <ArrowDown size={16} strokeWidth={1.75} aria-hidden="true" />
             </a>
           </div>
         </div>

@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FocusEvent, type FormEvent, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
-import { ArrowRight, Check, CircleAlert, LoaderCircle } from 'lucide-react';
+import { Check, CircleAlert, LoaderCircle } from 'lucide-react';
 import { problems } from '@/content/problems';
 import {
   buildContactPayload,
@@ -202,10 +202,7 @@ export function ContactForm() {
                   Enviando…
                 </>
               ) : (
-                <>
-                  Enviar consulta
-                  <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
-                </>
+                'Enviar consulta'
               )}
             </button>
           </div>

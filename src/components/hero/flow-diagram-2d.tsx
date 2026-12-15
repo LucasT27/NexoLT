@@ -3,7 +3,7 @@
 import { useId, type CSSProperties } from 'react';
 import { AnimatePresence, motion, useIsPresent } from 'framer-motion';
 import type { Problem } from '@/content/problems';
-import { CYCLE, FADE, FLASH_END, FLASH_PEAK, IN_ARRIVAL, OUT_START } from './flow-timing';
+import { CYCLE, FADE, IN_ARRIVAL, OUT_START } from './flow-timing';
 
 /*
  * One coordinate box (W × H) holds the whole diagram. The SVG wires use it as
@@ -52,14 +52,6 @@ function outPath(cy: number): string {
   ].join(' ');
 }
 
-// Corner brackets framing the core, like a focus mark on an instrument.
-const BRACKETS = (() => {
-  const g = 8;
-  const t = 14;
-  const [x0, y0, x1, y1] = [CORE.x - g, CORE.y - g, CORE.x + CORE.w + g, CORE.y + CORE.h + g];
-  return `M${x0} ${y0 + t} V${y0} H${x0 + t} M${x1 - t} ${y0} H${x1} V${y0 + t} M${x1} ${y1 - t} V${y1} H${x1 - t} M${x0 + t} ${y1} H${x0} V${y1 - t}`;
-})();
-
 /* Packet travel, within the cycle the 3D scene shares (./flow-timing). */
 const SPEED = 88; // viewBox units per second, the same on every wire
 const GAP = CORE.x - NODE_W; // straight wire; both sides are symmetric
@@ -83,7 +75,6 @@ const IN_TIMING = ROWS.map((cy) =>
 const OUT_TIMING = ROWS.map((cy) =>
   cy === MID ? packetTiming(OUT_START, OUT_START + SHORT_TRAVEL) : packetTiming(OUT_START, OUT_START + LONG_TRAVEL)
 );
-const CORE_FLASH_TIMES = `0;${key(IN_ARRIVAL)};${key(IN_ARRIVAL + FLASH_PEAK)};${key(IN_ARRIVAL + FLASH_END)};1`;
 
 const pct = (value: number, total: number) => `${((value / total) * 100).toFixed(3)}%`;
 
@@ -159,17 +150,6 @@ export function FlowDiagram2D({ problem, animated }: FlowDiagram2DProps) {
         {ROWS.map((cy) => (
           <path key={`out-${cy}`} className="flow__wire flow__wire--out" d={outPath(cy)} />
         ))}
-        <path className="flow__brackets" d={BRACKETS}>
-          {animated ? (
-            <animate
-              attributeName="opacity"
-              values="0.55;0.55;1;0.55;0.55"
-              keyTimes={CORE_FLASH_TIMES}
-              dur={`${CYCLE}s`}
-              repeatCount="indefinite"
-            />
-          ) : null}
-        </path>
         {animated ? (
           <g className="flow__packets">
             {ROWS.map((cy, i) => (

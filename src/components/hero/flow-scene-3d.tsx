@@ -131,25 +131,6 @@ function frame(width: number, height: number, z: number): [number, number, numbe
 const NODE_FRAME = frame(NODE_W, NODE_H, NODE_D / 2 + 0.002);
 const CORE_FRAME = frame(CORE_W, CORE_H, CORE_D / 2 + 0.002);
 
-/** Corner brackets framing the core, like the focus mark in the 2D diagram. */
-const CORE_BRACKETS: [number, number, number][] = (() => {
-  const gap = 0.16;
-  const arm = 0.28;
-  const z = CORE_D / 2 + 0.01;
-  const [x1, y1] = [CORE_W / 2 + gap, CORE_H / 2 + gap];
-  const points: [number, number, number][] = [];
-  for (const [sx, sy] of [
-    [-1, 1],
-    [1, 1],
-    [1, -1],
-    [-1, -1]
-  ] as const) {
-    const corner: [number, number, number] = [sx * x1, sy * y1, z];
-    points.push(corner, [sx * (x1 - arm), sy * y1, z], corner, [sx * x1, sy * (y1 - arm), z]);
-  }
-  return points;
-})();
-
 /* Camera: framed a little wider than the diagram so the parallax never
    crops it, looking slightly down so the floor recedes behind the nodes. */
 const FOV = 30;
@@ -358,7 +339,6 @@ function Diagram({ problem, labels, onSwap }: DiagramProps) {
   const parts = useRef<NodeParts[]>(
     NODES.map(() => ({ group: null, fill: null, outline: null, port: null, wire: null, pulse: null, pulseMaterial: null, presence: -1 }))
   );
-  const brackets = useRef<LineObject | null>(null);
 
   useEffect(() => {
     pendingRef.current = problem;
@@ -455,7 +435,6 @@ function Diagram({ problem, labels, onSwap }: DiagramProps) {
     labels.current.heads.forEach((slot, index) => placeLabel(slot, HEAD_ANCHORS[index], camera, size, false));
 
     const flash = coreFlash(t);
-    setLineOpacity(brackets.current, 0.55 + 0.45 * flash);
     glow.uniforms.uStrength.value = 0.1 + 0.18 * flash;
   });
 
@@ -546,7 +525,6 @@ function Diagram({ problem, labels, onSwap }: DiagramProps) {
           <meshBasicMaterial color={CORE_FILL} polygonOffset polygonOffsetFactor={1} polygonOffsetUnits={1} />
         </mesh>
         <Line points={CORE_FRAME} color={ACCENT} lineWidth={1.25} />
-        <Line ref={brackets} points={CORE_BRACKETS} segments color={ACCENT} lineWidth={1.5} transparent opacity={0.55} />
         {ROWS.map((_, row) =>
           [-1, 1].map((side) => (
             <mesh key={`${row}-${side}`} position={[(side * CORE_W) / 2, PORT_SPREAD * (1 - row), 0]}>

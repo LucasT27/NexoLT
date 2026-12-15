@@ -1,7 +1,7 @@
 'use client';
 
 import { useId } from 'react';
-import { ArrowRight, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { SectionHeading } from '@/components/site/section-heading';
 import { getProblem } from '@/content/problems';
 import { useProblemState } from '@/lib/problem-state';
@@ -48,7 +48,6 @@ export function CustomBuilderSection() {
               <p className="builder__cta-text">Esto es un ejemplo. El tuyo se diseña con vos.</p>
               <a className="btn btn--primary" href="#contacto">
                 Contá qué necesitás
-                <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
               </a>
             </div>
           </div>

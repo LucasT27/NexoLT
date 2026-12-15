@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { SectionHeading } from '@/components/site/section-heading';
 import { getProblem, type ProblemId } from '@/content/problems';
 import { useProblemState } from '@/lib/problem-state';
@@ -104,7 +103,6 @@ export function ProblemsSection() {
               <p className="problems__cta-text">¿Te suena? Contá cómo es en tu negocio.</p>
               <a className="btn btn--primary" href="#contacto" onClick={() => selectProblem(problem.id)}>
                 Me pasa esto
-                <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
               </a>
             </div>
           </div>
