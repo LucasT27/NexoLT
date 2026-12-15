@@ -2,7 +2,7 @@
 
 import { getProblem, heroProblemIds } from '@/content/problems';
 import { useProblemState } from '@/lib/problem-state';
-import { HERO_DIAGRAM_ID } from './hero-stage';
+import { HERO_DIAGRAM_ID } from './ids';
 
 const LABEL_ID = 'hero-chips-label';
 
