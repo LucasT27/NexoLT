@@ -3,14 +3,30 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { getProblem, heroProblemIds } from '@/content/problems';
 import { heroHeadlineLines, illustrativeNote, onePersonLine } from '@/content/site';
+import type { Project } from '@/content/projects';
 import { ProblemProvider } from '@/lib/problem-state';
 import { FlowDiagram2D } from './flow-diagram-2d';
 import { HeroSection } from './hero-section';
 
-function renderHero() {
+// Test fixture only: the real catalog ships empty (src/content/projects.ts).
+const taller: Project = {
+  slug: 'taller',
+  name: 'Taller',
+  rubro: 'Taller mecánico',
+  summary: 'Turnos y órdenes de trabajo.',
+  tags: [],
+  solutions: [],
+  screenshots: {
+    desktop: { src: '/projects/taller/desktop.webp', width: 1440, height: 5200 },
+    mobile: { src: '/projects/taller/mobile.webp', width: 390, height: 3400 }
+  },
+  published: true
+};
+
+function renderHero(featured: Project | null = null) {
   return render(
     <ProblemProvider>
-      <HeroSection />
+      <HeroSection featured={featured} />
     </ProblemProvider>
   );
 }
@@ -91,6 +107,29 @@ describe('HeroSection', () => {
     renderHero();
     const figure = screen.getByRole('figure');
     expect(figure.compareDocumentPosition(chipGroup()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
+
+describe('HeroSection with a featured project', () => {
+  it('shows the featured project instead of the diagram and chips', () => {
+    renderHero(taller);
+    expect(screen.getByRole('region', { name: 'Captura de Taller en compu' })).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Elegí lo que te pasa hoy' })).not.toBeInTheDocument();
+    expect(screen.queryByText(/Ejemplo ilustrativo/)).not.toBeInTheDocument();
+  });
+
+  it('keeps the headline as the first heading either way', () => {
+    for (const featured of [taller, null]) {
+      const { container, unmount } = renderHero(featured);
+      expect(container.querySelector('h1')).toBe(container.querySelector('#hero-title'));
+      unmount();
+    }
+  });
+
+  it('does not nest a figure inside a figure', () => {
+    const { container } = renderHero(taller);
+    expect(container.querySelectorAll('figure')).toHaveLength(1);
+    expect(container.querySelector('figure figure')).toBeNull();
   });
 });
 

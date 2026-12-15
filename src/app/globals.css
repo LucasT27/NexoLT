@@ -687,6 +687,16 @@ p {
   grid-area: chips;
 }
 
+/* With a featured project there are no chips, so no chips row: from 768px
+   the stage follows the copy, and from 1024px it sits beside it. */
+@media (min-width: 768px) {
+  .hero__inner--project {
+    grid-template-areas:
+      'copy'
+      'stage';
+  }
+}
+
 /* Phones skip the chips: §02's picker, right after the hero, does the
    choosing (owner, 2026-12-15). A ?problema= link still reaches the
    diagram through the shared state. */
@@ -781,6 +791,14 @@ p {
   .hero-stage {
     max-width: none;
   }
+
+  .hero__inner--project {
+    grid-template-areas: 'copy stage';
+  }
+}
+
+.hero-stage--project {
+  min-width: 0;
 }
 
 /* ------------------------------------------------------------------
@@ -2612,7 +2630,8 @@ h1.section-heading__title {
 }
 
 /* Phones: two frames would shrink both past reading, so the hero keeps
-   the phone alone. */
+   the phone alone. It stays narrow (about 25k px² of screenshot at 390px)
+   so the headline remains the largest painted element, the LCP. */
 @media (max-width: 767.98px) {
   .showcase--hero .showcase__browser {
     display: none;
@@ -2620,7 +2639,7 @@ h1.section-heading__title {
 
   .showcase--hero .showcase__phone {
     justify-self: center;
-    width: min(11rem, 50%);
+    width: min(7.5rem, 40%);
     margin-top: 0;
   }
 

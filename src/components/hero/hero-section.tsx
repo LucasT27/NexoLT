@@ -1,3 +1,5 @@
+import { ProjectShowcase } from '@/components/portfolio/project-showcase';
+import type { Project } from '@/content/projects';
 import { heroHeadline, onePersonLine } from '@/content/site';
 import { HeroChips } from './hero-chips';
 import { HeroStage } from './hero-stage';
@@ -6,11 +8,15 @@ import { HeroStage } from './hero-stage';
  * Home hero. A server component: the headline is plain server HTML, so it
  * paints first and stays the LCP element. Only the chips and the diagram
  * slot are client islands, and both read the shared problem state.
+ *
+ * With a published project the device frames take the diagram's place and
+ * the chips go: they only drive the diagram. The showcase already is a
+ * <figure>, so the stage wrapper is a div.
  */
-export function HeroSection() {
+export function HeroSection({ featured }: { featured: Project | null }) {
   return (
     <section id="inicio" className="hero" aria-labelledby="hero-title">
-      <div className="hero__inner shell">
+      <div className={featured ? 'hero__inner hero__inner--project shell' : 'hero__inner shell'}>
         <div className="hero__copy">
           {/* One sentence per span, joined by a real space: the text reads as
               the exact headline, and each sentence starts its own line (see
@@ -34,11 +40,19 @@ export function HeroSection() {
           </div>
           <p className="hero__promise">{onePersonLine}</p>
         </div>
-        {/* Diagram before chips: from 1024px the chips run under the
-            diagram, so this is also their reading order there. Phones hide
-            the chips (§02's picker does the choosing). */}
-        <HeroStage />
-        <HeroChips />
+        {featured ? (
+          <div className="hero-stage hero-stage--project">
+            <ProjectShowcase project={featured} variant="hero" />
+          </div>
+        ) : (
+          <>
+            {/* Diagram before chips: from 1024px the chips run under the
+                diagram, so this is also their reading order there. Phones
+                hide the chips (§02's picker does the choosing). */}
+            <HeroStage />
+            <HeroChips />
+          </>
+        )}
       </div>
     </section>
   );

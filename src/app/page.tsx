@@ -4,7 +4,7 @@ import { HeroSection } from '@/components/hero/hero-section';
 import { PortfolioSection } from '@/components/portfolio/portfolio-section';
 import { ProblemsSection } from '@/components/problems/problems-section';
 import { ProcessSection } from '@/components/process/process-section';
-import { publishedProjects } from '@/content/projects';
+import { featuredProject, publishedProjects } from '@/content/projects';
 
 // Mail links add ?problema=, ?origen= and utm_* to the home: the canonical
 // keeps every variant counted as the one page.
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <HeroSection />
+      <HeroSection featured={featuredProject()} />
       <PortfolioSection
         projects={publishedProjects()}
         title="Proyectos"
