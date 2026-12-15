@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
-import { socialLinks } from '../components';
+import { faqs, socialLinks } from '@/content/site';
 import { ContactForm } from '../contact-form';
-import { faqs } from '../data';
 
 export const metadata: Metadata = {
   title: 'Contacto - NexoLT',
@@ -9,8 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function ContactoPage() {
+  // Interim page until the contact task: <main> now comes from the layout.
   return (
-    <main>
+    <div className="shell">
       <section className="contact-page">
         <div>
           <p className="eyebrow">Contacto</p>
@@ -45,6 +45,6 @@ export default function ContactoPage() {
           ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 }

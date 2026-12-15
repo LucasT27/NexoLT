@@ -1,44 +1,48 @@
 import type { Config } from 'tailwindcss';
 
+// Utilities map to the CSS tokens in src/app/globals.css, which are the
+// single source of truth. Preflight stays off: the base reset lives there.
 const config: Config = {
-    darkMode: ['class'],
-    content: ['./src/**/*.{ts,tsx}', './components/**/*.{ts,tsx}'],
+  content: ['./src/**/*.{ts,tsx}'],
   corePlugins: {
     preflight: false
   },
   theme: {
     extend: {
       colors: {
-        border: 'var(--border)',
-        input: 'var(--border)',
-        ring: 'var(--accent-dark)',
-        background: 'var(--bg)',
-        foreground: 'var(--ink)',
-        primary: {
-          DEFAULT: 'var(--ink)',
-          foreground: '#ffffff'
-        },
-        secondary: {
-          DEFAULT: 'var(--soft)',
-          foreground: 'var(--ink)'
-        },
-        muted: {
-          DEFAULT: 'var(--soft)',
-          foreground: 'var(--muted)'
-        },
+        bg: 'var(--bg)',
+        surface: 'var(--surface)',
+        'surface-2': 'var(--surface-2)',
+        line: 'var(--line)',
+        'line-strong': 'var(--line-strong)',
+        ink: 'var(--ink)',
+        muted: 'var(--muted)',
         accent: {
-          DEFAULT: 'rgba(0, 229, 160, 0.14)',
-          foreground: '#007d5b'
+          DEFAULT: 'var(--accent)',
+          ink: 'var(--accent-ink)',
+          soft: 'var(--accent-soft)'
         },
-        destructive: {
-          DEFAULT: '#bd2b2b',
-          foreground: '#ffffff'
+        'on-accent': 'var(--on-accent)',
+        problem: {
+          DEFAULT: 'var(--problem)',
+          ink: 'var(--problem-ink)',
+          soft: 'var(--problem-soft)'
+        },
+        solved: {
+          DEFAULT: 'var(--solved)',
+          ink: 'var(--solved-ink)',
+          soft: 'var(--solved-soft)'
         }
       },
+      fontFamily: {
+        sans: ['var(--font-sans)'],
+        mono: ['var(--font-mono)']
+      },
       borderRadius: {
-        lg: '8px',
-        md: '8px',
-        sm: '6px'
+        DEFAULT: 'var(--radius)'
+      },
+      transitionTimingFunction: {
+        out: 'var(--ease-out)'
       }
     }
   },
