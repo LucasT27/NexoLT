@@ -53,9 +53,11 @@ describe('HeroSection', () => {
     expect(pressed[0]).toHaveTextContent('El stock nunca coincide');
   });
 
-  it('leads with the headline and the two actions', () => {
+  it('leads with the owner headline and the two actions', () => {
     renderHero();
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Del desorden a un sistema hecho a tu medida.');
+    const headline = 'Dejá las planillas. Tu negocio en un solo sistema.';
+    const h1 = screen.getByRole('heading', { level: 1, name: headline });
+    expect(h1.textContent).toBe(headline);
     expect(screen.getByRole('link', { name: 'Contá tu problema' })).toHaveAttribute('href', '#contacto');
     expect(screen.getByRole('link', { name: /ver cómo se resuelve/i })).toHaveAttribute('href', '#problemas');
   });
@@ -65,6 +67,12 @@ describe('HeroSection', () => {
     const figure = screen.getByRole('figure');
     expect(figure).toContainElement(diagram());
     expect(within(figure).getByText(illustrativeNote).tagName).toBe('FIGCAPTION');
+  });
+
+  it('reads the diagram before the chips, the order phones show', () => {
+    renderHero();
+    const figure = screen.getByRole('figure');
+    expect(figure.compareDocumentPosition(chipGroup()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });
 

@@ -630,12 +630,14 @@ p {
 
 /* ------------------------------------------------------------------
    Hero: headline, actions, problem chips and the flow diagram.
-   Phones read copy, chips, diagram in one column; from 1024px the
-   diagram sits beside the copy and the chips run under both.
+   Phones read copy, diagram, chips in one column, so a tapped chip
+   changes a diagram that is still in view above it. Tablets read copy,
+   chips, diagram; from 1024px the diagram sits beside the copy and the
+   chips run under both.
 ------------------------------------------------------------------- */
 
 .hero {
-  --grid-focus: 50% 84%;
+  --grid-focus: 50% 62%;
   padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3.5rem, 8vw, 6.5rem);
 }
 
@@ -643,18 +645,44 @@ p {
   display: grid;
   grid-template-areas:
     'copy'
-    'chips'
-    'stage';
+    'stage'
+    'chips';
   row-gap: clamp(2.25rem, 5vw, 3rem);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    --grid-focus: 50% 84%;
+  }
+
+  .hero__inner {
+    grid-template-areas:
+      'copy'
+      'chips'
+      'stage';
+  }
 }
 
 .hero__copy {
   grid-area: copy;
 }
 
+/* Each sentence of the headline starts its own line. Sizes are tuned so
+   each sentence sets in one or two even lines: no orphan word, no
+   sentence ending mid-line. */
 .hero__title {
   max-width: 15ch;
-  font-size: clamp(2.375rem, 1.5rem + 2.6vw, 3.5rem);
+  font-size: clamp(2.125rem, 9.6vw, 2.75rem);
+}
+
+.hero__title-line {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .hero__title {
+    font-size: clamp(2.75rem, 0.4rem + 3.6vw, 3.5rem);
+  }
 }
 
 .hero__intro {

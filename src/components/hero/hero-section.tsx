@@ -12,8 +12,12 @@ export function HeroSection() {
     <section id="inicio" className="hero tech-grid" aria-labelledby="hero-title">
       <div className="hero__inner shell">
         <div className="hero__copy">
+          {/* One sentence per span, joined by a real space: the text reads as
+              the exact headline, and wide screens can set each sentence on
+              its own line (see .hero__title-line). */}
           <h1 id="hero-title" className="hero__title">
-            Del desorden a un sistema hecho a tu medida.
+            <span className="hero__title-line">Dejá las planillas.</span>{' '}
+            <span className="hero__title-line">Tu negocio en un solo sistema.</span>
           </h1>
           <p className="hero__intro">
             Sistemas de gestión, automatizaciones, integraciones y webs diseñados para cómo trabaja tu negocio y
@@ -29,8 +33,10 @@ export function HeroSection() {
             </a>
           </div>
         </div>
-        <HeroChips />
+        {/* Diagram before chips: phones show it right under the actions,
+            so a chip tapped below it changes something still in view. */}
         <HeroStage />
+        <HeroChips />
       </div>
     </section>
   );
