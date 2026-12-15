@@ -2346,3 +2346,285 @@ h1.section-heading__title {
   width: 100%;
   height: auto;
 }
+
+/* ------------------------------------------------------------------
+   Portfolio: the published projects, one at a time. With several, a
+   list picks the one shown: beside the showcase from 1024px; below,
+   a horizontal scroller above it that bleeds to the screen edges, the
+   same pattern as the simulator's picker. The showcase is the browser
+   window with the phone over its lower right corner, then a quiet
+   caption. The hero variant keeps the frames and a one-line caption,
+   and shows the phone alone below 768px.
+------------------------------------------------------------------- */
+
+.portfolio {
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+.portfolio__layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.portfolio__stage {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .portfolio__layout--list {
+    grid-template-columns: clamp(13rem, 20vw, 16rem) minmax(0, 1fr);
+    column-gap: clamp(2.5rem, 4.5vw, 4.5rem);
+    align-items: start;
+  }
+}
+
+.portfolio__list {
+  display: flex;
+  gap: 0.5rem;
+  margin-inline: calc(-1 * var(--gutter));
+  padding: 0.375rem var(--gutter) 0.875rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.portfolio__option {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  scroll-snap-align: start;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.portfolio__option:active {
+  transform: translateY(1px);
+}
+
+/* The system port of the hero diagram (a project is a system that
+   runs): hollow until the project is the one shown, then filled, so the
+   state never rests on color alone. */
+.portfolio__port {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 1px;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.portfolio__option-text {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.portfolio__option-name {
+  font-size: 0.9375rem;
+  font-weight: 550;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.portfolio__option-meta {
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.portfolio__option[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-fill);
+}
+
+.portfolio__option[aria-pressed='true'] .portfolio__port {
+  background: var(--accent);
+}
+
+@media (hover: hover) {
+  .portfolio__option[aria-pressed='false']:hover {
+    border-color: var(--muted);
+    background: var(--surface-2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio__list {
+    flex-direction: column;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .portfolio__option {
+    padding: 0.75rem 1rem;
+  }
+
+  .portfolio__option-name,
+  .portfolio__option-meta {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+.showcase {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2rem);
+  min-width: 0;
+}
+
+/* Browser and phone share one grid cell: the browser top left, the phone
+   over its lower right corner and hanging a little below it, in front by
+   source order. Margins in % resolve against the width, so the overlap
+   keeps its proportions at any column width, and the cell grows to hold
+   whichever frame reaches lower. */
+.showcase__devices {
+  display: grid;
+  max-width: 50rem;
+}
+
+.showcase__browser,
+.showcase__phone {
+  grid-area: 1 / 1;
+  align-self: start;
+  min-width: 0;
+}
+
+.showcase__browser {
+  width: 88%;
+}
+
+.showcase__phone {
+  justify-self: end;
+  width: 32%;
+  margin-top: 24%;
+}
+
+.showcase__phone .phone-frame {
+  box-shadow: 0 28px 48px -20px rgb(var(--shadow-rgb) / 0.95);
+}
+
+@media (min-width: 768px) {
+  .showcase__browser {
+    width: 86%;
+  }
+
+  .showcase__phone {
+    width: 24%;
+    margin-top: 15%;
+  }
+}
+
+/* As wide as the frames, so its rule closes them; the summary keeps a
+   reading measure. */
+.showcase__caption {
+  display: grid;
+  gap: 0.375rem;
+  max-width: 50rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.showcase__rubro {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.showcase__summary {
+  max-width: 60ch;
+  margin-top: 0.375rem;
+}
+
+.showcase__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.375rem;
+  padding: 0;
+  list-style: none;
+}
+
+.showcase__tag {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Same text link as the contact section's networks. */
+.showcase__visit {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  font-weight: 550;
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--line-strong);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    text-decoration-color var(--dur-fast) var(--ease-out);
+}
+
+.showcase__visit svg {
+  color: var(--muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .showcase__visit:hover {
+    color: var(--accent-ink);
+    text-decoration-color: var(--accent);
+  }
+
+  .showcase__visit:hover svg {
+    color: var(--accent);
+  }
+}
+
+.showcase--hero {
+  gap: 0.875rem;
+}
+
+.showcase__figcaption {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Phones: two frames would shrink both past reading, so the hero keeps
+   the phone alone. */
+@media (max-width: 767.98px) {
+  .showcase--hero .showcase__browser {
+    display: none;
+  }
+
+  .showcase--hero .showcase__phone {
+    justify-self: center;
+    width: min(11rem, 50%);
+    margin-top: 0;
+  }
+
+  .showcase--hero .showcase__figcaption {
+    text-align: center;
+  }
+}

@@ -15,4 +15,14 @@ describe('HomePage', () => {
     expect(container.querySelector('#inicio')).toContainElement(mentions[0]);
     expect(container.querySelector('#contacto')).toContainElement(mentions[1]);
   });
+
+  it('shows no portfolio while no project is published', () => {
+    const { container } = render(
+      <ProblemProvider>
+        <HomePage />
+      </ProblemProvider>
+    );
+    expect(container.querySelector('#proyectos')).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Proyectos' })).toBeNull();
+  });
 });
