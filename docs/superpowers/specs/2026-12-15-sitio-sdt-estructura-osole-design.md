@@ -19,7 +19,7 @@ Se toma de osole la **estructura** y la **interacción del portafolio**: lista d
 ## Objetivos
 
 - Mostrar los proyectos reales del dueño como prueba, en el formato de portafolio con marcos de compu y celular.
-- Ordenar la oferta en cuatro soluciones con página propia. Cada mail frío puede llevar a la página que habla del problema del rubro.
+- Ordenar la oferta en cuatro soluciones con página propia, para quien quiere ver más que la portada. Los mails fríos por rubro siguen llevando a la portada con `?problema=` (ver Decisiones de la revisión previa).
 - Conservar el simulador "¿Qué te pasa hoy?", que es lo más original del sitio, y su estado compartido (`?problema=`, `origen`).
 - Mantener lo ganado: la marca SDT, la paleta del logo, la voz, la fase 1 sin cromo de plantilla, la velocidad y la accesibilidad.
 
@@ -117,6 +117,31 @@ Ninguna puede tapar las rutas nuevas `/soluciones/<slug>`.
 
 ### Marcos
 Los marcos de navegador y teléfono se basan en los componentes Safari e iPhone de Magic UI (licencia MIT). Se pueden instalar con el CLI de shadcn o copiar el código y adaptarlo. El área de pantalla tiene que admitir una captura alta que se desplaza, ya sea un contenedor con overflow o una transformación. La estética de los marcos se ajusta a la paleta SDT.
+
+## Decisiones de la revisión previa
+
+Un revisor leyó este diseño como si tuviera que construirlo y planteó siete dudas. Ninguna necesitaba al dueño, así que todas se resolvieron como **decisiones de Claude**, que el dueño puede corregir:
+
+1. **Sitio sin proyectos publicados**, que es lo más probable en el primer deploy:
+   - "Proyectos" aparece en la navegación (encabezado y pie) solo si hay al menos un proyecto publicado.
+   - La redirección `/proyectos` → `/#proyectos` queda fija. Si el ancla no existe, el navegador cae arriba de la portada, sin error.
+2. **Problemas → soluciones:**
+
+   | Problema (`id`) | Solución |
+   |---|---|
+   | `stock`, `planillas`, `turnos`, `consorcios` | `sistemas-de-gestion` |
+   | `integraciones` | `integraciones` |
+   | `online` | `webs-y-tiendas` |
+   | `repetitivo` | `automatizaciones` |
+
+   - El contacto de cada página de solución lleva `origen=<slug>`.
+   - Preselecciona el problema solo cuando la solución tiene uno solo: `integraciones`, `online` y `repetitivo`. En `sistemas-de-gestion` no se preselecciona nada, porque tiene cuatro problemas.
+   - La lista de problemas de cada página sale de este mapa, que vive en el contenido (por ejemplo `src/content/solutions.ts`).
+3. **Mails fríos por rubro** (talleres, consorcios, pymes/ERP): siguen llevando a `/?problema=<id>`, que preselecciona el simulador como hoy. No hay páginas por rubro; sería otro alcance. Las páginas de solución son para quien busca por servicio o llega desde la portada.
+4. **`modules.ts`:** las páginas de solución usan sus módulos (`label`) como ejemplos de "qué se construye", agrupados por solución, así que el archivo se queda. Salen el campo `state` y `board`/`boardState()` de `problems.ts`, que solo usaba el configurador.
+5. **PRODUCT.md se actualiza en este trabajo:** los proyectos y logos reales se muestran con el OK de cada cliente, y eso reemplaza las líneas que hoy lo prohíben. Se suma a `docs/26` una sección con estas decisiones.
+6. **Página de solución sin proyectos de su tipo:** se publica igual, sin el bloque de proyectos (problema, qué se construye, contacto). No hay mensajes del tipo "próximamente".
+7. **Sin página `/soluciones`:** la redirección va a `/#servicios`. Cada página de solución linkea a las otras tres y a `/#servicios`.
 
 ## Lo que queda a criterio del builder
 
