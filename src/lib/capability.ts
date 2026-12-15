@@ -1,16 +1,18 @@
 /**
  * Decides whether the hero may load its 3D scene. The owner's rule: speed
- * wins over 3D on common phones, so 3D is opt-in for devices that clearly
- * can afford it, and any doubt keeps the 2D diagram.
+ * wins over 3D on phones, so 3D is for desktops only (a wide screen with a
+ * mouse or trackpad), and any doubt keeps the 2D diagram. Phones and
+ * tablets never get it, however capable.
  */
 
 export type CapabilityEnv = {
   reducedMotion: boolean;
   saveData: boolean;
   webgl: boolean;
-  /** GB, from navigator.deviceMemory (Chromium only, capped at 8). */
+  /** GB, from navigator.deviceMemory (Chromium only). */
   deviceMemory?: number;
-  /** Logical cores, from navigator.hardwareConcurrency. */
+  /** Logical cores, from navigator.hardwareConcurrency. Read for the
+   *  record; the desktop rule does not need it. */
   cores?: number;
   viewportWidth: number;
   coarsePointer: boolean;
@@ -18,18 +20,12 @@ export type CapabilityEnv = {
 
 const DESKTOP_MIN_WIDTH = 1024;
 const DESKTOP_MIN_MEMORY = 4;
-const HANDHELD_MIN_MEMORY = 8;
-const HANDHELD_MIN_CORES = 8;
 
 export function shouldUse3D(env: CapabilityEnv): boolean {
   if (env.reducedMotion || env.saveData || !env.webgl) return false;
-
-  const desktop = env.viewportWidth >= DESKTOP_MIN_WIDTH && !env.coarsePointer;
+  if (env.viewportWidth < DESKTOP_MIN_WIDTH || env.coarsePointer) return false;
   // Safari and Firefox hide deviceMemory; a desktop is trusted unless it reports little.
-  if (desktop) return env.deviceMemory === undefined || env.deviceMemory >= DESKTOP_MIN_MEMORY;
-
-  // Phones and tablets must prove they are capable: unknown means no.
-  return (env.deviceMemory ?? 0) >= HANDHELD_MIN_MEMORY && (env.cores ?? 0) >= HANDHELD_MIN_CORES;
+  return env.deviceMemory === undefined || env.deviceMemory >= DESKTOP_MIN_MEMORY;
 }
 
 type NavigatorSignals = Navigator & {

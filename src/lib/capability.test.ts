@@ -26,17 +26,26 @@ describe('shouldUse3D', () => {
     expect(shouldUse3D({ ...desktop, deviceMemory: undefined, cores: undefined })).toBe(true);
   });
 
-  it('common phone stays 2D; capable phone gets 3D; unknown phone stays 2D', () => {
+  // Owner's ruling: speed wins on phones. No phone gets 3D, however capable.
+  it('phones never get 3D, however capable', () => {
     const phone = { ...desktop, viewportWidth: 390, coarsePointer: true };
     expect(shouldUse3D({ ...phone, deviceMemory: 4, cores: 8 })).toBe(false);
-    expect(shouldUse3D({ ...phone, deviceMemory: 8, cores: 8 })).toBe(true);
+    expect(shouldUse3D({ ...phone, deviceMemory: 8, cores: 8 })).toBe(false);
+    expect(shouldUse3D({ ...phone, deviceMemory: 16, cores: 16 })).toBe(false);
     expect(shouldUse3D({ ...phone, deviceMemory: undefined, cores: undefined })).toBe(false);
   });
 
-  it('a wide touch screen (tablet) needs the capable-phone bar', () => {
+  it('3D starts at a 1024 px wide desktop', () => {
+    expect(shouldUse3D({ ...desktop, viewportWidth: 1024 })).toBe(true);
+    expect(shouldUse3D({ ...desktop, viewportWidth: 1023 })).toBe(false);
+    // A narrow window on a strong desktop is treated like a small screen too.
+    expect(shouldUse3D({ ...desktop, viewportWidth: 800, deviceMemory: 32, cores: 32 })).toBe(false);
+  });
+
+  it('touch screens never get 3D, even wide ones', () => {
     const tablet = { ...desktop, viewportWidth: 1180, coarsePointer: true };
-    expect(shouldUse3D({ ...tablet, deviceMemory: 4, cores: 8 })).toBe(false);
-    expect(shouldUse3D({ ...tablet, deviceMemory: 8, cores: 8 })).toBe(true);
+    expect(shouldUse3D({ ...tablet, deviceMemory: 8, cores: 8 })).toBe(false);
+    expect(shouldUse3D({ ...tablet, deviceMemory: undefined, cores: undefined })).toBe(false);
   });
 });
 

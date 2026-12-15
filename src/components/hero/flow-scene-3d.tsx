@@ -726,7 +726,9 @@ export default function FlowScene3D({ problem, onReady, onFallback }: FlowSceneP
         frameloop={active ? 'always' : 'never'}
         dpr={[1, 1.75]}
         flat
-        gl={{ antialias: true, powerPreference: 'high-performance' }}
+        // Explicit on purpose: r3f's own default is 'high-performance', so
+        // leaving the key out would still wake a discrete GPU on laptops.
+        gl={{ antialias: true, powerPreference: 'default' }}
         camera={{ fov: FOV, near: 0.5, far: 120, position: INITIAL_CAMERA }}
         resize={{ scroll: false }}
         onCreated={handleCreated}
