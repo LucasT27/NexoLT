@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og';
-import { slogan } from '@/content/site';
+import { heroHeadlineLines as headline, slogan } from '@/content/site';
 
 /*
  * Social card for every page (Open Graph, and X through og:image).
@@ -9,12 +9,9 @@ import { slogan } from '@/content/site';
  * the three signal colors. Rendered once at build time (no dynamic input).
  */
 
-export const alt = 'NexoLT: Dejá las planillas. Tu negocio en un solo sistema.';
+export const alt = `NexoLT: ${headline.join(' ')}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-
-// The hero h1, one sentence per line (see src/components/hero/hero-section.tsx).
-const headline = ['Dejá las planillas.', 'Tu negocio en un solo sistema.'] as const;
 
 const color = {
   bg: '#060a13',
@@ -29,7 +26,7 @@ const color = {
  * Fetches a static Archivo instance subset to `text` from Google Fonts (the
  * same source next/font already uses at build time). Satori needs TTF/OTF
  * and static instances, which the CSS API serves to non-browser clients.
- * Returns null on any failure so the card still renders with the built-in font.
+ * Returns null on any failure; the card then falls back to the built-in font.
  */
 async function loadArchivo(axes: string, text: string): Promise<ArrayBuffer | null> {
   try {
@@ -79,10 +76,15 @@ export default async function OpengraphImage() {
     loadArchivo('100,450', slogan)
   ]);
 
-  const fonts = [
-    ...(display ? [{ name: 'Archivo Display', data: display, weight: 800 as const, style: 'normal' as const }] : []),
-    ...(body ? [{ name: 'Archivo', data: body, weight: 400 as const, style: 'normal' as const }] : [])
-  ];
+  // Both instances or neither: each one is subset to its own text, so a
+  // card with only one would mix faces and miss glyphs.
+  const fonts =
+    display && body
+      ? [
+          { name: 'Archivo Display', data: display, weight: 800 as const, style: 'normal' as const },
+          { name: 'Archivo', data: body, weight: 400 as const, style: 'normal' as const }
+        ]
+      : undefined;
 
   return new ImageResponse(
     (
@@ -145,6 +147,6 @@ export default async function OpengraphImage() {
         </div>
       </div>
     ),
-    { ...size, fonts: fonts.length > 0 ? fonts : undefined }
+    { ...size, fonts }
   );
 }

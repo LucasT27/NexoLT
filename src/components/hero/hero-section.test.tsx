@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { getProblem, heroProblemIds } from '@/content/problems';
-import { illustrativeNote } from '@/content/site';
+import { heroHeadlineLines, illustrativeNote } from '@/content/site';
 import { ProblemProvider } from '@/lib/problem-state';
 import { FlowDiagram2D } from './flow-diagram-2d';
 import { HeroSection } from './hero-section';
@@ -58,6 +58,8 @@ describe('HeroSection', () => {
     const headline = 'Dejá las planillas. Tu negocio en un solo sistema.';
     const h1 = screen.getByRole('heading', { level: 1, name: headline });
     expect(h1.textContent).toBe(headline);
+    // The social card draws the same lines (src/app/opengraph-image.tsx).
+    expect(heroHeadlineLines.join(' ')).toBe(headline);
     expect(screen.getByRole('link', { name: 'Contá tu problema' })).toHaveAttribute('href', '#contacto');
     expect(screen.getByRole('link', { name: /ver cómo se resuelve/i })).toHaveAttribute('href', '#problemas');
   });
@@ -69,7 +71,7 @@ describe('HeroSection', () => {
     expect(within(figure).getByText(illustrativeNote).tagName).toBe('FIGCAPTION');
   });
 
-  it('reads the diagram before the chips, the order phones show', () => {
+  it('reads the diagram before the chips, the order wide screens show', () => {
     renderHero();
     const figure = screen.getByRole('figure');
     expect(figure.compareDocumentPosition(chipGroup()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

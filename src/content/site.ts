@@ -40,6 +40,22 @@ export const faqs: readonly [string, string][] = [
   ['¿Cómo empieza un proyecto?', 'Con un mensaje contando qué te pasa. A partir de ahí se hace un relevamiento y se arma una propuesta de alcance. No hace falta tener todo definido.']
 ];
 
+/**
+ * The hero headline (owner copy), one sentence per line. On the page the
+ * second sentence breaks again before `secondEnd`: "Tu negocio en / un solo
+ * sistema.". The social card uses `heroHeadlineLines`.
+ */
+export const heroHeadline = {
+  first: 'Dejá las planillas.',
+  secondLead: 'Tu negocio en',
+  secondEnd: 'un solo sistema.'
+} as const;
+
+export const heroHeadlineLines = [
+  heroHeadline.first,
+  `${heroHeadline.secondLead} ${heroHeadline.secondEnd}`
+] as const;
+
 export const slogan = 'Si tiene solución, no es un problema.';
 
 export const illustrativeNote = 'Ejemplo ilustrativo. Se diseña a medida de tu negocio.';

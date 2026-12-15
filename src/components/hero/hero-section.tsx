@@ -1,4 +1,5 @@
 import { ArrowDown } from 'lucide-react';
+import { heroHeadline } from '@/content/site';
 import { HeroChips } from './hero-chips';
 import { HeroStage } from './hero-stage';
 
@@ -16,9 +17,9 @@ export function HeroSection() {
               the exact headline, and each sentence starts its own line (see
               .hero__title-line). "un solo sistema." starts a line too. */}
           <h1 id="hero-title" className="hero__title">
-            <span className="hero__title-line">Dejá las planillas.</span>{' '}
+            <span className="hero__title-line">{heroHeadline.first}</span>{' '}
             <span className="hero__title-line">
-              Tu negocio en <span className="hero__title-end">un solo sistema.</span>
+              {heroHeadline.secondLead} <span className="hero__title-end">{heroHeadline.secondEnd}</span>
             </span>
           </h1>
           <p className="hero__intro">
@@ -35,8 +36,9 @@ export function HeroSection() {
             </a>
           </div>
         </div>
-        {/* Diagram before chips: phones show it right under the actions,
-            so a chip tapped below it changes something still in view. */}
+        {/* Diagram before chips: from 1024px the chips run under the
+            diagram, so this is also their reading order there. Phones hide
+            the chips (§02's picker does the choosing). */}
         <HeroStage />
         <HeroChips />
       </div>

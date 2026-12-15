@@ -630,10 +630,10 @@ p {
 
 /* ------------------------------------------------------------------
    Hero: headline, actions, problem chips and the flow diagram.
-   Phones read copy, diagram, chips in one column, so a tapped chip
-   changes a diagram that is still in view above it. Tablets read copy,
-   chips, diagram; from 1024px the diagram sits beside the copy and the
-   chips run under both.
+   Phones read copy, then the diagram, and no chips: the picker in §02,
+   right below, does the choosing there. Tablets read copy, chips,
+   diagram; from 1024px the diagram sits beside the copy and the chips
+   run under both.
 ------------------------------------------------------------------- */
 
 .hero {
@@ -641,12 +641,12 @@ p {
   padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3.5rem, 8vw, 6.5rem);
 }
 
+/* Two rows only: an empty third row would still add a row gap. */
 .hero__inner {
   display: grid;
   grid-template-areas:
     'copy'
-    'stage'
-    'chips';
+    'stage';
   row-gap: clamp(2.25rem, 5vw, 3rem);
 }
 
@@ -721,6 +721,15 @@ p {
 
 .hero-chips {
   grid-area: chips;
+}
+
+/* Phones skip the chips: §02's picker, right after the hero, does the
+   choosing (owner, 2026-12-15). A ?problema= link still reaches the
+   diagram through the shared state. */
+@media (max-width: 767.98px) {
+  .hero-chips {
+    display: none;
+  }
 }
 
 .hero-chips__label {

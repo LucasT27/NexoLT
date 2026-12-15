@@ -30,4 +30,41 @@ describe('social image', () => {
     const png = new Uint8Array(await response.arrayBuffer());
     expect([...png.slice(0, 8)]).toEqual([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   }, 30_000);
+
+  describe('fonts', () => {
+    // Records the options instead of drawing, and serves a fake font for each
+    // Archivo instance whose axes are not in `failing`.
+    async function fontsPassed(failing: string[]) {
+      vi.resetModules();
+      const options: { fonts?: { name: string }[] }[] = [];
+      vi.doMock('next/og', () => ({
+        ImageResponse: class {
+          constructor(_element: unknown, init: (typeof options)[number]) {
+            options.push(init);
+          }
+        }
+      }));
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async (url: string) => {
+          if (!url.includes('css2')) return new Response(new ArrayBuffer(8));
+          if (failing.some((axes) => url.includes(axes))) throw new Error('offline');
+          return new Response("src: url(https://fonts.gstatic.test/a.ttf) format('truetype');");
+        })
+      );
+      const { default: render } = await import('./opengraph-image');
+      await render();
+      vi.doUnmock('next/og');
+      return options[0].fonts;
+    }
+
+    it('passes both Archivo instances when both load', async () => {
+      expect((await fontsPassed([]))?.map((font) => font.name)).toEqual(['Archivo Display', 'Archivo']);
+    });
+
+    it('passes neither when only one loads, so the card never mixes faces', async () => {
+      expect(await fontsPassed(['120,780'])).toBeUndefined();
+      expect(await fontsPassed(['100,450'])).toBeUndefined();
+    });
+  });
 });
