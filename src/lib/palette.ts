@@ -1,7 +1,7 @@
 /**
  * The site palette for code that cannot read the CSS custom properties: the
- * 3D scene (WebGL colors), the social card (drawn on the server) and the
- * browser theme color. The source of truth is the token block in
+ * social card (drawn on the server) and the browser theme color. The
+ * source of truth is the token block in
  * src/app/globals.css; palette.test.ts fails if a value here drifts from it,
  * and checks the contrast of every text and control pair.
  *

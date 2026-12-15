@@ -19,6 +19,12 @@ const chipGroup = () => screen.getByRole('group', { name: 'Elegí lo que te pasa
 const diagram = () => screen.getByRole('group', { name: /lo que entra/i });
 
 describe('HeroSection', () => {
+  it('draws the 2D diagram with no canvas', () => {
+    const { container } = renderHero();
+    expect(diagram()).toBeInTheDocument();
+    expect(container.querySelector('canvas')).toBeNull();
+  });
+
   it('clicking a hero chip selects that problem and the diagram shows its inputs and outputs', async () => {
     const user = userEvent.setup();
     renderHero();

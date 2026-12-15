@@ -52,7 +52,7 @@ function outPath(cy: number): string {
   ].join(' ');
 }
 
-/* Packet travel, within the cycle the 3D scene shares (./flow-timing). */
+/* Packet travel, within the cycle (./flow-timing). */
 const SPEED = 88; // viewBox units per second, the same on every wire
 const GAP = CORE.x - NODE_W; // straight wire; both sides are symmetric
 const CORNER = RADIUS * 1.623; // arc length of one rounded corner (the quadratic curve above)
