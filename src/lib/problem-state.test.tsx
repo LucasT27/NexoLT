@@ -25,6 +25,11 @@ describe('problemReducer', () => {
     const s = problemReducer(initialProblemState, { type: 'toggleModule', id: 'reportes' });
     expect(s.modules).toContain('reportes');
   });
+  it('re-selecting the problem already chosen is a no-op and keeps the modules as they are', () => {
+    const chosen = problemReducer(initialProblemState, { type: 'selectProblem', id: 'turnos' });
+    const touched = problemReducer(chosen, { type: 'toggleModule', id: 'reportes' });
+    expect(problemReducer(touched, { type: 'selectProblem', id: 'turnos' })).toBe(touched);
+  });
   it('picking a problem after switching everything off restores its modules', () => {
     let s = initialProblemState;
     for (const id of s.modules) s = problemReducer(s, { type: 'toggleModule', id });

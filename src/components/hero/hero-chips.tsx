@@ -25,11 +25,7 @@ export function HeroChips() {
               className="chip"
               aria-pressed={pressed}
               aria-controls={HERO_DIAGRAM_ID}
-              // Picking the problem already chosen again would reset the
-              // modules switched on further down, so it does nothing.
-              onClick={() => {
-                if (!(pressed && state.problemChosen)) selectProblem(id);
-              }}
+              onClick={() => selectProblem(id)}
             >
               <span className="chip__dot" aria-hidden="true" />
               {getProblem(id).phrase}
