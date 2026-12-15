@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { SectionHeading } from '@/components/site/section-heading';
-import { socialLinks } from '@/content/site';
+import { onePersonClose, socialLinks } from '@/content/site';
 import { ContactForm } from './contact-form';
 
 type ContactSectionProps = {
@@ -9,8 +9,8 @@ type ContactSectionProps = {
 };
 
 /**
- * Section 06 and the /contacto page: the form, who reads it, and the
- * social profiles as the other way in.
+ * Section 06 and the /contacto page: the form, the social profiles as the
+ * other way in, and, to close, who reads the inquiry.
  */
 export function ContactSection({ titleLevel = 2 }: ContactSectionProps) {
   return (
@@ -25,12 +25,6 @@ export function ContactSection({ titleLevel = 2 }: ContactSectionProps) {
         <div className="contact__layout">
           <ContactForm />
           <div className="contact__aside">
-            <div className="contact__block">
-              <p className="group-label">Respuesta</p>
-              <p className="contact__text">
-                Tu consulta la lee y la responde la misma persona que después diseña y construye la solución.
-              </p>
-            </div>
             <div className="contact__block">
               <p className="group-label" id="contacto-redes">
                 Redes
@@ -49,6 +43,7 @@ export function ContactSection({ titleLevel = 2 }: ContactSectionProps) {
             </div>
           </div>
         </div>
+        <p className="contact__close">{onePersonClose}</p>
       </div>
     </section>
   );

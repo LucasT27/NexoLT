@@ -1,4 +1,4 @@
-import { heroHeadline } from '@/content/site';
+import { heroHeadline, onePersonLine } from '@/content/site';
 import { HeroChips } from './hero-chips';
 import { HeroStage } from './hero-stage';
 
@@ -32,6 +32,7 @@ export function HeroSection() {
               Ver cómo se resuelve
             </a>
           </div>
+          <p className="hero__promise">{onePersonLine}</p>
         </div>
         {/* Diagram before chips: from 1024px the chips run under the
             diagram, so this is also their reading order there. Phones hide

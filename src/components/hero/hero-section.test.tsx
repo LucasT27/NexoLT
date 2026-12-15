@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { getProblem, heroProblemIds } from '@/content/problems';
-import { heroHeadlineLines, illustrativeNote } from '@/content/site';
+import { heroHeadlineLines, illustrativeNote, onePersonLine } from '@/content/site';
 import { ProblemProvider } from '@/lib/problem-state';
 import { FlowDiagram2D } from './flow-diagram-2d';
 import { HeroSection } from './hero-section';
@@ -62,6 +62,16 @@ describe('HeroSection', () => {
     expect(heroHeadlineLines.join(' ')).toBe(headline);
     expect(screen.getByRole('link', { name: 'Contá tu problema' })).toHaveAttribute('href', '#contacto');
     expect(screen.getByRole('link', { name: /ver cómo se resuelve/i })).toHaveAttribute('href', '#problemas');
+  });
+
+  it('says right under the actions who reads the inquiry and builds the solution', () => {
+    renderHero();
+    const line = screen.getByText(onePersonLine);
+    const cta = screen.getByRole('link', { name: 'Contá tu problema' });
+    expect(cta.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // Plain text in the copy column, before the diagram: nothing loads into it later.
+    expect(line.compareDocumentPosition(screen.getByRole('figure')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(line.textContent).not.toMatch(/\b(yo|nosotros)\b/i);
   });
 
   it('captions the diagram as an illustrative example', () => {

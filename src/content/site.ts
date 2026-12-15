@@ -59,3 +59,11 @@ export const heroHeadlineLines = [
 export const slogan = 'Si tiene solución, no es un problema.';
 
 export const illustrativeNote = 'Ejemplo ilustrativo. Se diseña a medida de tu negocio.';
+
+/*
+ * Who answers. NexoLT is one person (PRODUCT.md), said without first person.
+ * Shown in exactly two places: a short line under the hero actions and the
+ * close of the contact section. Not repeated anywhere else.
+ */
+export const onePersonLine = 'La misma persona que lee tu consulta diseña y construye la solución.';
+export const onePersonClose = 'Tu consulta la lee y la responde la misma persona que después diseña y construye la solución.';

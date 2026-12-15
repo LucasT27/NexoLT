@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
-import { socialLinks } from '@/content/site';
+import { onePersonClose, socialLinks } from '@/content/site';
 import { ProblemProvider } from '@/lib/problem-state';
 import { ContactSection } from './contact-section';
 
@@ -24,6 +24,17 @@ describe('ContactSection', () => {
   it('can carry the page title as an h1 on /contacto', () => {
     renderSection({ titleLevel: 1 });
     expect(screen.getByRole('heading', { level: 1, name: 'Contá qué se traba en tu negocio' })).toBeInTheDocument();
+  });
+
+  it('closes with who reads the inquiry, after the form and the profiles', () => {
+    renderSection();
+    const close = screen.getByText(onePersonClose);
+    const submit = screen.getByRole('button', { name: 'Enviar consulta' });
+    expect(submit.compareDocumentPosition(close) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const profiles = screen.getByRole('list', { name: 'Redes' });
+    expect(profiles.compareDocumentPosition(close) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // It no longer sits as a side note under a label.
+    expect(screen.queryByText('Respuesta')).not.toBeInTheDocument();
   });
 
   it('links the social profiles in a new tab, saying so', () => {

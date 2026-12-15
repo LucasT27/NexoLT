@@ -1,0 +1,18 @@
+import { describe, expect, it } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { ProblemProvider } from '@/lib/problem-state';
+import HomePage from './page';
+
+describe('HomePage', () => {
+  it('says who reads the inquiry in exactly two places: under the hero actions and closing the contact section', () => {
+    const { container } = render(
+      <ProblemProvider>
+        <HomePage />
+      </ProblemProvider>
+    );
+    const mentions = screen.getAllByText(/misma persona/);
+    expect(mentions).toHaveLength(2);
+    expect(container.querySelector('#inicio')).toContainElement(mentions[0]);
+    expect(container.querySelector('#contacto')).toContainElement(mentions[1]);
+  });
+});
