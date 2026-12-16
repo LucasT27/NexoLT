@@ -137,7 +137,7 @@ describe('ScrollScreen', () => {
   it('hands control back on wheel, key or press during the scroll, and stops on unmount', () => {
     const takeovers = [
       (el: HTMLElement) => fireEvent.wheel(el, { deltaY: 40 }),
-      (el: HTMLElement) => fireEvent.keyDown(el, { key: 'ArrowDown' }),
+      (el: HTMLElement) => fireEvent.keyDown(el, { key: 'Escape' }),
       (el: HTMLElement) => fireEvent.pointerDown(el, { pointerType: 'mouse' })
     ];
     for (const takeover of takeovers) {
@@ -179,6 +179,66 @@ describe('ScrollScreen', () => {
     fireEvent.pointerLeave(region, { pointerType: 'touch' });
     expect(scrollTo).not.toHaveBeenCalled();
     expect(region.scrollTop).toBe(600);
+  });
+
+  it('scrolls with the arrow, page, Home and End keys, and leaves other keys alone', () => {
+    stubFrames();
+    const { region } = renderScreen(tall);
+    expect(fireEvent.keyDown(region, { key: 'ArrowDown' })).toBe(false);
+    expect(region.scrollTop).toBe(60);
+    fireEvent.keyDown(region, { key: 'End' });
+    expect(region.scrollTop).toBe(900);
+    fireEvent.keyDown(region, { key: 'PageUp' });
+    expect(region.scrollTop).toBe(450);
+    fireEvent.keyDown(region, { key: 'ArrowUp' });
+    expect(region.scrollTop).toBe(390);
+    fireEvent.keyDown(region, { key: 'Home' });
+    expect(region.scrollTop).toBe(0);
+    fireEvent.keyDown(region, { key: 'ArrowUp' });
+    expect(region.scrollTop).toBe(0);
+    // Tab and the rest go on as usual.
+    expect(fireEvent.keyDown(region, { key: 'Tab' })).toBe(true);
+  });
+
+  it('a tap runs the screen down, a second tap stops it, and at the bottom a tap brings it back up', () => {
+    const frames = stubFrames();
+    const { region, scrollTo } = renderScreen(tall);
+    const tap = () => {
+      fireEvent.pointerDown(region, { pointerType: 'touch' });
+      fireEvent.click(region);
+    };
+
+    tap();
+    expect(frames.request).toHaveBeenCalledTimes(1);
+    frames.run(0);
+    frames.run(500);
+    expect(region.scrollTop).toBe(225);
+
+    tap();
+    expect(frames.pending()).toBe(0);
+    expect(region.scrollTop).toBe(225);
+
+    region.scrollTop = 900;
+    tap();
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
+  });
+
+  it('a mouse click adds nothing to the hover run', () => {
+    const frames = stubFrames();
+    const { region } = renderScreen(tall);
+    fireEvent.pointerDown(region, { pointerType: 'mouse' });
+    fireEvent.click(region);
+    expect(frames.request).not.toHaveBeenCalled();
+  });
+
+  it('with reduced motion a tap jumps one screen instead of running', () => {
+    stubReducedMotion(true);
+    const frames = stubFrames();
+    const { region } = renderScreen(tall);
+    fireEvent.pointerDown(region, { pointerType: 'touch' });
+    fireEvent.click(region);
+    expect(frames.request).not.toHaveBeenCalled();
+    expect(region.scrollTop).toBe(500);
   });
 
   it('does not auto-scroll when there is nothing to scroll', () => {

@@ -2320,11 +2320,12 @@ textarea {
   background: var(--page);
 }
 
+/* overflow: hidden, not auto: the wheel and the finger always scroll the
+   page, never get caught by the screenshot. scroll-screen.tsx moves it. */
 .scroll-screen {
   position: absolute;
   inset: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: hidden;
   border-radius: inherit;
   scrollbar-width: none;
 }
