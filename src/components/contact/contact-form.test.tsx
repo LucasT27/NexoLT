@@ -86,6 +86,14 @@ describe('ContactForm: fields', () => {
     expect(trap).toHaveAttribute('autocomplete', 'off');
     expect(trap.closest('[aria-hidden="true"]')).not.toBeNull();
   });
+
+  it('posts to Formspree if sent before the script loads, and caps the message', () => {
+    const { container } = renderForm();
+    const form = container.querySelector('form');
+    expect(form).toHaveAttribute('method', 'post');
+    expect(form).toHaveAttribute('action', 'https://formspree.io/f/mbdwbgag');
+    expect(messageInput()).toHaveAttribute('maxlength', '5000');
+  });
 });
 
 describe('ContactForm: problem prefill', () => {

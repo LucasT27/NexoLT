@@ -1,7 +1,10 @@
 import { getProblem, isProblemId, type ProblemId } from '@/content/problems';
+import { FORMSPREE_ENDPOINT } from './formspree';
 
-/** Public Formspree form id: not a secret, it only accepts submissions. */
-export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mbdwbgag';
+export { FORMSPREE_ENDPOINT };
+
+/** Longest message the form takes. */
+export const MESSAGE_MAX_LENGTH = 5000;
 
 /** After this long without an answer the send counts as failed. */
 export const SUBMIT_TIMEOUT_MS = 15_000;

@@ -10,7 +10,8 @@
   package = "@netlify/plugin-nextjs"
 
 # Baseline security headers for every path. The rules below only add
-# Cache-Control, so the matching rules combine without clashing. No CSP yet.
+# Cache-Control, so the matching rules combine without clashing. The CSP and
+# HSTS come from next.config.ts.
 [[headers]]
   for = "/*"
   [headers.values]

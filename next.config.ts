@@ -1,7 +1,13 @@
 import type { NextConfig } from 'next';
+import { securityHeaders } from './src/lib/security-headers';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // CSP and HSTS live here, not in netlify.toml, so `next start` serves them
+  // too and they can be checked locally.
+  async headers() {
+    return [{ source: '/:path*', headers: securityHeaders(process.env.NODE_ENV === 'development') }];
+  },
   // The old pages moved into home sections or the solution pages.
   async redirects() {
     return [

@@ -9,6 +9,8 @@ import {
   collectContactErrors,
   CONTACT_FIELDS,
   fieldError,
+  FORMSPREE_ENDPOINT,
+  MESSAGE_MAX_LENGTH,
   sendContact,
   type ContactErrors,
   type ContactField,
@@ -152,8 +154,11 @@ export function ContactForm() {
 
   return (
     <div className="contact-form" data-status={status}>
+      {/* method and action only matter if someone sends before the script
+          loads: the browser then posts straight to Formspree, instead of
+          putting their data in this page's address. */}
       {sent ? null : (
-        <form className="contact-form__form" onSubmit={onSubmit} noValidate>
+        <form className="contact-form__form" method="post" action={FORMSPREE_ENDPOINT} onSubmit={onSubmit} noValidate>
           <div className="contact-form__row">
             <Field id={idFor('nombre')} label="Nombre" error={errors.nombre}>
               <input {...textProps('nombre')} type="text" autoComplete="name" autoCapitalize="words" maxLength={120} />
@@ -183,7 +188,7 @@ export function ContactForm() {
           </Field>
 
           <Field id={idFor('mensaje')} label="Mensaje" error={errors.mensaje}>
-            <textarea {...textProps('mensaje')} rows={5} />
+            <textarea {...textProps('mensaje')} rows={5} maxLength={MESSAGE_MAX_LENGTH} />
           </Field>
 
           {/* Honeypot: off screen, out of the tab order and of the accessibility tree. */}
