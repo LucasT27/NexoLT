@@ -340,6 +340,7 @@ Spec: [2026-12-15-sitio-sdt-aspecto-osole-design.md](superpowers/specs/2026-12-1
 - **Clientes:** título "Empresas que trabajan con sistemas de SDT"; bajada "Negocios que usan todos los días un sistema armado a su medida."; llamado "¿Tu negocio necesita su propio sistema?" con el botón "Contá tu caso".
 - **Pie, columna 4:** "¿Algo se traba en tu negocio?", el slogan y el botón "Contá tu problema".
 - **Introducción de `/contacto`:** "Contá qué se traba en tu negocio. La respuesta llega a tu email."
+- **Página 404 (`src/app/not-found.tsx`):** título "Esta página no existe", texto "Puede que el enlace esté mal escrito o que la página ya no esté." y botón "Volver al inicio".
 
 ### Logos de clientes
 

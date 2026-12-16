@@ -33,7 +33,7 @@ Cada tarea cerrada deja un reporte numerado en `docs/`.
 
 No hay base de datos, API propia, analítica ni cookies.
 
-El sitio no usa ninguna librería 3D: el hero dibuja el diagrama 2D (SVG).
+El sitio no usa ninguna librería 3D ni de animación: el hero es un carrusel de dos fotos.
 
 ## Rutas
 
@@ -47,7 +47,7 @@ El sitio no usa ninguna librería 3D: el hero dibuja el diagrama 2D (SVG).
 
 Parámetros de entrada (para los links de los mails por rubro):
 
-- `?problema=<id>` elige un problema al llegar: `stock`, `planillas`, `repetitivo`, `online`, `integraciones`, `turnos`, `consorcios`. Se normaliza (mayúsculas y espacios) y un valor desconocido se ignora. Ejemplo: `/?problema=turnos#problemas`.
+- `?problema=<id>` elige un problema al llegar: `stock`, `planillas`, `repetitivo`, `online`, `integraciones`, `turnos`, `consorcios`. Se normaliza (mayúsculas y espacios) y un valor desconocido se ignora. Preselecciona el problema en el formulario de contacto. Ejemplo: `/?problema=turnos#contacto`.
 - `?origen=` o `utm_source` / `utm_campaign` viajan con la consulta como `origen`.
 
 Las rutas del sitio anterior redirigen de forma permanente (308, en `next.config.ts`):
@@ -56,7 +56,7 @@ Las rutas del sitio anterior redirigen de forma permanente (308, en `next.config
 |------|--------|
 | `/soluciones` | `/#servicios` |
 | `/integraciones` | `/soluciones/integraciones` |
-| `/rubros` | `/#problemas` |
+| `/rubros` | `/#servicios` |
 | `/implementacion` | `/#proceso` |
 | `/proyectos` | `/#proyectos` |
 
@@ -84,7 +84,7 @@ Las rutas del sitio anterior redirigen de forma permanente (308, en `next.config
 │   │   ├── solutions.ts       # Las cuatro soluciones: textos, problemas que cubren y contacto
 │   │   ├── projects.ts        # Proyectos del portafolio (sale vacío; `published` con el OK del cliente)
 │   │   ├── clients.ts         # Logos de clientes (sale vacío; `published` con el OK del cliente)
-│   │   └── site.ts            # Navegación, redes, WhatsApp, pasos del proceso, FAQs, slogan
+│   │   └── site.ts            # Navegación, redes, WhatsApp, pasos del proceso, FAQs (guardadas, sin pantalla), slogan
 │   ├── lib/                   # Lógica pura, con tests
 │   │   ├── problem-state.tsx  # ProblemProvider: problema elegido y origen (también el que fija cada página de solución)
 │   │   ├── url-params.ts      # Lectura de ?problema= / ?origen= / utm_*
@@ -94,11 +94,11 @@ Las rutas del sitio anterior redirigen de forma permanente (308, en `next.config
 │   │   └── metadata.ts        # Campos Open Graph compartidos
 │   └── components/
 │       ├── site/              # Header, footer, logo, encabezado de sección
-│       ├── hero/              # Hero: chips, diagrama 2D y proyecto destacado en marcos (si hay uno publicado)
+│       ├── about/             # Presentación: texto y puntos
+│       ├── hero/              # Hero: carrusel de dos fotos con titular y botones
 │       ├── services/          # Servicios: las cuatro soluciones
 │       ├── portfolio/         # Proyectos: marcos de compu y celular, pantalla con recorrido, vitrina y sección
-│       ├── problems/          # Simulador: lista de problemas y maqueta Antes / Con sistema
-│       ├── process/           # Proceso: pasos y preguntas frecuentes
+│       ├── process/           # Proceso: los pasos del trabajo
 │       ├── clients/           # Logos de clientes publicados
 │       ├── solutions/         # Página de cada solución y su entrada al estado compartido
 │       ├── contact/           # Contacto: sección (con WhatsApp si hay número) y formulario
@@ -172,7 +172,7 @@ Si en el futuro se agregan claves, van en `.env.local` (ignorado por Git) y en l
 - Probar todo con teclado (foco visible).
 - Probar formulario vacío, inválido y válido (sin enviar a Formspree desde pruebas).
 - Probar `?problema=` válido, con mayúsculas o espacios y desconocido.
-- Revisar movimiento reducido: nada se mueve solo (ni el diagrama ni el recorrido de las capturas).
+- Revisar movimiento reducido: el hero no avanza solo, el cursor no parpadea, `Reveal` no oculta nada y las capturas no se recorren solas.
 - Revisar metadata SEO/OG si se tocó `layout.tsx`, una página o `opengraph-image.tsx`.
 - Lighthouse mobile contra el build de producción: rendimiento ≥ 85, accesibilidad ≥ 95, LCP < 2,5 s.
 
