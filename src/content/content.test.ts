@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { problems, isProblemId, getProblem } from './problems';
 import { modules } from './modules';
-import { faqs, navItems, processSteps, whatsappNumber, whatsappHref } from './site';
+import { faqs, navItems, processSteps, socialLinks, whatsappNumber, whatsappHref } from './site';
 import { solutions, getSolution, solutionModules, type SolutionSlug } from './solutions';
 import { projects, publishedProjects, projectAddress, type Project } from './projects';
 import { clients, publishedClients, type Client } from './clients';
@@ -148,5 +148,14 @@ describe('content catalogs', () => {
   it('whatsappHref keeps only digits', () => {
     expect(whatsappHref('+54 9 11 1234-5678')).toBe('https://wa.me/5491112345678');
     expect(whatsappHref('')).toBeNull();
+  });
+});
+
+describe('socialLinks', () => {
+  it("points to SDT's own LinkedIn page and Instagram, not the old NexoLT profiles", () => {
+    expect(socialLinks).toEqual([
+      ['LinkedIn', 'https://www.linkedin.com/company/sdt-software-development/'],
+      ['Instagram', 'https://www.instagram.com/sdt.code/']
+    ]);
   });
 });

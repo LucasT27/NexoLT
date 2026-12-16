@@ -21,8 +21,8 @@ export function whatsappHref(number: string): string | null {
 }
 
 export const socialLinks = [
-  ['LinkedIn', 'https://www.linkedin.com/in/nexo-lt-8b2152410'],
-  ['Instagram', 'https://www.instagram.com/nexolt.ar/']
+  ['LinkedIn', 'https://www.linkedin.com/company/sdt-software-development/'],
+  ['Instagram', 'https://www.instagram.com/sdt.code/']
 ] as const;
 
 export const processSteps: readonly { title: string; text: string }[] = [
