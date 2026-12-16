@@ -6,7 +6,8 @@ import { ScrollScreen } from './scroll-screen';
 type ProjectShowcaseProps = { project: Project; variant: 'portfolio' | 'hero' };
 
 /** The browser window with the phone over its lower right corner. */
-function Devices({ project }: { project: Project }) {
+function Devices({ project, variant }: { project: Project; variant: 'portfolio' | 'hero' }) {
+  const hero = variant === 'hero';
   return (
     <div className="showcase__devices">
       <div className="showcase__browser">
@@ -14,7 +15,7 @@ function Devices({ project }: { project: Project }) {
           <ScrollScreen
             shot={project.screenshots.desktop}
             label={`Captura de ${project.name} en compu`}
-            sizes="(min-width: 1024px) 640px, 100vw"
+            sizes={hero ? '(min-width: 1024px) 520px, (min-width: 768px) 560px, 100vw' : '(min-width: 1024px) 640px, 100vw'}
           />
         </BrowserFrame>
       </div>
@@ -23,7 +24,7 @@ function Devices({ project }: { project: Project }) {
           <ScrollScreen
             shot={project.screenshots.mobile}
             label={`Captura de ${project.name} en celular`}
-            sizes="(min-width: 1024px) 200px, 45vw"
+            sizes={hero ? '(min-width: 768px) 160px, 120px' : '(min-width: 1024px) 200px, 45vw'}
           />
         </PhoneFrame>
       </div>
@@ -40,7 +41,7 @@ export function ProjectShowcase({ project, variant }: ProjectShowcaseProps) {
   if (variant === 'hero') {
     return (
       <figure className="showcase showcase--hero">
-        <Devices project={project} />
+        <Devices project={project} variant="hero" />
         <figcaption className="showcase__figcaption">
           {project.name} · {project.rubro}
         </figcaption>
@@ -50,7 +51,7 @@ export function ProjectShowcase({ project, variant }: ProjectShowcaseProps) {
 
   return (
     <div className="showcase">
-      <Devices project={project} />
+      <Devices project={project} variant="portfolio" />
       <div className="showcase__caption">
         <h3 className="showcase__name">{project.name}</h3>
         <p className="showcase__rubro">{project.rubro}</p>

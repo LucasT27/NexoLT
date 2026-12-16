@@ -126,4 +126,12 @@ describe('ProjectShowcase', () => {
     expect(img('Captura de Taller en compu')).toHaveAttribute('sizes', '(min-width: 1024px) 640px, 100vw');
     expect(img('Captura de Taller en celular')).toHaveAttribute('sizes', '(min-width: 1024px) 200px, 45vw');
   });
+
+  it('gives the hero screenshots their own, narrower sizes', () => {
+    render(<ProjectShowcase project={taller} variant="hero" />);
+
+    const img = (name: string) => region(name).querySelector('img');
+    expect(img('Captura de Taller en compu')).toHaveAttribute('sizes', '(min-width: 1024px) 520px, (min-width: 768px) 560px, 100vw');
+    expect(img('Captura de Taller en celular')).toHaveAttribute('sizes', '(min-width: 768px) 160px, 120px');
+  });
 });
