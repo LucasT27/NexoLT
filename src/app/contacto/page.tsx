@@ -5,7 +5,7 @@ import { openGraphBase } from '@/lib/metadata';
 
 const title = 'Contacto · SDT';
 const description =
-  'Contá qué se traba en tu negocio y recibí la respuesta en tu email. Sistemas de gestión, automatizaciones, integraciones y webs a medida.';
+  'Pedí más información y recibí la respuesta en tu email. Sistemas de gestión, webs y tiendas, integraciones, automatizaciones y cualquier otra solución a medida.';
 
 export const metadata: Metadata = {
   title,
@@ -23,7 +23,7 @@ export default function ContactoPage() {
         headingId="contacto-page-title"
         kicker="contacto"
         title="Contacto"
-        intro="Contá qué se traba en tu negocio."
+        intro="Pedí más información."
       />
       <ContactSection headingId="contacto-page-title" />
     </>

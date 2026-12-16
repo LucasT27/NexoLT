@@ -249,7 +249,7 @@ describe('ContactForm: sending', () => {
       nombre: 'Ana',
       email: 'ana@mail.com',
       mensaje: 'Necesito ordenar el stock',
-      problema: 'Los reclamos y consultas de los clientes se pierden entre mensajes.',
+      problema: 'Los reclamos y consultas de los clientes quedan sin seguimiento.',
       origen: 'mail:talleres',
       privacidad: 'aceptada'
     });
@@ -363,7 +363,7 @@ describe('ContactForm: which problem travels', () => {
     await user.click(submitButton());
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
-    expect(sentBody(fetchMock)).toMatchObject({ problema: 'Los pedidos, turnos o trabajos se anotan en papel y se pierden.' });
+    expect(sentBody(fetchMock)).toMatchObject({ problema: 'Se me pierden pedidos, turnos o trabajos.' });
     expect(sentBody(fetchMock)).not.toHaveProperty('modulos');
   });
 });

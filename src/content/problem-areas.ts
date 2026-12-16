@@ -17,7 +17,7 @@ export const problemAreas: readonly ProblemArea[] = [
   {
     id: 'datos',
     label: 'Datos',
-    problem: 'Todo está repartido entre planillas, cuadernos y mensajes.',
+    problem: 'La información está repartida en muchos lados y cuesta encontrarla.',
     solution: 'Un solo sistema, con todo ordenado y reportes automáticos.',
     modules: ['clientes', 'reportes', 'caja'],
     solutionSlug: 'sistemas-de-gestion'
@@ -41,7 +41,7 @@ export const problemAreas: readonly ProblemArea[] = [
   {
     id: 'comunicacion',
     label: 'Comunicación',
-    problem: 'Turnos, pedidos y consultas se pierden entre mensajes.',
+    problem: 'Turnos, pedidos y consultas se pierden o se responden tarde.',
     solution: 'Cada turno, pedido o consulta queda registrado, con su aviso.',
     modules: ['turnos', 'ordenes', 'reclamos'],
     solutionSlug: 'sistemas-de-gestion'
