@@ -12,7 +12,7 @@ describe('ProblemsSection', () => {
     const { container } = render(<ProblemsSection />);
     expect(container.querySelector('#problemas')).toHaveAttribute('aria-labelledby', 'problemas-title');
     expect(screen.getByRole('heading', { level: 2, name: '¿Te pasa algo de esto?' })).toHaveAttribute('id', 'problemas-title');
-    expect(screen.getByText('Elegí un tema y mirá una posible solución.')).toBeInTheDocument();
+    expect(screen.getByText('Elegí un tema.')).toBeInTheDocument();
   });
 
   it('shows the five tabs in order, with the first selected', () => {

@@ -58,7 +58,7 @@ describe('route metadata', () => {
   it('/soluciones/<slug>: its own title, description, canonical and og fields', async () => {
     const metadata = await solutionMetadata({ params: Promise.resolve({ slug: 'integraciones' }) });
     const description =
-      'Las herramientas que ya usás, como MercadoLibre, MercadoPago y tus planillas, pasándose los datos solas.';
+      'Las herramientas que ya usás, pasándose los datos solas.';
     expect(metadata.title).toBe('Integraciones · SDT');
     expect(metadata.description).toBe(description);
     expect(metadata.alternates).toEqual({ canonical: '/soluciones/integraciones' });

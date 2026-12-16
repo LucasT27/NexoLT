@@ -50,16 +50,16 @@ export function ProjectShowcase({ project }: { project: Project }) {
         <Kicker className="showcase__rubro">{project.rubro}</Kicker>
         <h3 className="showcase__name">{project.name}</h3>
         <div className="showcase__block">
-          <p className="showcase__label">Qué había que resolver</p>
+          <p className="showcase__label">Problema</p>
           <p className="showcase__text">{project.challenge}</p>
         </div>
         <div className="showcase__block">
-          <p className="showcase__label">Qué se hizo</p>
+          <p className="showcase__label">Solución</p>
           <p className="showcase__text">{project.done}</p>
         </div>
         {related.length > 0 ? (
           <div className="showcase__solutions">
-            <p className="showcase__label">{related.length === 1 ? 'Solución' : 'Soluciones'}</p>
+            <p className="showcase__label">{related.length === 1 ? 'Tipo de solución' : 'Tipos de solución'}</p>
             <ul className="showcase__pills">
               {related.map((solution) => (
                 <li key={solution.slug}>

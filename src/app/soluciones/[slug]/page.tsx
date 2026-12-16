@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SolutionPage } from '@/components/solutions/solution-page';
-import { projectsForSolution } from '@/content/projects';
 import { getSolution, solutionPath, solutions } from '@/content/solutions';
 import { openGraphBase } from '@/lib/metadata';
 
@@ -30,10 +29,10 @@ export async function generateMetadata({ params }: SolutionRouteProps): Promise<
   };
 }
 
-/** /soluciones/<slug>: the solution's page, with its published projects. */
+/** /soluciones/<slug>: the solution's page. */
 export default async function SolutionRoute({ params }: SolutionRouteProps) {
   const solution = getSolution((await params).slug);
   if (!solution) notFound();
 
-  return <SolutionPage solution={solution} projects={projectsForSolution(solution.slug)} />;
+  return <SolutionPage solution={solution} />;
 }

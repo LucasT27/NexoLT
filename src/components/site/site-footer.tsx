@@ -43,7 +43,7 @@ export function SiteFooter({
               <li>
                 <Link href="/#proyectos">
                   {chevron}
-                  Trabajos
+                  Proyectos
                 </Link>
               </li>
             )}

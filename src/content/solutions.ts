@@ -31,7 +31,7 @@ export const solutions: readonly Solution[] = [
     tagline: 'para no cargar dos veces',
     photo: '/photos/integraciones.jpg',
     title: 'Integraciones',
-    intro: 'Las herramientas que ya usás, como MercadoLibre, MercadoPago y tus planillas, pasándose los datos solas.',
+    intro: 'Las herramientas que ya usás, pasándose los datos solas.',
     problemIds: ['integraciones', 'planillas'],
     contactProblem: 'integraciones'
   },
@@ -40,7 +40,7 @@ export const solutions: readonly Solution[] = [
     tagline: 'para vender por internet',
     photo: '/photos/webs-y-tiendas.jpg',
     title: 'Webs y tiendas',
-    intro: 'Una web para que te encuentren y una tienda para vender online, que se puede conectar con tu stock y tus cobros.',
+    intro: 'Una web para que te encuentren y una tienda conectada con tu stock y tus cobros.',
     problemIds: ['online', 'stock'],
     contactProblem: 'online'
   },
@@ -49,7 +49,7 @@ export const solutions: readonly Solution[] = [
     tagline: 'para ganar tiempo',
     photo: '/photos/automatizaciones.jpg',
     title: 'Automatizaciones',
-    intro: 'Los pasos que hoy repetís a mano, como avisos, reportes o comprobantes, los hace el sistema.',
+    intro: 'Avisos, reportes y comprobantes que hoy repetís vos, los hace el sistema.',
     problemIds: ['repetitivo', 'numeros'],
     contactProblem: 'repetitivo'
   }

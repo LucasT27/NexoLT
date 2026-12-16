@@ -57,7 +57,7 @@ export function ProblemsSection() {
   return (
     <section id="problemas" className="problems section section--alt" aria-labelledby="problemas-title">
       <div className="shell">
-        <SectionHeading id="problemas-title" title="¿Te pasa algo de esto?" intro="Elegí un tema y mirá una posible solución." />
+        <SectionHeading id="problemas-title" title="¿Te pasa algo de esto?" intro="Elegí un tema." />
         <Reveal>
           <div className="problems__board">
             <div className="problems__tabs on-dark" role="tablist" aria-label="Temas">
@@ -94,9 +94,9 @@ export function ProblemsSection() {
                 <span className="problems__bar-label">sdt / {area.label.toLowerCase()}</span>
               </div>
               <div key={area.id} className="problems__body">
-                <p className="problems__label">El problema</p>
+                <p className="problems__label">Problema</p>
                 <p className="problems__problem">{area.problem}</p>
-                <p className="problems__label">Una posible solución</p>
+                <p className="problems__label">Solución</p>
                 <p className="problems__solution">{area.solution}</p>
                 <ul className="problems__chips">
                   {area.modules.map((id) => {

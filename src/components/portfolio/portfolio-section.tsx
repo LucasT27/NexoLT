@@ -32,8 +32,8 @@ export function PortfolioSection({ projects, title, intro }: PortfolioSectionPro
           <div className="portfolio__layout">
             {hasList ? (
               <div className="portfolio__picker">
-                <p className="portfolio__count">{projects.length} trabajos</p>
-                <div className="portfolio__list" role="group" aria-label="Elegí un trabajo">
+                <p className="portfolio__count">{projects.length} proyectos</p>
+                <div className="portfolio__list" role="group" aria-label="Elegí un proyecto">
                   {projects.map((project) => (
                     <button
                       key={project.slug}

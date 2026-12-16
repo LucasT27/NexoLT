@@ -18,7 +18,7 @@ export const problemAreas: readonly ProblemArea[] = [
     id: 'datos',
     label: 'Datos',
     problem: 'Todo está repartido entre planillas, cuadernos y mensajes.',
-    solution: 'Un solo sistema con la información ordenada y reportes que se arman solos.',
+    solution: 'Un solo sistema, con todo ordenado y reportes automáticos.',
     modules: ['clientes', 'reportes', 'caja'],
     solutionSlug: 'sistemas-de-gestion'
   },
@@ -26,7 +26,7 @@ export const problemAreas: readonly ProblemArea[] = [
     id: 'stock',
     label: 'Stock',
     problem: 'El stock nunca coincide con lo que hay.',
-    solution: 'Cada venta y cada compra lo actualizan solas, en todos lados.',
+    solution: 'Cada venta y cada compra lo actualizan solas.',
     modules: ['stock', 'compras', 'integraciones'],
     solutionSlug: 'integraciones'
   },

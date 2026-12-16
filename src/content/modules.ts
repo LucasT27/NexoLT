@@ -32,7 +32,7 @@ export const modules: readonly SystemModule[] = [
   { id: 'cobros', label: 'Cobros y deudas', summary: 'Quién pagó, quién debe y cuánto.' },
   { id: 'reclamos', label: 'Consultas y reclamos', summary: 'Cada consulta con su seguimiento hasta que se cierra.' },
   { id: 'facturacion', label: 'Facturación', summary: 'Los comprobantes salen de cada venta.' },
-  { id: 'reportes', label: 'Reportes', summary: 'Cómo viene el negocio, en reportes que se arman solos.' },
+  { id: 'reportes', label: 'Reportes', summary: 'Cómo viene el negocio, en reportes automáticos.' },
   { id: 'avisos', label: 'Avisos automáticos', summary: 'Recordatorios y avisos que salen solos.' },
   { id: 'integraciones', label: 'Conexiones', summary: 'El sistema conectado con las herramientas que ya usás.' },
   { id: 'tienda', label: 'Ventas online', summary: 'Los pedidos de la web entran directo al sistema.' }

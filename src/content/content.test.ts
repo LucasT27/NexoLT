@@ -5,7 +5,7 @@ import { problems, isProblemId, getProblem } from './problems';
 import { modules } from './modules';
 import { faqs, navItems, processSteps, whatsappNumber, whatsappHref } from './site';
 import { solutions, getSolution, solutionModules, type SolutionSlug } from './solutions';
-import { projects, publishedProjects, projectsForSolution, projectAddress, type Project } from './projects';
+import { projects, publishedProjects, projectAddress, type Project } from './projects';
 import { clients, publishedClients, type Client } from './clients';
 
 const publicFileExists = (src: string) => existsSync(path.join(process.cwd(), 'public', src));
@@ -58,7 +58,7 @@ describe('content catalogs', () => {
   });
   it('navigation and process match the spec', () => {
     expect(navItems(false).map((n) => n.label)).toEqual(['Inicio', 'Soluciones', 'Contacto']);
-    expect(navItems(true).map((n) => n.label)).toEqual(['Inicio', 'Soluciones', 'Trabajos', 'Contacto']);
+    expect(navItems(true).map((n) => n.label)).toEqual(['Inicio', 'Soluciones', 'Proyectos', 'Contacto']);
     expect(processSteps.map((s) => s.title)).toEqual(['Diagnóstico', 'Diseño', 'Desarrollo', 'Acompañamiento']);
   });
   it('FAQ answers never open with a bare "Sí."', () => {
@@ -129,14 +129,6 @@ describe('content catalogs', () => {
     const b = { ...base, slug: 'b' };
     const c = { ...base, slug: 'c', published: false };
     expect(publishedProjects([a, b, c])).toEqual([a, b]);
-  });
-  it('projectsForSolution returns only published projects of that solution', () => {
-    const shot = { src: '/projects/x/d.png', width: 1, height: 1 };
-    const base: Project = { slug: 'a', name: 'A', rubro: 'r', challenge: 'c', done: 'd', solutions: ['integraciones'], screenshots: { desktop: shot, mobile: shot }, published: true };
-    const unpublished = { ...base, slug: 'b', published: false };
-    const other = { ...base, slug: 'c', solutions: ['webs-y-tiendas' as const] };
-    expect(projectsForSolution('integraciones', [base, unpublished, other])).toEqual([base]);
-    expect(projectsForSolution('automatizaciones', [base, unpublished, other])).toEqual([]);
   });
   it('publishedClients drops unpublished clients', () => {
     const logo = { src: '/clients/x.svg', width: 1, height: 1 };

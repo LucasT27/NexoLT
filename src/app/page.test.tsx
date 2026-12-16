@@ -37,6 +37,6 @@ describe('HomePage', () => {
       </ProblemProvider>
     );
     expect(container.querySelector('#proyectos')).toBeNull();
-    expect(screen.queryByRole('heading', { name: 'Trabajos realizados' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Proyectos' })).toBeNull();
   });
 });

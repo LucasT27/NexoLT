@@ -2,26 +2,10 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import SolutionRoute, { dynamicParams, generateStaticParams } from '@/app/soluciones/[slug]/page';
 import { getProblem } from '@/content/problems';
-import type { Project } from '@/content/projects';
 import { getModule } from '@/content/modules';
 import { getSolution, solutionModules, solutionPath, solutions, type Solution, type SolutionSlug } from '@/content/solutions';
 import { ProblemProvider, useProblemState } from '@/lib/problem-state';
 import { SolutionPage } from './solution-page';
-
-// Test fixture only: the real catalog ships empty (src/content/projects.ts).
-const conector: Project = {
-  slug: 'conector',
-  name: 'Conector',
-  rubro: 'Distribuidora',
-  challenge: 'Cargar lo mismo en varios lados.',
-  done: 'Las ventas y los cobros pasan solos al sistema.',
-  solutions: ['integraciones'],
-  screenshots: {
-    desktop: { src: '/projects/conector/desktop.webp', width: 1440, height: 4200 },
-    mobile: { src: '/projects/conector/mobile.webp', width: 390, height: 3000 }
-  },
-  published: true
-};
 
 const solution = (slug: SolutionSlug): Solution => {
   const found = getSolution(slug);
@@ -34,10 +18,10 @@ function OriginProbe() {
   return <p>{`origin:${state.origin}`}</p>;
 }
 
-function renderPage(slug: SolutionSlug, projects: readonly Project[] = []) {
+function renderPage(slug: SolutionSlug) {
   return render(
     <ProblemProvider>
-      <SolutionPage solution={solution(slug)} projects={projects} />
+      <SolutionPage solution={solution(slug)} />
       <OriginProbe />
     </ProblemProvider>
   );
@@ -108,7 +92,7 @@ describe('SolutionPage', () => {
     }
     expect(within(region).getByRole('link', { name: 'Ver todas las soluciones' })).toHaveAttribute('href', '/#servicios');
 
-    // No published project of its kind: no block, no "próximamente".
+    // Projects live on the home only.
     expect(container.querySelector('#proyectos')).toBeNull();
     expect(container.querySelector('#contacto')).toBeInTheDocument();
   });
@@ -140,7 +124,7 @@ describe('SolutionPage', () => {
   it('the contact form follows the page when the visitor moves to another solution', () => {
     const page = (slug: SolutionSlug) => (
       <ProblemProvider>
-        <SolutionPage solution={solution(slug)} projects={[]} />
+        <SolutionPage solution={solution(slug)} />
         <OriginProbe />
       </ProblemProvider>
     );
@@ -154,23 +138,6 @@ describe('SolutionPage', () => {
     rerender(page('sistemas-de-gestion'));
     expect(problemSelect().value).toBe('');
     expect(screen.getByText('origin:sistemas-de-gestion')).toBeInTheDocument();
-  });
-
-  it('shows its published projects under a title of its own, before the other solutions', () => {
-    const { container } = renderPage('integraciones', [conector]);
-
-    const portfolio = screen.getByRole('region', { name: 'Trabajos de integraciones' });
-    expect(portfolio).toHaveAttribute('id', 'proyectos');
-
-    const outline = Array.from(container.querySelectorAll('h1, h2'), (heading) => heading.textContent);
-    expect(outline).toEqual([
-      'Integraciones',
-      '¿Te pasa algo de esto?',
-      'Qué se construye',
-      'Trabajos de integraciones',
-      'Otras soluciones',
-      'Contá qué se traba en tu negocio'
-    ]);
   });
 
   it('speaks to the visitor, never as "nosotros", on every page', () => {

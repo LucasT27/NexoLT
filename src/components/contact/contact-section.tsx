@@ -46,7 +46,7 @@ export function ContactSection({ headingId, whatsapp = whatsappHref(whatsappNumb
           <SectionHeading
             id={labelId}
             title="Contá qué se traba en tu negocio"
-            intro="Alcanza con contar qué te pasa: no hace falta tener todo definido. La respuesta llega a tu email."
+            intro="No hace falta tener todo definido. La respuesta llega a tu email."
           />
         )}
         <ul className="contact__channels">

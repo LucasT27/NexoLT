@@ -436,3 +436,17 @@ Revisión de textos aprobada por el dueño, más una sección nueva en la home. 
 - **Módulos generales:** los 14 ejemplos de la home y de "Qué se construye" son simples y no dependen de una app externa ni de un rubro. Ids nuevos: `socios` pasa a `compras`, `expensas` a `cobros` y `whatsapp` a `avisos`. Textos nuevos para revisar: los 14 rótulos y resúmenes de `src/content/modules.ts`.
 - **"Cómo se trabaja" con linterna:** cada tarjeta es oscura y se ilumina como con una linterna que revela un dibujo de línea del paso. Sin JS, con movimiento reducido o sin IntersectionObserver se ve iluminada y quieta. Con JS, cada tarjeta se ilumina una vez al cruzar la franja central de la pantalla (escalonadas 120 ms) y, con mouse, el haz sigue al puntero. Decisión: el `li` sostiene la flecha y una superficie interior recorta los efectos, porque `overflow: hidden` en el `li` cortaría las flechas entre tarjetas.
 - **Trabajos realizados:** el selector pasa a una fila de botones sobre la vitrina; cada trabajo muestra los marcos a la izquierda y la historia a la derecha (desde 1024 px). Textos nuevos para revisar: ver la lista de títulos y rótulos de arriba.
+
+## Proyectos solo en la home y textos recortados (2026-12-16)
+
+- Los proyectos se muestran solo en la home y la sección se llama "Proyectos" (título, navegación y pie). Las capturas llevan datos ficticios. Las páginas de solución ya no muestran proyectos y se quitó `projectsForSolution`. El ancla sigue siendo `#proyectos`.
+- Textos nuevos para revisar:
+  - Proyectos: bajada "Sistemas en uso, mostrados con datos ficticios."; contador "N proyectos"; rótulo del selector "Elegí un proyecto"; rótulos de cada proyecto "Problema", "Solución" y "Tipo de solución" / "Tipos de solución".
+  - Hero: "Se arma según cómo trabajás y se conecta con lo que ya usás." y "Los mismos datos en todas tus herramientas, sin cargar nada dos veces."
+  - Tablero de problemas: bajada "Elegí un tema."; rótulos "Problema" y "Solución"; Datos: "Un solo sistema, con todo ordenado y reportes automáticos."; Stock: "Cada venta y cada compra lo actualizan solas."
+  - Presentación: "SDT diseña y construye sistemas, integraciones, webs y automatizaciones para pymes y emprendimientos."
+  - Servicios: bajada "Se combinan entre sí."; bloque "Ejemplos de lo que se arma"; reportes: "Cómo viene el negocio, en reportes automáticos."
+  - Soluciones: "Las herramientas que ya usás, pasándose los datos solas."; "Una web para que te encuentren y una tienda conectada con tu stock y tus cobros."; "Avisos, reportes y comprobantes que hoy repetís vos, los hace el sistema."
+  - Proceso: "Contás cómo trabajás y dónde se traba. Se elige qué resolver primero." / "Antes de construir, ves cómo van a ser las pantallas." / "Por etapas. Probás cada entrega y se ajusta." / "Con el sistema en uso, se ajusta y se suman módulos cuando hacen falta."
+  - Contacto: "No hace falta tener todo definido. La respuesta llega a tu email." y "Te responde la misma persona que después construye la solución."
+  - 404: "El enlace está mal escrito o la página ya no existe."

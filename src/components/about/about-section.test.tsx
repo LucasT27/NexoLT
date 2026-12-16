@@ -8,7 +8,7 @@ describe('AboutSection', () => {
     expect(container.querySelector('section')).toHaveAttribute('id', 'que-hace');
     expect(screen.getByRole('heading', { level: 2, name: 'Qué hace SDT' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3 }).textContent).toBe('Sistemas hechos a la medida de tu negocio');
-    expect(screen.getByText(/^SDT diseña y construye sistemas de gestión/)).toBeInTheDocument();
+    expect(screen.getByText(/^SDT diseña y construye sistemas, integraciones/)).toBeInTheDocument();
     expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual([
       'Una sola persona de punta a punta',
       'Entregado por etapas',

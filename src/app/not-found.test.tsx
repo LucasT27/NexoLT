@@ -6,7 +6,7 @@ describe('NotFound', () => {
   it('says the page does not exist and links home', () => {
     render(<NotFound />);
     expect(screen.getByRole('heading', { level: 1, name: 'Esta página no existe' })).toBeInTheDocument();
-    expect(screen.getByText('Puede que el enlace esté mal escrito o que la página ya no esté.')).toBeInTheDocument();
+    expect(screen.getByText('El enlace está mal escrito o la página ya no existe.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Volver al inicio' })).toHaveAttribute('href', '/');
   });
 });

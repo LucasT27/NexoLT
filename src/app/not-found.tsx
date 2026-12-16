@@ -6,7 +6,7 @@ export default function NotFound() {
     <section className="not-found section">
       <div className="shell">
         <h1 className="not-found__title">Esta página no existe</h1>
-        <p className="not-found__text">Puede que el enlace esté mal escrito o que la página ya no esté.</p>
+        <p className="not-found__text">El enlace está mal escrito o la página ya no existe.</p>
         <Link className="btn btn--primary" href="/">
           Volver al inicio
         </Link>

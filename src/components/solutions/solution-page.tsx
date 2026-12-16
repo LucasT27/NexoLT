@@ -1,29 +1,24 @@
 import Link from 'next/link';
 import { ContactSection } from '@/components/contact/contact-section';
 import { ModuleCard } from '@/components/modules/module-card';
-import { PortfolioSection } from '@/components/portfolio/portfolio-section';
 import { ServiceCard } from '@/components/services/service-card';
 import { PageBand } from '@/components/site/page-band';
 import { Reveal } from '@/components/site/reveal';
 import { SectionHeading } from '@/components/site/section-heading';
 import { getProblem } from '@/content/problems';
-import type { Project } from '@/content/projects';
 import { solutionModules, solutions, type Solution } from '@/content/solutions';
 import { SolutionEntry } from './solution-entry';
 
 type SolutionPageProps = {
   solution: Solution;
-  /** Its published projects; none means no projects block. */
-  projects: readonly Project[];
 };
 
 /**
  * A solution's page: a photo band with its title and intro, what usually
  * gets stuck (in the visitor's words, with the answer), what gets built
- * (the modules of its problems), its projects when there are any, the
- * other solutions, and the contact section, which knows the page.
+ * (the modules of its problems), the other solutions, and the contact section, which knows the page.
  */
-export function SolutionPage({ solution, projects }: SolutionPageProps) {
+export function SolutionPage({ solution }: SolutionPageProps) {
   const others = solutions.filter((other) => other.slug !== solution.slug);
 
   return (
@@ -68,7 +63,6 @@ export function SolutionPage({ solution, projects }: SolutionPageProps) {
         </div>
       </section>
 
-      <PortfolioSection projects={projects} title={`Trabajos de ${solution.title.toLowerCase()}`} />
 
       <section className="solution-others section" aria-labelledby="otras-soluciones-title">
         <div className="shell">

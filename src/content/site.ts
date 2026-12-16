@@ -6,7 +6,7 @@ export function navItems(showProjects: boolean): readonly NavItem[] {
   return [
     { kind: 'link', label: 'Inicio', href: '#inicio' },
     { kind: 'solutions', label: 'Soluciones' },
-    ...(showProjects ? [{ kind: 'link', label: 'Trabajos', href: '#proyectos' } as const] : []),
+    ...(showProjects ? [{ kind: 'link', label: 'Proyectos', href: '#proyectos' } as const] : []),
     { kind: 'link', label: 'Contacto', href: '#contacto' }
   ];
 }
@@ -26,10 +26,10 @@ export const socialLinks = [
 ] as const;
 
 export const processSteps: readonly { title: string; text: string }[] = [
-  { title: 'Diagnóstico', text: 'Contás cómo trabajás hoy y dónde se traba. Se revisan las planillas y los programas que ya usás, y se elige qué resolver primero.' },
-  { title: 'Diseño', text: 'Antes de construir nada, ves cómo van a ser las pantallas y los avisos.' },
-  { title: 'Desarrollo', text: 'Se construye por etapas. Cada entrega la probás y se ajusta sobre la marcha.' },
-  { title: 'Acompañamiento', text: 'Con el sistema ya en uso, se sigue ajustando y se le suman módulos cuando tu negocio los necesita.' }
+  { title: 'Diagnóstico', text: 'Contás cómo trabajás y dónde se traba. Se elige qué resolver primero.' },
+  { title: 'Diseño', text: 'Antes de construir, ves cómo van a ser las pantallas.' },
+  { title: 'Desarrollo', text: 'Por etapas. Probás cada entrega y se ajusta.' },
+  { title: 'Acompañamiento', text: 'Con el sistema en uso, se ajusta y se suman módulos cuando hacen falta.' }
 ];
 
 // Not on the home since the osole-look redesign; kept so the owner can bring it back.
@@ -68,14 +68,14 @@ export const heroSlides = [
   {
     kicker: 'sistemas a medida',
     lines: heroHeadlineLines,
-    intro: 'Sin datos repartidos entre planillas, cuadernos y WhatsApp. Se arma según cómo trabajás y se conecta con lo que ya usás. Nada enlatado.',
+    intro: 'Se arma según cómo trabajás y se conecta con lo que ya usás.',
     photo: '/photos/hero-planillas.jpg',
     actions: [{ label: 'Contá qué te pasa', href: '#contacto' }, { label: 'Ver soluciones', href: '#servicios' }]
   },
   {
     kicker: 'integraciones',
     lines: ['Tus herramientas,', 'trabajando juntas.'],
-    intro: 'Tus planillas, MercadoLibre, MercadoPago y WhatsApp, con los mismos datos y sin cargar nada dos veces.',
+    intro: 'Los mismos datos en todas tus herramientas, sin cargar nada dos veces.',
     photo: '/photos/hero-taller.jpg',
     actions: [{ label: 'Contá qué te pasa', href: '#contacto' }, { label: 'Ver integraciones', href: '/soluciones/integraciones' }]
   }
@@ -85,7 +85,7 @@ export const slogan = 'Si tiene solución, no es un problema.';
 
 export const aboutLead = { start: 'Sistemas hechos', accent: 'a la medida de tu negocio' } as const;
 export const aboutText =
-  'SDT diseña y construye sistemas de gestión, integraciones, webs y automatizaciones para pymes y emprendimientos, de la primera charla a la puesta en marcha.';
+  'SDT diseña y construye sistemas, integraciones, webs y automatizaciones para pymes y emprendimientos.';
 export const aboutPoints = ['Una sola persona de punta a punta', 'Entregado por etapas', 'Se sigue ajustando con el uso'] as const;
 
 /*
@@ -93,4 +93,4 @@ export const aboutPoints = ['Una sola persona de punta a punta', 'Entregado por 
  * Said once in words, closing the contact section; the about section carries
  * it only through its first point.
  */
-export const onePersonClose = 'Tu consulta la lee y la responde la misma persona que después diseña y construye la solución.';
+export const onePersonClose = 'Te responde la misma persona que después construye la solución.';

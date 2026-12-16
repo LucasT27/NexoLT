@@ -21,9 +21,9 @@ describe('ServicesSection', () => {
     }
   });
 
-  it('lists every module with its summary under "Algunos ejemplos de lo que se puede armar"', () => {
+  it('lists every module with its summary under "Ejemplos de lo que se arma"', () => {
     const { container } = render(<ServicesSection />);
-    const title = screen.getByRole('heading', { level: 3, name: 'Algunos ejemplos de lo que se puede armar' });
+    const title = screen.getByRole('heading', { level: 3, name: 'Ejemplos de lo que se arma' });
     const block = title.parentElement as HTMLElement;
     const labels = within(block).getAllByRole('heading', { level: 4 });
     expect(labels.map((h) => h.textContent)).toEqual(modules.map((m) => m.label));
