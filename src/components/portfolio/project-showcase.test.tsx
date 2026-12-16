@@ -94,7 +94,7 @@ describe('ProjectShowcase', () => {
     render(<ProjectShowcase project={taller} />);
 
     const img = (name: string) => region(name).querySelector('img');
-    expect(img('Captura de Taller en compu')).toHaveAttribute('sizes', '(min-width: 1024px) 640px, 100vw');
-    expect(img('Captura de Taller en celular')).toHaveAttribute('sizes', '(min-width: 1024px) 200px, 45vw');
+    expect(img('Captura de Taller en compu')).toHaveAttribute('sizes', '(min-width: 1024px) 860px, 100vw');
+    expect(img('Captura de Taller en celular')).toHaveAttribute('sizes', '(min-width: 1024px) 220px, 45vw');
   });
 });

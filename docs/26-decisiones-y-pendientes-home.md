@@ -469,3 +469,10 @@ Textos nuevos para revisar:
 - Servicios, bajada: "Las más comunes, combinables entre sí. También se desarrolla cualquier otra solución."
 - FAQ (fuera de la home): "…El alcance se adapta a cómo trabajás hoy, sea cual sea el tamaño."
 - PRODUCT.md: posicionamiento y audiencia abiertos; ya no hay reglas que digan que SDT es una sola persona.
+
+## Botón "Contanos" y capturas más grandes (2026-12-16)
+
+Pedido del dueño:
+- Los botones "Contá qué te pasa" (las dos diapositivas del hero y el pie) pasan a decir "Contanos".
+- La introducción del contacto queda solo en "No hace falta tener todo definido.". La banda de `/contacto` queda en "Contá qué se traba en tu negocio.". El aviso de envío ("La respuesta llega a tu email.") y la descripción del sitio no cambian.
+- En `/proyectos` las pantallas se ven más grandes: la página usa un ancho máximo de 1320 px (el resto del sitio, 1140 px) y las pantallas ocupan dos tercios del bloque en vez de 7/12. A 1440 px el marco de compu pasa de unos 630 a 837 px de ancho (a 1280 px, de 630 a 788); las imágenes se piden para 860 px (compu) y 220 px (celular). Las capturas no se volvieron a sacar: ya tienen 2560 px de ancho, el límite era el tamaño del marco.

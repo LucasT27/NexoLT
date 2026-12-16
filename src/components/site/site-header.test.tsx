@@ -66,7 +66,7 @@ describe('SiteHeader', () => {
 
   it('has no call-to-action button in the header', () => {
     render(<SiteHeader />);
-    expect(screen.queryByRole('link', { name: 'Contá qué te pasa' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Contanos' })).toBeNull();
   });
 
   it('knows which pages hold the contact section', () => {

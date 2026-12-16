@@ -16,7 +16,7 @@ function Devices({ project }: { project: Project }) {
           <ScrollScreen
             shot={project.screenshots.desktop}
             label={`Captura de ${project.name} en compu`}
-            sizes="(min-width: 1024px) 640px, 100vw"
+            sizes="(min-width: 1024px) 860px, 100vw"
           />
         </BrowserFrame>
       </div>
@@ -26,7 +26,7 @@ function Devices({ project }: { project: Project }) {
             <ScrollScreen
               shot={mobile}
               label={`Captura de ${project.name} en celular`}
-              sizes="(min-width: 1024px) 200px, 45vw"
+              sizes="(min-width: 1024px) 220px, 45vw"
             />
           </PhoneFrame>
         </div>

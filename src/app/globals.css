@@ -2425,7 +2425,13 @@ textarea {
    pills, then each project as a block of its own, stacked. A showcase is the
    devices (browser with the phone over its lower right corner, or the
    browser alone when there is no phone shot) and the story: from 1024px two
-   columns, and every second block flips sides; below, devices on top. */
+   columns, and every second block flips sides; below, devices on top. The
+   page runs wider than the rest of the site and the devices take two thirds
+   of it, so the systems on screen read at a larger size. */
+
+.projects {
+  --shell: 1320px;
+}
 
 .projects__index-list {
   display: flex;
@@ -2472,11 +2478,11 @@ textarea {
 
 @media (min-width: 1024px) {
   .projects__block--flip .showcase {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
 
   /* Full column width (justify-self would shrink the %-sized frames),
-     pushed to the right edge when the 50rem cap leaves room. */
+     pushed to the right edge when the 60rem cap leaves room. */
   .projects__block--flip .showcase__devices {
     order: 2;
     width: 100%;
@@ -2492,7 +2498,7 @@ textarea {
 
 @media (min-width: 1024px) {
   .showcase {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     column-gap: clamp(2.5rem, 4.5vw, 4.5rem);
     align-items: center;
   }
@@ -2505,7 +2511,7 @@ textarea {
    whichever frame reaches lower. */
 .showcase__devices {
   display: grid;
-  max-width: 50rem;
+  max-width: 60rem;
 }
 
 .showcase__browser,

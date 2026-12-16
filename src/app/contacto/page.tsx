@@ -23,7 +23,7 @@ export default function ContactoPage() {
         headingId="contacto-page-title"
         kicker="contacto"
         title="Contacto"
-        intro="Contá qué se traba en tu negocio. La respuesta llega a tu email."
+        intro="Contá qué se traba en tu negocio."
       />
       <ContactSection headingId="contacto-page-title" />
     </>

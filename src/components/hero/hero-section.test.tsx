@@ -117,7 +117,7 @@ describe('HeroSection', () => {
   it('links the first slide actions to the contact form and the solutions', () => {
     render(<HeroSection />);
     const first = within(slide(1));
-    expect(first.getByRole('link', { name: 'Contá qué te pasa' })).toHaveAttribute('href', '#contacto');
+    expect(first.getByRole('link', { name: 'Contanos' })).toHaveAttribute('href', '#contacto');
     expect(first.getByRole('link', { name: 'Ver soluciones' })).toHaveAttribute('href', '#servicios');
   });
 

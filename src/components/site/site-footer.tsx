@@ -87,7 +87,7 @@ export function SiteFooter({
           <p className="site-footer__title">¿Algo se traba en tu negocio?</p>
           <p className="site-footer__slogan">{slogan}</p>
           <Link className="btn btn--primary btn--sm" href="/contacto">
-            Contá qué te pasa
+            Contanos
           </Link>
         </div>
       </div>

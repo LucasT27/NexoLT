@@ -54,7 +54,7 @@ describe('SiteFooter', () => {
     render(<SiteFooter />);
     expect(screen.getByText('¿Algo se traba en tu negocio?')).toBeInTheDocument();
     expect(screen.getByText('Si tiene solución, no es un problema.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Contá qué te pasa' })).toHaveAttribute('href', '/contacto');
+    expect(screen.getByRole('link', { name: 'Contanos' })).toHaveAttribute('href', '/contacto');
     expect(screen.getByText(`© ${new Date().getFullYear()} SDT. Todos los derechos reservados.`)).toBeInTheDocument();
   });
 });
