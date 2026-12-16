@@ -7,8 +7,7 @@ type SectionHeadingProps = {
   level?: 1 | 2;
 };
 
-/** A section's title and its intro. No tag beside or above the title: the
- *  title itself says what the section is about. */
+/** A section's centered title, its accent bar and its intro. */
 export function SectionHeading({ id, title, intro, level = 2 }: SectionHeadingProps) {
   const Title = level === 1 ? 'h1' : 'h2';
   return (

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Archivo, JetBrains_Mono } from 'next/font/google';
+import { JetBrains_Mono, Montserrat, Open_Sans } from 'next/font/google';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
 import { openGraphBase } from '@/lib/metadata';
@@ -7,9 +7,10 @@ import { palette } from '@/lib/palette';
 import { ProblemProvider } from '@/lib/problem-state';
 import './globals.css';
 
-const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-sans', display: 'swap' });
-// Not preloaded: the mono font only sets small data (chat and log times,
-// spreadsheet cells), so it shouldn't compete with Archivo (the headline, the LCP element) for the first bytes.
+const montserrat = Montserrat({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
+const openSans = Open_Sans({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+// Not preloaded: the mono font only sets small labels, so it shouldn't
+// compete with Montserrat (the headline, the LCP element) for the first bytes.
 const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', preload: false });
 
 const title = 'SDT · Soluciones IT a medida para tu negocio';
@@ -27,14 +28,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // The browser chrome around the page takes the page's navy.
-  themeColor: palette.bg,
-  colorScheme: 'dark'
+  // The browser chrome around the page takes the dark band's navy.
+  themeColor: palette.navyDeep,
+  colorScheme: 'light'
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-AR" className={`${archivo.variable} ${jetbrainsMono.variable}`}>
+    <html lang="es-AR" className={`${montserrat.variable} ${openSans.variable} ${jetbrainsMono.variable}`}>
       <body>
         <a className="skip-link" href="#contenido">
           Saltar al contenido

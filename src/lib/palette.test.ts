@@ -28,59 +28,32 @@ function contrast(a: string, b: string): number {
   return (light + 0.05) / (dark + 0.05);
 }
 
-/** `color` at `alpha` over `under`: the same sRGB blend as a mix. */
-const over = (color: string, under: string, alpha: number) => mixHex(under, color, alpha);
-
 const p = palette;
-const appSide = mixHex(p.surface, p.bg, 0.5);
-
-/* Every place a color sits on another, with the fill as the stylesheet
-   builds it (soft fills are translucent over what lies beneath). */
 const fills = {
-  bg: p.bg,
-  surface: p.surface,
-  'surface-2': p.surface2,
-  'header (bg 74% over surface-2)': over(p.bg, p.surface2, 0.74),
-  'app sidebar (bg 50% surface)': appSide,
-  'tile (bg 55% surface)': mixHex(p.surface, p.bg, 0.55),
-  '--accent-fill (selected control, core box)': accentFill,
-  '--accent-soft over bg (ghost hover, toggle thumb)': over(p.accentDeep, p.bg, 0.32),
-  '--accent-soft over app sidebar (active module)': over(p.accentDeep, appSide, 0.32),
-  'input node (problem 9% bg)': mixHex(p.bg, p.problem, 0.09),
-  'output node (solved 8% bg)': mixHex(p.bg, p.solved, 0.08),
-  'sheet conflict (problem 12% surface-2)': mixHex(p.surface2, p.problem, 0.12),
-  'note (problem 5% surface)': mixHex(p.surface, p.problem, 0.05),
-  '--problem-soft over surface (form alert)': over(p.problem, p.surface, 0.14),
-  '--problem-soft over bg (toggle thumb)': over(p.problem, p.bg, 0.14),
-  '--solved-soft over surface (results, sent)': over(p.solved, p.surface, 0.12),
-  accent: p.accent,
-  'accent-hover': p.accentHover,
-  'accent-deep (selection)': p.accentDeep
+  page: p.page, 'page-alt': p.pageAlt, 'page-tint': p.pageTint, 'accent-soft': p.accentSoft,
+  navy: p.navy, 'navy-deep': p.navyDeep, accent: p.accent, 'accent-hover': p.accentHover, whatsapp: p.whatsapp
 };
 type Fill = keyof typeof fills;
-
 const TEXT = 4.5;
 const UI = 3;
-
 const pairs: [PaletteToken, Fill[], number][] = [
-  ['ink', ['bg', 'surface', 'surface-2', 'header (bg 74% over surface-2)', 'tile (bg 55% surface)', '--accent-fill (selected control, core box)', '--accent-soft over bg (ghost hover, toggle thumb)', 'sheet conflict (problem 12% surface-2)', 'note (problem 5% surface)', '--problem-soft over bg (toggle thumb)'], TEXT],
-  ['muted', ['bg', 'surface', 'surface-2', 'header (bg 74% over surface-2)', 'app sidebar (bg 50% surface)', 'tile (bg 55% surface)', 'note (problem 5% surface)', '--problem-soft over bg (toggle thumb)', '--accent-soft over bg (ghost hover, toggle thumb)'], TEXT],
-  ['accentInk', ['bg', 'surface', 'tile (bg 55% surface)', '--accent-fill (selected control, core box)', '--accent-soft over app sidebar (active module)'], TEXT],
-  ['accentHover', ['bg'], TEXT],
-  ['problemInk', ['bg', 'surface', 'surface-2', 'input node (problem 9% bg)', 'sheet conflict (problem 12% surface-2)', 'note (problem 5% surface)', '--problem-soft over surface (form alert)'], TEXT],
-  ['solvedInk', ['bg', 'surface', 'output node (solved 8% bg)', '--solved-soft over surface (results, sent)'], TEXT],
-  ['onAccent', ['accent', 'accent-hover'], TEXT],
-  ['onAccentDeep', ['accent-deep (selection)'], TEXT],
-  // Controls, focus rings, markers and wires.
-  ['accent', ['bg', 'surface', 'surface-2', '--accent-fill (selected control, core box)'], UI],
-  ['lineStrong', ['bg', 'surface'], UI],
-  ['problem', ['bg', 'surface', 'surface-2', '--accent-fill (selected control, core box)'], UI],
-  ['solved', ['bg', 'surface', 'surface-2'], UI]
+  ['ink', ['page', 'page-alt', 'page-tint'], TEXT],
+  ['text', ['page', 'page-alt', 'page-tint', 'accent-soft'], TEXT],
+  ['accentDeep', ['page', 'page-alt'], TEXT],
+  ['onAccent', ['accent', 'accent-hover', 'whatsapp'], TEXT],
+  ['onDark', ['navy', 'navy-deep'], TEXT],
+  ['onDarkMuted', ['navy', 'navy-deep'], TEXT],
+  ['accent', ['navy', 'navy-deep'], TEXT],
+  ['danger', ['page', 'page-alt'], TEXT],
+  ['success', ['page', 'page-alt'], TEXT],
+  // Field borders, icons in their soft squares and focus rings.
+  ['lineStrong', ['page', 'page-alt'], UI],
+  ['accentDeep', ['accent-soft', 'page-tint'], UI]
 ];
 
 describe('palette', () => {
-  it('is the SDT logo: navy page, logo cyan for the system, logo teal as its face', () => {
-    expect(palette.bg).toBe('#23335d');
+  it('is the SDT logo: navy bands, logo cyan accent, logo teal for text', () => {
+    expect(palette.navy).toBe('#23335d');
     expect(palette.accent).toBe('#2bc6e9');
     expect(palette.accentDeep).toBe('#0878a0');
   });
@@ -100,9 +73,8 @@ describe('palette', () => {
     }
   });
 
-  it('builds --accent-fill with the same mix as the code copy', () => {
-    expect(token('accent-fill')).toBe('color-mix(in srgb, var(--accent-deep) 34%, var(--surface))');
-    expect(accentFill).toBe(mixHex(palette.surface, palette.accentDeep, 0.34));
+  it('mixes accentFill for the social card from navy and the logo teal', () => {
+    expect(accentFill).toBe(mixHex(palette.navy, palette.accentDeep, 0.34));
   });
 
   it.each(pairs)('%s meets WCAG AA on each of its backgrounds', (text, backgrounds, minimum) => {

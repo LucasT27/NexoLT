@@ -49,7 +49,7 @@ describe('social image', () => {
   }, 30_000);
 
   // Records what the card would draw instead of drawing it, and serves a
-  // fake font for each Archivo instance whose axes are not in `failing`.
+  // fake font unless the font request is in `failing`.
   async function captured(failing: string[] = []) {
     vi.resetModules();
     const calls: { element: ReactNode; init: { fonts?: { name: string }[] } }[] = [];
@@ -103,19 +103,18 @@ describe('social image', () => {
     expect(svg).toBe(readFileSync(join(process.cwd(), 'public/brand/sdt-logo.svg'), 'utf8'));
     expect(logo?.props.alt).toBe('SDT');
     const card = elements(element)[0];
-    expect((card.props.style as { backgroundColor: string }).backgroundColor).toBe(palette.bg);
+    expect((card.props.style as { backgroundColor: string }).backgroundColor).toBe(palette.navy);
   });
 
   describe('fonts', () => {
     const fontsPassed = async (failing: string[]) => (await captured(failing)).init.fonts;
 
-    it('passes both Archivo instances when both load', async () => {
-      expect((await fontsPassed([]))?.map((font) => font.name)).toEqual(['Archivo Display', 'Archivo']);
+    it('passes Montserrat 700 when it loads', async () => {
+      expect((await fontsPassed([]))?.map((font) => font.name)).toEqual(['Montserrat']);
     });
 
-    it('passes neither when only one loads, so the card never mixes faces', async () => {
-      expect(await fontsPassed(['120,780'])).toBeUndefined();
-      expect(await fontsPassed(['100,450'])).toBeUndefined();
+    it('passes none when the download fails, so the card falls back to the built-in font', async () => {
+      expect(await fontsPassed(['Montserrat'])).toBeUndefined();
     });
   });
 });

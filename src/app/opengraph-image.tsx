@@ -6,9 +6,9 @@ import { accentFill, palette as color } from '@/lib/palette';
 
 /*
  * Social card for every page (Open Graph, and X through og:image).
- * Same world as the hero: the page navy, the SDT logo file as it is, the
+ * Same world as the hero: the navy band, the SDT logo file as it is, the
  * hero headline and the slogan. A thin problem → system → solved line keeps
- * the meaning of the three signal colors. Rendered once at build time (no
+ * the idea of the three steps, all in the accent. Rendered once at build time (no
  * dynamic input).
  */
 
@@ -30,14 +30,15 @@ async function loadLogo(): Promise<string> {
 }
 
 /**
- * Fetches a static Archivo instance subset to `text` from Google Fonts (the
- * same source next/font already uses at build time). Satori needs TTF/OTF
- * and static instances, which the CSS API serves to non-browser clients.
- * Returns null on any failure; the card then falls back to the built-in font.
+ * Fetches a static Montserrat 700 instance subset to `text` from Google Fonts
+ * (the same source next/font already uses at build time). Satori needs
+ * TTF/OTF and static instances, which the CSS API serves to non-browser
+ * clients. Returns null on any failure; the card then falls back to the
+ * built-in font.
  */
-async function loadArchivo(axes: string, text: string): Promise<ArrayBuffer | null> {
+async function loadMontserrat(text: string): Promise<ArrayBuffer | null> {
   try {
-    const query = `family=Archivo:wdth,wght@${axes}&text=${encodeURIComponent(text)}`;
+    const query = `family=Montserrat:wght@700&text=${encodeURIComponent(text)}`;
     const css = await fetch(`https://fonts.googleapis.com/css2?${query}`, {
       signal: AbortSignal.timeout(8000)
     }).then((res) => (res.ok ? res.text() : ''));
@@ -51,21 +52,11 @@ async function loadArchivo(axes: string, text: string): Promise<ArrayBuffer | nu
 }
 
 export default async function OpengraphImage() {
-  const [logo, display, body] = await Promise.all([
-    loadLogo(),
-    loadArchivo('120,780', headline.join('')),
-    loadArchivo('100,450', slogan)
-  ]);
+  const [logo, montserrat] = await Promise.all([loadLogo(), loadMontserrat(headline.join('') + slogan)]);
 
-  // Both instances or neither: each one is subset to its own text, so a
-  // card with only one would mix faces and miss glyphs.
-  const fonts =
-    display && body
-      ? [
-          { name: 'Archivo Display', data: display, weight: 800 as const, style: 'normal' as const },
-          { name: 'Archivo', data: body, weight: 400 as const, style: 'normal' as const }
-        ]
-      : undefined;
+  const fonts = montserrat
+    ? [{ name: 'Montserrat', data: montserrat, weight: 700 as const, style: 'normal' as const }]
+    : undefined;
 
   return new ImageResponse(
     (
@@ -78,9 +69,9 @@ export default async function OpengraphImage() {
           width: '100%',
           height: '100%',
           padding: '68px 80px 64px',
-          backgroundColor: color.bg,
-          color: color.ink,
-          fontFamily: 'Archivo'
+          backgroundColor: color.navy,
+          color: color.onDark,
+          fontFamily: 'Montserrat'
         }}
       >
         <img src={logo} alt="SDT" width={LOGO_WIDTH} height={LOGO_HEIGHT} />
@@ -90,7 +81,6 @@ export default async function OpengraphImage() {
             style={{
               display: 'flex',
               flexDirection: 'column',
-              fontFamily: 'Archivo Display',
               fontSize: 66,
               lineHeight: 1.08,
               letterSpacing: '-0.028em'
@@ -100,14 +90,14 @@ export default async function OpengraphImage() {
               <span key={line}>{line}</span>
             ))}
           </div>
-          <div style={{ display: 'flex', marginTop: 28, fontSize: 30, color: color.muted }}>{slogan}</div>
+          <div style={{ display: 'flex', marginTop: 28, fontSize: 30, color: color.onDarkMuted }}>{slogan}</div>
         </div>
 
         {/* problem → system → solved; the system box wears the logo's
             cyan edge over its teal face, like the hero's core. */}
         <div style={{ display: 'flex', alignItems: 'center', width: 360 }}>
-          <div style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color.problem }} />
-          <div style={{ flexGrow: 1, height: 2, backgroundColor: color.problem, opacity: 0.55 }} />
+          <div style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color.accent }} />
+          <div style={{ flexGrow: 1, height: 2, backgroundColor: color.accent, opacity: 0.55 }} />
           <div
             style={{
               width: 22,
@@ -117,8 +107,8 @@ export default async function OpengraphImage() {
               backgroundColor: accentFill
             }}
           />
-          <div style={{ flexGrow: 1, height: 2, backgroundColor: color.solved, opacity: 0.55 }} />
-          <div style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color.solved }} />
+          <div style={{ flexGrow: 1, height: 2, backgroundColor: color.accent, opacity: 0.55 }} />
+          <div style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color.accent }} />
         </div>
       </div>
     ),

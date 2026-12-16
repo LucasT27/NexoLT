@@ -1,33 +1,36 @@
 /**
  * The site palette for code that cannot read the CSS custom properties: the
  * social card (drawn on the server) and the browser theme color. The
- * source of truth is the token block in
- * src/app/globals.css; palette.test.ts fails if a value here drifts from it,
- * and checks the contrast of every text and control pair.
+ * source of truth is the token block in src/app/globals.css;
+ * palette.test.ts fails if a value here drifts from it, and checks the
+ * contrast of every text and control pair.
  *
- * bg, accent and accentDeep are the SDT logo's navy, cyan and teal.
+ * navy, accent and accentDeep are the SDT logo's navy, cyan and teal.
  */
 export const palette = {
-  bg: '#23335d',
-  surface: '#2b3c67',
-  surface2: '#364773',
-  line: '#42547e',
-  lineStrong: '#8493b7',
-  ink: '#f0f3fb',
-  muted: '#b6c1d9',
+  page: '#ffffff',
+  pageAlt: '#f4f6fa',
+  pageTint: '#e9f5f9',
+
+  ink: '#16213f',
+  text: '#525d77',
+  line: '#dfe4ee',
+  lineStrong: '#848ea6',
+
+  navy: '#23335d',
+  navyDeep: '#121b36',
+  onDark: '#f0f3fb',
+  onDarkMuted: '#b6c1d9',
 
   accent: '#2bc6e9',
-  accentInk: '#a1e7fc',
   accentHover: '#6fd8f5',
-  onAccent: '#0d1730',
+  accentSoft: '#e0f6fb',
   accentDeep: '#0878a0',
-  onAccentDeep: '#ffffff',
+  onAccent: '#0d1730',
 
-  problem: '#f47c6e',
-  problemInk: '#fec6be',
-
-  solved: '#69d98d',
-  solvedInk: '#bfefcb'
+  danger: '#b42318',
+  success: '#157f3c',
+  whatsapp: '#25d366'
 } as const;
 
 export type PaletteToken = keyof typeof palette;
@@ -51,5 +54,5 @@ export function mixHex(from: string, to: string, amount: number): string {
     .join('')}`;
 }
 
-/** --accent-fill: a selected control's face, the logo's teal over a surface. */
-export const accentFill = mixHex(palette.surface, palette.accentDeep, 0.34);
+/** The social card's system box face: the logo's teal over the navy. */
+export const accentFill = mixHex(palette.navy, palette.accentDeep, 0.34);

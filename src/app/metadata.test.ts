@@ -8,21 +8,25 @@ import { generateMetadata as solutionMetadata } from './soluciones/[slug]/page';
 // class names. The options each loader got are kept so they can be checked.
 const fontOptions = vi.hoisted(() => ({} as Record<string, Record<string, unknown>>));
 vi.mock('next/font/google', () => ({
-  Archivo: (options: Record<string, unknown>) => ((fontOptions.Archivo = options), { variable: 'font-sans' }),
+  Montserrat: (options: Record<string, unknown>) => ((fontOptions.Montserrat = options), { variable: 'font-display' }),
+  Open_Sans: (options: Record<string, unknown>) => ((fontOptions.Open_Sans = options), { variable: 'font-sans' }),
   JetBrains_Mono: (options: Record<string, unknown>) => ((fontOptions.JetBrains_Mono = options), { variable: 'font-mono' })
 }));
 
 describe('root layout fonts', () => {
-  it('preloads only Archivo (the headline, the LCP element), not the mono labels font', () => {
-    expect(fontOptions.Archivo).toBeDefined();
-    expect(fontOptions.Archivo.preload).not.toBe(false);
+  it('preloads Montserrat and Open Sans (the headline, the LCP element, and the body), not the mono labels font', () => {
+    for (const name of ['Montserrat', 'Open_Sans']) {
+      expect(fontOptions[name], name).toBeDefined();
+      expect(fontOptions[name].preload, name).not.toBe(false);
+      expect(fontOptions[name].display, name).toBe('swap');
+    }
     expect(fontOptions.JetBrains_Mono).toMatchObject({ preload: false });
   });
 });
 
 describe('viewport', () => {
-  it('colors the browser chrome with the page navy, dark scheme', () => {
-    expect(viewport).toEqual({ themeColor: '#23335d', colorScheme: 'dark' });
+  it('colors the browser chrome with the deep navy, light scheme', () => {
+    expect(viewport).toEqual({ themeColor: '#121b36', colorScheme: 'light' });
   });
 });
 

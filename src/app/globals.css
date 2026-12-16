@@ -2,82 +2,77 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ------------------------------------------------------------------
-   Centro de control: tokens, in the SDT logo's colors
-   The page is the logo's navy (#23335d); surfaces step lighter in the
-   same hue, wells step back to the page color. Colors carry fixed meaning
-   everywhere on the site:
-   accent (the logo cyan) = system, problem (coral red) = chaos,
-   solved (green) = result.
-   The logo's teal (--accent-deep) is the cyan's shaded face in the "D":
-   here it is the face under a cyan edge (the core box, a selected control,
-   the system wash) and the text selection.
-   Each signal color has an -ink variant: the readable text tint of that hue
-   on the navy surfaces. Text on a solid accent fill uses --on-accent.
-   Contrast on --bg: ink 11.1:1, muted 6.8:1, accent 6.1:1, accent-ink
-   9.0:1, problem 4.7:1, problem-ink 8.2:1, solved 7.0:1, solved-ink 9.6:1.
-   Muted stays at 5.0:1 on --surface-2, its lightest surface. Every pair is
-   checked in src/lib/palette.test.ts, which also keeps src/lib/palette.ts
-   (the copy for the social card and the theme color) equal
-   to these values.
-   The -rgb triplets are the same colors as channels, for alpha.
-------------------------------------------------------------------- */
+/* --- Design tokens --- */
+/* A light page with dark bands, in the SDT logo's colors. Page, text and
+   lines are for light surfaces; navy bands carry on-dark text. The accent
+   is the logo cyan (fills, and text on navy); the logo teal (--accent-deep)
+   is the cyan's readable form on light surfaces. Every text and control pair
+   is checked in src/lib/palette.test.ts, which also keeps src/lib/palette.ts
+   (the copy for the social card and the theme color) equal to these values.
+   The -rgb triplets are the same colors as channels, for alpha. */
 
 /* Fallbacks only: next/font sets the real families on <html>, and
    :where() keeps these at zero specificity so they never win. */
 :where(:root) {
+  --font-display: ui-sans-serif, system-ui, sans-serif;
   --font-sans: ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
 }
 
 :root {
-  --bg: #23335d;
-  --bg-rgb: 35 51 93;
-  --surface: #2b3c67;
-  --surface-2: #364773;
-  --line: #42547e;
-  --line-strong: #8493b7;
-  --ink: #f0f3fb;
-  --muted: #b6c1d9;
-  --shadow-rgb: 8 16 37;
+  --page: #ffffff;
+  --page-alt: #f4f6fa;
+  --page-tint: #e9f5f9;
+
+  --ink: #16213f;
+  --text: #525d77;
+  --line: #dfe4ee;
+  --line-strong: #848ea6;
+
+  --navy: #23335d;
+  --navy-deep: #121b36;
+  --on-dark: #f0f3fb;
+  --on-dark-muted: #b6c1d9;
 
   --accent: #2bc6e9;
-  --accent-ink: #a1e7fc;
   --accent-hover: #6fd8f5;
-  --on-accent: #0d1730;
+  --accent-soft: #e0f6fb;
   --accent-deep: #0878a0;
-  --accent-deep-rgb: 8 120 160;
-  --on-accent-deep: #ffffff;
-  /* A selected control's face, opaque over a surface. */
-  --accent-fill: color-mix(in srgb, var(--accent-deep) 34%, var(--surface));
-  /* The system wash: translucent, over whatever sits under it. */
-  --accent-soft: rgb(var(--accent-deep-rgb) / 0.32);
+  --on-accent: #0d1730;
 
-  --problem: #f47c6e;
-  --problem-rgb: 244 124 110;
-  --problem-ink: #fec6be;
-  --problem-soft: rgb(var(--problem-rgb) / 0.14);
+  --danger: #b42318;
+  --success: #157f3c;
+  --whatsapp: #25d366;
 
-  --solved: #69d98d;
-  --solved-rgb: 105 217 141;
-  --solved-ink: #bfefcb;
-  --solved-soft: rgb(var(--solved-rgb) / 0.12);
+  --navy-rgb: 35 51 93;
+  --navy-deep-rgb: 18 27 54;
+  --accent-rgb: 43 198 233;
 
-  --radius: 6px;
-  --header-h: 4rem;
-  --page-max: 76rem;
-  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --radius-card: 16px;
+  --radius-field: 6px;
+  --shadow-card: 0 10px 30px rgb(var(--navy-deep-rgb) / 0.08);
+  --header-h: 84px;
+  --header-h-compact: 68px;
+  --shell: 1140px;
+  --gutter: 20px;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 160ms;
   --dur-base: 240ms;
 
-  color-scheme: dark;
+  --focus: var(--accent-deep);
+
+  color-scheme: light;
 }
 
-/* ------------------------------------------------------------------
-   Base (Tailwind preflight is off, so the reset lives here)
-------------------------------------------------------------------- */
+@media (max-width: 479px) {
+  :root {
+    --gutter: 16px;
+  }
+}
+
+/* --- Base --- */
+/* Tailwind preflight is off, so the reset lives here. */
 
 *,
 *::before,
@@ -88,15 +83,10 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + 1rem);
-  scrollbar-color: var(--line-strong) var(--bg);
-  accent-color: var(--accent);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h-compact) + 16px);
+  scrollbar-color: var(--line-strong) var(--page);
+  accent-color: var(--accent-deep);
 }
 
 body {
@@ -105,14 +95,14 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--page);
+  color: var(--text);
   font-family: var(--font-sans);
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  caret-color: var(--accent);
+  caret-color: var(--accent-deep);
 }
 
 main {
@@ -162,72 +152,113 @@ button {
 
 ::selection {
   background: var(--accent-deep);
-  color: var(--on-accent-deep);
+  color: var(--page);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
-/* ------------------------------------------------------------------
-   Typography
-   Archivo carries display and body: headings run on the wide end of
-   its width axis; body stays at normal width. JetBrains Mono is only
-   for data the visitor would see in a real tool: chat and log times,
-   spreadsheet cells. Labels and captions stay in Archivo.
-------------------------------------------------------------------- */
+/* --- Typography --- */
+/* Montserrat for headings and buttons, Open Sans for reading,
+   JetBrains Mono for the small mono labels. */
 
 h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-sans);
-  font-stretch: 118%;
-  line-height: 1.06;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
   text-wrap: balance;
   color: var(--ink);
 }
 
 h1 {
-  font-size: clamp(2.375rem, 1.35rem + 4.4vw, 4.5rem);
-  font-weight: 760;
-  letter-spacing: -0.028em;
+  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
 }
 
 h2 {
-  font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3rem);
-  font-weight: 720;
-  letter-spacing: -0.022em;
+  font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2rem);
 }
 
 h3 {
   font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
-  font-weight: 650;
-  font-stretch: 110%;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
 }
 
 p {
   text-wrap: pretty;
 }
 
-/* A short label over a group: a list, a block, a column. Plain text, the
-   same voice as the chip and module labels. */
+/* A short label over a group: a list, a block, a column. */
 .group-label {
   font-size: 0.875rem;
   line-height: 1.3;
-  color: var(--muted);
+  color: var(--text);
 }
 
-/* ------------------------------------------------------------------
-   Utilities
-------------------------------------------------------------------- */
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--accent-deep);
+}
+
+.on-dark .kicker,
+.section--dark .kicker {
+  color: var(--accent);
+}
+
+/* --- Utilities --- */
 
 .shell {
-  width: min(100% - 2 * var(--gutter), var(--page-max));
+  width: min(100% - 2 * var(--gutter), var(--shell));
   margin-inline: auto;
+}
+
+.section {
+  padding-block: 80px;
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding-block: 56px;
+  }
+}
+
+.section--alt {
+  background: var(--page-alt);
+}
+
+.section--tint {
+  background: var(--page-tint);
+}
+
+.section--dark,
+.on-dark {
+  --focus: var(--accent);
+  background: var(--navy);
+  color: var(--on-dark);
+}
+
+.card {
+  background: var(--page);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+@media (hover: hover) {
+  .card--lift {
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
+  }
+
+  .card--lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgb(var(--navy-deep-rgb) / 0.14);
+  }
 }
 
 .visually-hidden {
@@ -248,10 +279,10 @@ p {
   display: inline-block;
   padding: 0.375rem 0.625rem;
   border: 1px dashed var(--line-strong);
-  border-radius: var(--radius);
+  border-radius: var(--radius-field);
   font-size: 0.8125rem;
   line-height: 1.4;
-  color: var(--muted);
+  color: var(--text);
 }
 
 .skip-link {
@@ -260,7 +291,7 @@ p {
   left: var(--gutter);
   z-index: 100;
   padding: 0.625rem 1rem;
-  border-radius: var(--radius);
+  border-radius: var(--radius-field);
   background: var(--accent);
   color: var(--on-accent);
   font-weight: 600;
@@ -272,20 +303,33 @@ p {
   transform: none;
 }
 
-/* ------------------------------------------------------------------
-   Buttons
-------------------------------------------------------------------- */
+/* Reveal: content below the fold fades in once, as it scrolls into view. */
+[data-reveal='hidden'] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+[data-reveal='shown'] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 600ms var(--ease-out);
+}
+
+/* --- Buttons --- */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0 1.125rem;
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-  font-size: 0.9375rem;
+  min-height: 46px;
+  padding: 0 28px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 15px;
   font-weight: 600;
   line-height: 1;
   text-decoration: none;
@@ -302,13 +346,27 @@ p {
   transform: translateY(1px);
 }
 
+.btn--sm {
+  min-height: 38px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
 .btn--primary {
   background: var(--accent);
   color: var(--on-accent);
 }
 
+/* For dark bands. */
 .btn--ghost {
-  border-color: var(--line-strong);
+  border-color: var(--on-dark);
+  background: transparent;
+  color: var(--on-dark);
+}
+
+/* For light surfaces. */
+.btn--outline {
+  border-color: var(--accent);
   background: transparent;
   color: var(--ink);
 }
@@ -319,8 +377,12 @@ p {
   }
 
   .btn--ghost:hover {
-    border-color: var(--accent);
-    background: var(--accent-soft);
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  .btn--outline:hover {
+    background: var(--accent);
+    color: var(--on-accent);
   }
 }
 
@@ -590,24 +652,45 @@ p {
   }
 }
 
-/* ------------------------------------------------------------------
-   Section heading: the title, then its intro. No tag beside or above.
-------------------------------------------------------------------- */
+/* --- Section heading --- */
+/* The centered title, an accent bar under it, then the intro. */
 
 .section-heading {
   display: grid;
-  gap: 1rem;
+  justify-items: center;
   margin-bottom: clamp(2rem, 4vw, 3rem);
+  text-align: center;
 }
 
 .section-heading__title {
-  max-width: 20ch;
+  font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.section-heading__title::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin: 14px auto 0;
+  background: var(--accent);
 }
 
 .section-heading__intro {
-  max-width: 62ch;
-  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.125rem);
-  color: var(--muted);
+  max-width: 40rem;
+  margin-top: 18px;
+  color: var(--text);
+}
+
+.section--dark .section-heading__title {
+  color: var(--on-dark);
+}
+
+.section--dark .section-heading__intro {
+  color: var(--on-dark-muted);
 }
 
 /* ------------------------------------------------------------------
@@ -1901,18 +1984,21 @@ textarea {
   overflow: hidden;
 }
 
-/* ------------------------------------------------------------------
-   Reduced motion: no transitions, no animation loops, no smooth scroll.
-------------------------------------------------------------------- */
+/* --- Reduced motion --- */
+/* No transitions, no animations, no smooth scroll, and Reveal never hides. */
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
+    animation: none !important;
     scroll-behavior: auto !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
