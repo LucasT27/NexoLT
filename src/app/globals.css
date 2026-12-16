@@ -2444,10 +2444,15 @@ textarea {
   width: 88%;
 }
 
+/* The phone gets its own layer, stacked above the browser: while the
+   browser screen runs, its moving shot is a layer of its own, and the
+   browser painted it over the phone's bezel. */
 .showcase__phone {
+  z-index: 1;
   justify-self: end;
   width: 32%;
   margin-top: 24%;
+  will-change: transform;
 }
 
 /* No phone shot: the browser fills the cell alone. */
