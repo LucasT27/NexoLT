@@ -1,57 +1,98 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
-import { slogan, socialLinks } from '@/content/site';
+import { ChevronRight } from 'lucide-react';
+import { slogan, socialLinks, whatsappHref, whatsappNumber } from '@/content/site';
 import { solutionPath, solutions } from '@/content/solutions';
 import { publishedProjects } from '@/content/projects';
 import { Logo } from './logo';
 
-export function SiteFooter({ showProjects = publishedProjects().length > 0 }: { showProjects?: boolean }) {
+const NEW_TAB_NOTE = <span className="visually-hidden"> (se abre en una pestaña nueva)</span>;
+
+export function SiteFooter({
+  showProjects = publishedProjects().length > 0,
+  whatsapp = whatsappHref(whatsappNumber)
+}: {
+  showProjects?: boolean;
+  whatsapp?: string | null;
+}) {
+  const chevron = <ChevronRight size={14} strokeWidth={2} aria-hidden="true" className="site-footer__chevron" />;
+
   return (
-    <footer className="site-footer">
-      <div className="site-footer__inner shell">
+    <footer className="site-footer on-dark">
+      <div className="site-footer__grid shell">
         <div className="site-footer__brand">
           <Link href="/" aria-label="SDT, inicio">
             <Logo />
           </Link>
-          <p className="site-footer__slogan">{slogan}</p>
+          <p className="site-footer__about">Soluciones IT a medida para negocios de Argentina.</p>
         </div>
 
-        <nav className="site-footer__services" aria-labelledby="footer-servicios">
-          <p id="footer-servicios" className="group-label">
-            Servicios
+        <nav aria-labelledby="footer-soluciones">
+          <p id="footer-soluciones" className="site-footer__title">
+            Soluciones
           </p>
-          <ul className="site-footer__links site-footer__links--stacked">
+          <ul className="site-footer__links">
             {solutions.map((solution) => (
               <li key={solution.slug}>
-                <Link href={solutionPath(solution.slug)}>{solution.title}</Link>
+                <Link href={solutionPath(solution.slug)}>
+                  {chevron}
+                  {solution.title}
+                </Link>
               </li>
             ))}
+            {showProjects && (
+              <li>
+                <Link href="/#proyectos">
+                  {chevron}
+                  Proyectos
+                </Link>
+              </li>
+            )}
           </ul>
         </nav>
 
-        <nav aria-label={showProjects ? 'Proyectos, contacto y redes' : 'Contacto y redes'}>
+        <nav aria-labelledby="footer-contacto">
+          <p id="footer-contacto" className="site-footer__title">
+            Contacto
+          </p>
           <ul className="site-footer__links">
-            {showProjects && (
+            <li>
+              <Link href="/contacto">
+                {chevron}
+                Formulario de contacto
+              </Link>
+            </li>
+            {whatsapp && (
               <li>
-                <Link href="/#proyectos">Proyectos</Link>
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer">
+                  {chevron}
+                  WhatsApp{' '}
+                  {NEW_TAB_NOTE}
+                </a>
               </li>
             )}
-            <li>
-              <Link href="/contacto">Contacto</Link>
-            </li>
             {socialLinks.map(([label, href]) => (
               <li key={href}>
                 <a href={href} target="_blank" rel="noopener noreferrer">
-                  {label}
-                  <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
-                  <span className="visually-hidden"> (se abre en una pestaña nueva)</span>
+                  {chevron}
+                  {label}{' '}
+                  {NEW_TAB_NOTE}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
 
-        <p className="site-footer__meta">Soluciones IT a medida para negocios de Argentina.</p>
+        <div className="site-footer__cta">
+          <p className="site-footer__title">¿Algo se traba en tu negocio?</p>
+          <p className="site-footer__slogan">{slogan}</p>
+          <Link className="btn btn--primary btn--sm" href="/contacto">
+            Contá tu problema
+          </Link>
+        </div>
+      </div>
+
+      <div className="site-footer__bar">
+        <p className="shell">© {new Date().getFullYear()} SDT. Todos los derechos reservados.</p>
       </div>
     </footer>
   );

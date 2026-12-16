@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { JetBrains_Mono, Montserrat, Open_Sans } from 'next/font/google';
+import { FloatingActions } from '@/components/site/floating-actions';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
 import { openGraphBase } from '@/lib/metadata';
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <SiteHeader />
           <main id="contenido">{children}</main>
           <SiteFooter />
+          <FloatingActions />
         </ProblemProvider>
       </body>
     </html>
