@@ -29,7 +29,7 @@ export const problems: readonly Problem[] = [
   },
   {
     id: 'planillas',
-    phrase: 'Tengo los datos repartidos entre planillas, cuadernos y WhatsApp.',
+    phrase: 'Tengo la información del negocio repartida en muchos lados.',
     outcome: 'Toda la información del negocio, ordenada y fácil de encontrar.',
     modules: ['clientes', 'ventas', 'avisos', 'reportes']
   },
@@ -41,19 +41,19 @@ export const problems: readonly Problem[] = [
   },
   {
     id: 'turnos',
-    phrase: 'Los pedidos, turnos o trabajos se anotan en papel y se pierden.',
+    phrase: 'Se me pierden pedidos, turnos o trabajos.',
     outcome: 'Cada pedido, turno o trabajo queda cargado, con su estado y su aviso.',
     modules: ['turnos', 'ordenes', 'clientes', 'avisos']
   },
   {
     id: 'consorcios',
-    phrase: 'Los reclamos y consultas de los clientes se pierden entre mensajes.',
+    phrase: 'Los reclamos y consultas de los clientes quedan sin seguimiento.',
     outcome: 'Cada consulta queda registrada, con quién la atiende y cómo sigue.',
     modules: ['reclamos', 'clientes', 'avisos']
   },
   {
     id: 'integraciones',
-    phrase: 'Cargo lo mismo en MercadoLibre, en la planilla y en el sistema.',
+    phrase: 'Cargo los mismos datos en varios programas.',
     outcome: 'Se carga una vez y los datos pasan solos de un lado al otro.',
     modules: ['integraciones', 'ventas', 'stock']
   },

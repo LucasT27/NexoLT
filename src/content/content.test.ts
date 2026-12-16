@@ -15,11 +15,11 @@ describe('content catalogs', () => {
     expect(problems.map((p) => p.id)).toEqual(['stock', 'planillas', 'numeros', 'turnos', 'consorcios', 'integraciones', 'repetitivo', 'online']);
     expect(problems.map((p) => p.phrase)).toEqual([
       'El stock nunca coincide con lo que hay.',
-      'Tengo los datos repartidos entre planillas, cuadernos y WhatsApp.',
+      'Tengo la información del negocio repartida en muchos lados.',
       'No sé bien cuánto vendí ni cuánto entró este mes.',
-      'Los pedidos, turnos o trabajos se anotan en papel y se pierden.',
-      'Los reclamos y consultas de los clientes se pierden entre mensajes.',
-      'Cargo lo mismo en MercadoLibre, en la planilla y en el sistema.',
+      'Se me pierden pedidos, turnos o trabajos.',
+      'Los reclamos y consultas de los clientes quedan sin seguimiento.',
+      'Cargo los mismos datos en varios programas.',
       'Pierdo horas en tareas que se repiten todos los días.',
       'No me encuentran en internet o no puedo vender online.'
     ]);

@@ -27,7 +27,7 @@ export function ProjectsPage({
         kicker="trabajos realizados"
         title="Proyectos"
         intro={PROJECTS_INTRO}
-        photo="/photos/hero-planillas.jpg"
+        photo="/photos/hero-escritorio.jpg"
       />
       <ClientsMarquee clients={clients} />
       <section className="projects section section--tint" aria-labelledby="proyectos-title">

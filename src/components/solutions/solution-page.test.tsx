@@ -112,10 +112,10 @@ describe('SolutionPage', () => {
     const problems = within(screen.getByRole('region', { name: '¿Te pasa algo de esto?' })).getAllByRole('heading', { level: 3 });
     expect(problems.map((item) => item.textContent)).toEqual([
       'El stock nunca coincide con lo que hay.',
-      'Tengo los datos repartidos entre planillas, cuadernos y WhatsApp.',
+      'Tengo la información del negocio repartida en muchos lados.',
       'No sé bien cuánto vendí ni cuánto entró este mes.',
-      'Los pedidos, turnos o trabajos se anotan en papel y se pierden.',
-      'Los reclamos y consultas de los clientes se pierden entre mensajes.'
+      'Se me pierden pedidos, turnos o trabajos.',
+      'Los reclamos y consultas de los clientes quedan sin seguimiento.'
     ]);
   });
 

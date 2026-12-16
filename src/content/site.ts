@@ -69,7 +69,7 @@ export const heroSlides = [
     kicker: 'soluciones a medida',
     lines: heroHeadlineLines,
     intro: 'Se arma según cómo trabajás y se conecta con lo que ya usás.',
-    photo: '/photos/hero-planillas.jpg',
+    photo: '/photos/hero-escritorio.jpg',
     actions: [{ label: 'Contanos', href: '#contacto' }, { label: 'Ver soluciones', href: '#servicios' }]
   },
   {
