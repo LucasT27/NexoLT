@@ -1,0 +1,108 @@
+# 27 · Auditoría de QA, seguridad y temas legales
+
+Fecha: 16 de diciembre de 2026. Rama `feat/home-centro-control`.
+
+No es asesoramiento legal: la parte legal sale de leer las normas vigentes y conviene que la revise un abogado o un contador antes de publicar.
+
+## Resumen
+
+| Área | Estado | Qué falta |
+|---|---|---|
+| Front | Funciona en todas las páginas, en compu y celular | Nada bloqueante |
+| Back (formulario) | Valida, maneja errores y no expone datos | Contrato con Formspree (ver legal) |
+| Seguridad | Se agregaron CSP y HSTS; sin secretos ni vulnerabilidades en producción | Configurar ESLint (opcional) |
+| Legal | Aviso de privacidad, consentimiento y leyenda de la AAIP agregados | Datos del responsable, fotos con personas, permisos escritos |
+| Publicación | El sitio no está publicado en Netlify | Definir dominio y crear el sitio |
+
+## 1. Front
+
+Probado con `next build` + `next start` en el navegador.
+
+- Las 8 rutas responden bien: `/`, `/proyectos`, `/contacto`, `/privacidad`, las 4 de soluciones; una ruta inexistente da 404 con `noindex`.
+- Las redirecciones viejas (`/soluciones`, `/integraciones`, `/rubros`, `/implementacion`) siguen funcionando.
+- Cada página tiene un solo `h1`, título, descripción, canónica e imagen para compartir.
+- Todas las imágenes tienen `alt`. Todos los enlaces internos y anclas existen.
+- Sin desborde horizontal a 320, 390 y 1440 px.
+- Menú de celular: abre, cierra con Escape y devuelve el foco al botón.
+- Ninguna página pide nada a otros sitios: las fuentes se sirven desde el propio sitio.
+- Peso: unos 131 KB de JS y 10 KB de CSS; el contenido principal aparece en unos 250 ms en local.
+- 233 pruebas automáticas pasan y TypeScript no da errores.
+
+## 2. Back (formulario de contacto)
+
+El sitio no tiene servidor propio ni base de datos: el formulario envía directo a Formspree, que reenvía la consulta por email.
+
+- Validación: nombre (mínimo 2), email con formato, mensaje (mínimo 10, máximo 5000) y ahora el consentimiento. Los errores aparecen en cada campo y el foco va al primero.
+- Estados probados con el envío simulado: enviando, enviado y error. Si falla, el texto escrito se conserva.
+- Campo trampa contra bots (`_gotcha`).
+- **Corregido:** si alguien enviaba antes de que cargara el script, el navegador ponía nombre, email y mensaje en la dirección de la página. Ahora en ese caso envía por POST directo a Formspree.
+- **Corregido:** el mensaje no tenía límite de largo; ahora tiene 5000 caracteres.
+
+## 3. Seguridad
+
+- **Agregado:** política de seguridad de contenido (CSP) en todas las páginas. Scripts, estilos, fuentes e imágenes solo del propio sitio; el formulario solo puede hablar con Formspree; ningún sitio puede meter estas páginas en un iframe. Probado: las páginas funcionan y un pedido a otro sitio queda bloqueado.
+- **Agregado:** HSTS (obliga HTTPS por un año).
+- Ya estaban, en `netlify.toml`: `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`.
+- La CSP permite scripts en línea porque Next.js los necesita para arrancar la página; cerrarlo más obliga a volver dinámicas todas las páginas.
+- No hay claves, tokens ni `.env` en el repositorio. El id de Formspree es público por diseño.
+- No se usa `dangerouslySetInnerHTML`. Los enlaces externos abren con `noopener noreferrer`.
+- `npm audit`: 0 vulnerabilidades en lo que se publica. Hay 1 moderada solo en herramientas de desarrollo (`semver` dentro de Babel); no llega al sitio.
+- `npm run lint` no corre: el proyecto no tiene ESLint configurado y Next.js 16 va a quitar ese comando. Opcional: configurar ESLint.
+
+## 4. Legal
+
+### Hecho
+
+- **Aviso y consentimiento (Ley 25.326 arts. 5, 6 y 12):** el formulario tiene una casilla sin marcar que nombra el envío a Formspree (Estados Unidos) y enlaza la política. Sin marcarla no se envía. El email que llega dice `privacidad: aceptada`.
+- **Leyenda de la AAIP (Res. AAIP 14/2018 art. 3):** textual, debajo del formulario y en la política.
+- **Página `/privacidad`:** responsable, datos que se piden, para qué, quién más los recibe (Formspree y Netlify), cuánto tiempo, derechos y plazos (acceso en 10 días corridos, corrección o borrado en 5 días hábiles), y que no hay cookies. Enlazada desde el pie.
+- **Cookies:** el sitio no usa cookies ni analítica, así que no hace falta banner.
+
+### Falta, y lo tiene que decidir o hacer el dueño
+
+1. **Datos del responsable (obligatorio).** La ley pide identidad y domicilio de quien guarda los datos. Con solo "SDT" no alcanza. Hay que completar `src/content/legal.ts` con nombre o razón social, CUIT, domicilio (puede ser el fiscal) y un email para temas de privacidad. Esto choca con mantener el anonimato: el nombre aparece en la página de privacidad, no en el resto del sitio.
+2. **Plazo de guarda.** La política dice "hasta dos años después del último contacto". Es una propuesta; cambiarla si se prefiere otro plazo.
+3. **Contrato con Formspree (transferencia a EE. UU.).** Estados Unidos no está en la lista de países adecuados de la AAIP. Además del consentimiento, lo prolijo es tener un acuerdo de tratamiento de datos con cláusulas modelo (Disp. 60/2016 Anexo II, Res. AAIP 198/2023 o Res. AAIP 188/2026). Pedirle a Formspree su acuerdo de procesamiento de datos (DPA). Si no lo ofrece, la alternativa es enviar el email con una función propia en Netlify.
+4. **Fotos con personas reconocibles (Código Civil y Comercial art. 53).** La licencia de Unsplash no cubre el uso de la imagen de las personas que aparecen. Tres fotos tienen caras:
+   - `hero-planillas.jpg` (portada y banda de Proyectos): dos hombres reconocibles y carteles de marcas reales (The Leather Trading Co, Davidoff). Es la más riesgosa.
+   - `sistemas-de-gestion.jpg`: un hombre en un depósito.
+   - `webs-y-tiendas.jpg`: una mujer con un paquete.
+   Recomendación: reemplazarlas por fotos sin caras (manos, espaldas, objetos), como ya son las otras tres.
+5. **Permiso escrito de los clientes.** Pedir a cada uno de los seis un email que autorice mostrar su logo en el sitio, y a la tienda de importaciones, mostrar la captura. En esa captura se ven productos de otras marcas: conviene difuminarlos o tener la confirmación de la tienda.
+6. **Registro de la base en la AAIP.** No está claro si una casilla de consultas obliga a registrarse. Es gratis (trámite por TAD con clave fiscal). Consultarlo con el contador.
+7. **Data Fiscal (ARCA, RG 1415 arts. 24-25, según RG 4042/2017).** Obliga a quien vende o presta servicios por internet a mostrar el formulario 960/D en la portada. Un sitio que solo muestra servicios a empresas probablemente no está alcanzado; si se factura a consumidores finales, conviene ponerlo. También muestra el nombre del titular.
+
+### No aplica
+
+- Botón de arrepentimiento y botón de baja: la Disp. 954/2025 los exige a quien vende a distancia; el sitio no vende ni contrata en línea.
+- Ley 26.653 de accesibilidad web: alcanza al Estado y a quien le presta servicios. Igual el sitio ya cumple buenas prácticas (contraste, foco, etiquetas, movimiento reducido).
+
+## 5. Publicación
+
+- El sitio no existe en la cuenta de Netlify (solo están "garaje" y el piloto de consorcios).
+- Las URLs canónicas y las vistas previas para compartir apuntan a `https://nexolt.netlify.app`, que hoy da 404. Hay que definir el dominio final y cambiar `metadataBase` en `src/app/layout.tsx`.
+- Con el dominio definido, sumar `robots.txt` y `sitemap.xml` (hoy no existen).
+
+## Cómo probarlo
+
+```powershell
+npx vitest run
+npx tsc --noEmit
+npm run build
+```
+
+Después, con el servidor de producción (`npm run start -- -p 3001`):
+
+- `/contacto`: enviar vacío muestra los 4 errores; sin marcar la casilla no envía.
+- `/privacidad`: muestra las 7 secciones y la leyenda de la AAIP.
+- Los encabezados de cualquier página incluyen `Content-Security-Policy` y `Strict-Transport-Security`.
+
+## Fuentes
+
+- Ley 25.326: https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/texto
+- Res. AAIP 14/2018: https://www.argentina.gob.ar/normativa/nacional/norma-307621/texto
+- Transferencias internacionales (AAIP): https://www.argentina.gob.ar/aaip/datospersonales/transferencias-internacionales
+- Disp. 954/2025: https://www.boletinoficial.gob.ar/detalleAviso/primera/330827/20250904
+- RG 1415 actualizada: https://www.argentina.gob.ar/normativa/nacional/norma-81316/actualizacion
+- Términos de Unsplash: https://unsplash.com/terms
+- Ley 26.653: https://www.argentina.gob.ar/normativa/nacional/ley-26653-175694/texto
