@@ -11,14 +11,14 @@ No es asesoramiento legal: la parte legal sale de leer las normas vigentes y con
 | Front | Funciona en todas las páginas, en compu y celular | Nada bloqueante |
 | Back (formulario) | Valida, maneja errores y no expone datos | Contrato con Formspree (ver legal) |
 | Seguridad | Se agregaron CSP y HSTS; sin secretos ni vulnerabilidades en producción | Configurar ESLint (opcional) |
-| Legal | Aviso de privacidad, consentimiento y leyenda de la AAIP agregados | Datos del responsable, fotos con personas, permisos escritos |
-| Publicación | El sitio no está publicado en Netlify | Definir dominio y crear el sitio |
+| Legal | Aviso de privacidad, consentimiento y leyenda de la AAIP agregados; permisos de los clientes conseguidos | Datos del responsable, fotos con personas |
+| Publicación | Listo para Netlify con dominio propio; `robots.txt` y `sitemap.xml` agregados | Comprar el dominio y crear el sitio (docs/28) |
 
 ## 1. Front
 
 Probado con `next build` + `next start` en el navegador.
 
-- Las 8 rutas responden bien: `/`, `/proyectos`, `/contacto`, `/privacidad`, las 4 de soluciones; una ruta inexistente da 404 con `noindex`.
+- Las 8 páginas responden bien: `/`, `/proyectos`, `/contacto`, `/privacidad`, las 4 de soluciones; una ruta inexistente da 404 con `noindex`.
 - Las redirecciones viejas (`/soluciones`, `/integraciones`, `/rubros`, `/implementacion`) siguen funcionando.
 - Cada página tiene un solo `h1`, título, descripción, canónica e imagen para compartir.
 - Todas las imágenes tienen `alt`. Todos los enlaces internos y anclas existen.
@@ -68,7 +68,7 @@ El sitio no tiene servidor propio ni base de datos: el formulario envía directo
    - `sistemas-de-gestion.jpg`: un hombre en un depósito.
    - `webs-y-tiendas.jpg`: una mujer con un paquete.
    Recomendación: reemplazarlas por fotos sin caras (manos, espaldas, objetos), como ya son las otras tres.
-5. **Permiso escrito de los clientes.** Pedir a cada uno de los seis un email que autorice mostrar su logo en el sitio, y a la tienda de importaciones, mostrar la captura. En esa captura se ven productos de otras marcas: conviene difuminarlos o tener la confirmación de la tienda.
+5. **Permiso de los clientes: listo.** El dueño confirmó el 16/12/2026 que tiene el permiso de los clientes. Conviene guardarlo por escrito (un email de cada uno alcanza). En la captura de la tienda se ven productos de otras marcas: queda cubierto si la tienda confirma que tiene los derechos de esas fotos.
 6. **Registro de la base en la AAIP.** No está claro si una casilla de consultas obliga a registrarse. Es gratis (trámite por TAD con clave fiscal). Consultarlo con el contador.
 7. **Data Fiscal (ARCA, RG 1415 arts. 24-25, según RG 4042/2017).** Obliga a quien vende o presta servicios por internet a mostrar el formulario 960/D en la portada. Un sitio que solo muestra servicios a empresas probablemente no está alcanzado; si se factura a consumidores finales, conviene ponerlo. También muestra el nombre del titular.
 
@@ -79,9 +79,10 @@ El sitio no tiene servidor propio ni base de datos: el formulario envía directo
 
 ## 5. Publicación
 
-- El sitio no existe en la cuenta de Netlify (solo están "garaje" y el piloto de consorcios).
-- Las URLs canónicas y las vistas previas para compartir apuntan a `https://nexolt.netlify.app`, que hoy da 404. Hay que definir el dominio final y cambiar `metadataBase` en `src/app/layout.tsx`.
-- Con el dominio definido, sumar `robots.txt` y `sitemap.xml` (hoy no existen).
+- El sitio todavía no existe en la cuenta de Netlify. Se va a publicar ahí con un dominio propio que falta comprar.
+- **Resuelto:** las canónicas y las vistas previas para compartir apuntaban a `https://nexolt.netlify.app`, que da 404. Ahora toman el dominio que Netlify define al compilar (`src/lib/site-url.ts`), así que comprar el dominio no requiere cambiar código.
+- **Agregado:** `robots.txt` y `sitemap.xml` (8 páginas). En las versiones de prueba de Netlify, `robots.txt` cierra el sitio a los buscadores.
+- Pasos para publicar: docs/28-publicar-en-netlify.md.
 
 ## Cómo probarlo
 

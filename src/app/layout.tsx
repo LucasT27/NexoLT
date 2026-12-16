@@ -4,6 +4,7 @@ import { FloatingActions } from '@/components/site/floating-actions';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
 import { openGraphBase } from '@/lib/metadata';
+import { siteUrl } from '@/lib/site-url';
 import { palette } from '@/lib/palette';
 import { ProblemProvider } from '@/lib/problem-state';
 import './globals.css';
@@ -21,7 +22,8 @@ const description =
 // The social image comes from the file convention (src/app/opengraph-image.tsx):
 // Next adds it as og:image and twitter:image, with size and alt.
 export const metadata: Metadata = {
-  metadataBase: new URL('https://nexolt.netlify.app'),
+  // The domain Netlify builds for (see src/lib/site-url.ts).
+  metadataBase: new URL(siteUrl()),
   title,
   description,
   openGraph: { ...openGraphBase, title, description, url: '/' },
