@@ -1265,9 +1265,9 @@ p {
   }
 }
 
-/* ------------------------------------------------------------------
-   Form controls (base; the contact form builds on these)
-------------------------------------------------------------------- */
+/* --- Form controls --- */
+/* Base for every native control: 46px tall, a visible border, the page's
+   white inside. Preflight is off, so none of this comes for free. */
 
 input:not(
     [type='checkbox'],
@@ -1283,13 +1283,26 @@ input:not(
 select,
 textarea {
   width: 100%;
-  min-height: 2.75rem;
-  padding: 0.625rem 0.75rem;
+  min-height: 46px;
+  padding: 10px 14px;
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
+  border-radius: var(--radius-field);
+  background: var(--page);
   color: var(--ink);
-  transition: border-color var(--dur-fast) var(--ease-out);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+input:not([type='checkbox'], [type='radio'], [type='hidden'], [type='submit'], [type='button']):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent-deep);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.25);
+  outline: none;
 }
 
 textarea {
@@ -1298,7 +1311,7 @@ textarea {
 }
 
 ::placeholder {
-  color: var(--muted);
+  color: var(--text);
   opacity: 1;
 }
 
@@ -1434,109 +1447,131 @@ textarea {
   color: var(--on-dark);
 }
 
-/* ------------------------------------------------------------------
-   Contact (the home's last section and /contacto): the form panel, then
-   WhatsApp (only with a number), the social profiles and who answers.
-   From 1024px the notes sit beside the form.
-   Fields are wells a shade darker than the panel; red marks a field to
-   fix, green the consultation received.
-------------------------------------------------------------------- */
+/* --- Contact --- */
+/* The home's last section and /contacto: the real channels in a row of
+   three, then the form at the width of the shell, then who answers. Red
+   marks a field to fix, green the consultation received. */
 
-.contact {
-  padding-block: clamp(4rem, 9vw, 7rem);
-}
-
-/* On /contacto the title is the page's h1, at the sections' h2 scale. */
-h1.section-heading__title {
-  font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3rem);
-  font-weight: 720;
-  letter-spacing: -0.022em;
-}
-
-.contact__layout {
+.contact__channels {
   display: grid;
-  gap: 2.5rem;
+  margin: 0 0 56px;
+  padding: 0;
+  list-style: none;
 }
 
-@media (min-width: 1024px) {
-  .contact__layout {
-    grid-template-columns: minmax(0, 1fr) clamp(15rem, 24vw, 19rem);
-    column-gap: clamp(2.5rem, 5vw, 4.5rem);
-    align-items: start;
+.contact__channel {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 28px 16px;
+  text-align: center;
+}
+
+.contact__channel + .contact__channel {
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 768px) {
+  .contact__channels {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .contact__channel + .contact__channel {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+.contact__channel-icon {
+  display: inline-flex;
+  color: var(--accent-deep);
+}
+
+.contact__channel-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.contact__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent-deep);
+  text-underline-offset: 4px;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.contact__link svg {
+  flex: none;
+  color: var(--accent-deep);
+}
+
+@media (hover: hover) {
+  .contact__link:hover {
+    color: var(--accent-deep);
   }
 }
 
 .contact-form {
   min-width: 0;
-  padding: clamp(1.25rem, 3vw, 2rem);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  transition: border-color var(--dur-base) var(--ease-out);
-}
-
-.contact-form[data-status='sent'] {
-  border-color: rgb(var(--solved-rgb) / 0.45);
-  border-color: color-mix(in srgb, var(--solved) 45%, var(--line));
 }
 
 .contact-form__form {
   display: grid;
-  gap: 1.375rem;
+  gap: 22px;
 }
 
 .contact-form__row {
   display: grid;
-  gap: 1.375rem;
+  gap: 22px;
 }
 
 @media (min-width: 640px) {
   .contact-form__row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 1rem;
+    column-gap: 20px;
   }
 }
 
 .contact-field {
   display: grid;
   align-content: start;
-  gap: 0.5rem;
+  gap: 8px;
   min-width: 0;
 }
 
 .contact-field__label {
-  font-size: 0.9375rem;
+  font-family: var(--font-display);
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.3;
   color: var(--ink);
 }
 
 .contact-field__hint {
-  margin-left: 0.375rem;
-  font-size: 0.8125rem;
+  margin-left: 4px;
+  font-family: var(--font-sans);
   font-weight: 400;
-  color: var(--muted);
-}
-
-/* 1rem on every control: phones do not zoom into a focused field. */
-.contact-form :is(input, select, textarea) {
-  font-size: 1rem;
-  line-height: 1.5;
-  background: var(--bg);
-}
-
-.contact-form :is(input, select, textarea):focus-visible {
-  border-color: var(--accent);
-  outline-offset: 2px;
+  color: var(--text);
 }
 
 .contact-form :is(input, textarea)[aria-invalid='true'] {
-  border-color: var(--problem);
+  border-color: var(--danger);
 }
 
 @media (hover: hover) {
   .contact-form :is(input, select, textarea):not([aria-invalid='true'], :focus):hover {
-    border-color: var(--muted);
+    border-color: var(--ink);
   }
 }
 
@@ -1547,26 +1582,20 @@ h1.section-heading__title {
 .contact-field__select select {
   -webkit-appearance: none;
   appearance: none;
-  padding-right: 2.75rem;
+  padding-right: 44px;
   text-overflow: ellipsis;
   cursor: pointer;
 }
 
-.contact-field__select option {
-  background: var(--surface);
-  color: var(--ink);
-}
-
-/* Same chevron as the FAQ rows. */
 .contact-field__select::after {
   content: '';
   position: absolute;
-  right: 1.125rem;
+  right: 18px;
   top: 50%;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-right: 1.5px solid var(--muted);
-  border-bottom: 1.5px solid var(--muted);
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid var(--text);
+  border-bottom: 1.5px solid var(--text);
   transform: translateY(-70%) rotate(45deg);
   pointer-events: none;
 }
@@ -1574,28 +1603,26 @@ h1.section-heading__title {
 .contact-field__error {
   display: flex;
   align-items: flex-start;
-  gap: 0.375rem;
-  font-size: 0.875rem;
+  gap: 6px;
+  margin: 0;
+  font-size: 14px;
   line-height: 1.4;
-  color: var(--problem-ink);
+  color: var(--danger);
 }
 
 .contact-field__error svg {
   flex: none;
-  margin-top: 0.0625rem;
-  color: var(--problem);
+  margin-top: 1px;
 }
 
 .contact-form__actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-  padding-top: 0.25rem;
+  justify-content: center;
+  padding-top: 6px;
 }
 
 .contact-form__submit {
-  min-width: 11.5rem;
+  min-width: 200px;
 }
 
 .contact-form__submit[aria-disabled='true'] {
@@ -1622,15 +1649,9 @@ h1.section-heading__title {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .contact-form__spinner {
-    animation: none;
-  }
-}
-
 /* The live region stays in place; only what it holds takes room. */
 .contact-form__status > * {
-  margin-top: 1.25rem;
+  margin: 20px 0 0;
 }
 
 .contact-form__status:focus {
@@ -1640,24 +1661,21 @@ h1.section-heading__title {
 .contact-form__alert {
   display: flex;
   align-items: flex-start;
-  gap: 0.625rem;
-  padding: 0.75rem 0.875rem;
-  border: 1px solid rgb(var(--problem-rgb) / 0.5);
-  border-color: color-mix(in srgb, var(--problem) 50%, transparent);
-  border-radius: var(--radius);
-  background: var(--problem-soft);
-  font-size: 0.9375rem;
+  gap: 10px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--danger);
+  background: var(--page);
+  font-size: 15px;
   line-height: 1.45;
-  color: var(--problem-ink);
+  color: var(--danger);
 }
 
 .contact-form__alert svg {
   flex: none;
-  margin-top: 0.0625rem;
-  color: var(--problem);
+  margin-top: 1px;
 }
 
-/* Received: the square node of the process steps, lit green. */
+/* Received: a green mark and the confirmation, on the light page. */
 .contact-form[data-status='sent'] .contact-form__status > * {
   margin-top: 0;
 }
@@ -1665,104 +1683,102 @@ h1.section-heading__title {
 .contact-form__done {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 1rem;
-  row-gap: 0.25rem;
+  column-gap: 16px;
+  row-gap: 4px;
   align-items: center;
+  padding: 20px;
+  border-left: 3px solid var(--success);
+  background: var(--page);
 }
 
 .contact-form__done-icon {
   grid-row: span 2;
-  align-self: start;
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid var(--solved);
-  border-radius: var(--radius);
-  background: var(--solved-soft);
-  color: var(--solved-ink);
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--success);
+  border-radius: 50%;
+  color: var(--success);
 }
 
 .contact-form__done-title {
-  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  font-weight: 650;
-  font-stretch: 110%;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
   line-height: 1.25;
-  letter-spacing: -0.01em;
   color: var(--ink);
 }
 
 .contact-form__done-text {
-  color: var(--muted);
+  color: var(--text);
 }
 
-.contact__aside {
-  display: grid;
-  gap: 2rem;
-  align-content: start;
-}
-
-.contact__block {
-  display: grid;
-  gap: 0.625rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
-}
-
-/* The section's close: who reads the inquiry, said once and large, after
-   the form (the hero carries the short version). */
+/* Who reads the inquiry, said once, centered, under the form. */
 .contact__close {
-  max-width: 30ch;
-  margin-top: clamp(3rem, 6vw, 4.5rem);
-  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
-  font-weight: 650;
-  font-stretch: 112%;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  max-width: 34ch;
+  margin: 32px auto 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
   text-wrap: balance;
   color: var(--ink);
 }
 
-.contact__social {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.75rem;
-  padding: 0;
-  list-style: none;
+/* --- Page band --- */
+/* The dark band that opens a page of its own. The header overlays the
+   page, so the content clears it with padding-top. */
+
+.page-band {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--header-h) + 72px) 0 72px;
+  background-color: var(--navy-deep);
+  background-image: radial-gradient(760px 420px at 92% 0%, rgb(var(--accent-rgb) / 0.18), transparent 70%);
+  text-align: center;
 }
 
-/* WhatsApp and the profiles: text links that open a new tab. Start
-   aligned, so a link alone in its block does not stretch its hit area
-   across the column. */
-.contact__link {
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  min-height: 2.75rem;
-  font-weight: 550;
-  color: var(--ink);
-  text-decoration-line: underline;
-  text-decoration-color: var(--line-strong);
-  transition:
-    color var(--dur-fast) var(--ease-out),
-    text-decoration-color var(--dur-fast) var(--ease-out);
-}
-
-.contact__link svg {
-  color: var(--muted);
-  transition: color var(--dur-fast) var(--ease-out);
-}
-
-@media (hover: hover) {
-  .contact__link:hover {
-    color: var(--accent-ink);
-    text-decoration-color: var(--accent);
+@media (min-width: 768px) {
+  .page-band {
+    display: grid;
+    align-items: center;
+    min-height: 360px;
   }
+}
 
-  .contact__link:hover svg {
-    color: var(--accent);
-  }
+.page-band__photo {
+  object-fit: cover;
+}
+
+.page-band:has(.page-band__photo)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(var(--navy-deep-rgb) / 0.78), rgb(var(--navy-deep-rgb) / 0.62));
+}
+
+.page-band__content {
+  position: relative;
+  z-index: 1;
+}
+
+.page-band__title {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--on-dark);
+}
+
+.page-band__intro {
+  max-width: 40rem;
+  margin: 18px auto 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--on-dark-muted);
 }
 
 /* --- Device frames --- */

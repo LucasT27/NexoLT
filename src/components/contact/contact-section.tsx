@@ -1,70 +1,76 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Briefcase, Camera, MessageCircle } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { Reveal } from '@/components/site/reveal';
 import { SectionHeading } from '@/components/site/section-heading';
 import { onePersonClose, socialLinks, whatsappHref, whatsappNumber } from '@/content/site';
 import { ContactForm } from './contact-form';
 
 type ContactSectionProps = {
-  /** 1 on /contacto, where the section is the page; 2 inside the home. */
-  titleLevel?: 1 | 2;
-  /** wa.me link; null hides the block. Defaults to the owner's number, empty until provided. */
+  /** Id of the page's own h1 (on /contacto). Without it the section titles itself with an h2. */
+  headingId?: string;
+  /** wa.me link; null hides the channel. Defaults to the owner's number, empty until provided. */
   whatsapp?: string | null;
 };
 
-/** Said after every link that opens a new tab. */
-function NewTabNote() {
+const socialIcons = { LinkedIn: Briefcase, Instagram: Camera } as const;
+
+type ChannelProps = { icon: ReactNode; title: string; href: string; children: ReactNode };
+
+/** One way in: icon, name and a link that opens a new tab. */
+function Channel({ icon, title, href, children }: ChannelProps) {
   return (
-    <>
-      {' '}
-      <span className="visually-hidden">(se abre en una pestaña nueva)</span>
-      <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
-    </>
+    <li className="contact__channel">
+      <span className="contact__channel-icon" aria-hidden="true">
+        {icon}
+      </span>
+      <p className="contact__channel-title">{title}</p>
+      <a className="contact__link" href={href} target="_blank" rel="noopener noreferrer">
+        {children}
+        <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
+      </a>
+    </li>
   );
 }
 
 /**
- * The home's contact section and the /contacto page: the form, WhatsApp
- * (only with a number) and the social profiles as the other ways in, and,
- * to close, who reads the inquiry.
+ * The home's contact section and the /contacto page: the real channels
+ * (WhatsApp only with a number), the form and, to close, who reads the
+ * inquiry.
  */
-export function ContactSection({ titleLevel = 2, whatsapp = whatsappHref(whatsappNumber) }: ContactSectionProps) {
+export function ContactSection({ headingId, whatsapp = whatsappHref(whatsappNumber) }: ContactSectionProps) {
+  const labelId = headingId ?? 'contacto-title';
   return (
-    <section id="contacto" className="contact" aria-labelledby="contacto-title">
+    <section id="contacto" className="contact section section--alt" aria-labelledby={labelId}>
       <div className="shell">
-        <SectionHeading
-          id="contacto-title"
-          level={titleLevel}
-          title="Contá qué se traba en tu negocio"
-          intro="Alcanza con contar cómo trabajás hoy: no hace falta tener todo definido. La respuesta llega a tu email."
-        />
-        <div className="contact__layout">
+        {headingId ? null : (
+          <SectionHeading
+            id={labelId}
+            title="Contá qué se traba en tu negocio"
+            intro="Alcanza con contar cómo trabajás hoy: no hace falta tener todo definido. La respuesta llega a tu email."
+          />
+        )}
+        <ul className="contact__channels">
+          {whatsapp ? (
+            <Channel icon={<MessageCircle size={28} strokeWidth={1.5} />} title="WhatsApp" href={whatsapp}>
+              Escribir por WhatsApp
+              {' '}
+              <span className="visually-hidden">(se abre en una pestaña nueva)</span>
+            </Channel>
+          ) : null}
+          {socialLinks.map(([label, href]) => {
+            const Icon = socialIcons[label];
+            return (
+              <Channel key={href} icon={<Icon size={28} strokeWidth={1.5} />} title={label} href={href}>
+                Ver perfil
+                {' '}
+                <span className="visually-hidden">de {label} (se abre en una pestaña nueva)</span>
+              </Channel>
+            );
+          })}
+        </ul>
+        <Reveal>
           <ContactForm />
-          <div className="contact__aside">
-            {whatsapp ? (
-              <div className="contact__block">
-                <p className="group-label">WhatsApp</p>
-                <a className="contact__link" href={whatsapp} target="_blank" rel="noopener noreferrer">
-                  Escribir por WhatsApp
-                  <NewTabNote />
-                </a>
-              </div>
-            ) : null}
-            <div className="contact__block">
-              <p className="group-label" id="contacto-redes">
-                Redes
-              </p>
-              <ul className="contact__social" aria-labelledby="contacto-redes">
-                {socialLinks.map(([label, href]) => (
-                  <li key={href}>
-                    <a className="contact__link" href={href} target="_blank" rel="noopener noreferrer">
-                      {label}
-                      <NewTabNote />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
+        </Reveal>
         <p className="contact__close">{onePersonClose}</p>
       </div>
     </section>

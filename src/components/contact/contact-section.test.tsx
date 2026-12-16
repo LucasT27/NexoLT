@@ -21,46 +21,44 @@ describe('ContactSection', () => {
     expect(within(section).getByRole('button', { name: 'Enviar consulta' })).toBeInTheDocument();
   });
 
-  it('can carry the page title as an h1 on /contacto', () => {
-    renderSection({ titleLevel: 1 });
-    expect(screen.getByRole('heading', { level: 1, name: 'Contá qué se traba en tu negocio' })).toBeInTheDocument();
+  it('titles itself unless the page already does', () => {
+    const { container, unmount } = renderSection();
+    expect(screen.getByRole('heading', { level: 2 })).toHaveAttribute('id', 'contacto-title');
+    expect(container.querySelector('#contacto')).toHaveAttribute('aria-labelledby', 'contacto-title');
+    unmount();
+
+    const second = renderSection({ headingId: 'x' });
+    expect(screen.queryByRole('heading')).toBeNull();
+    expect(second.container.querySelector('#contacto')).toHaveAttribute('aria-labelledby', 'x');
   });
 
-  it('closes with who reads the inquiry, after the form and the profiles', () => {
+  it('closes with who reads the inquiry, after the form', () => {
     renderSection();
     const close = screen.getByText(onePersonClose);
     const submit = screen.getByRole('button', { name: 'Enviar consulta' });
     expect(submit.compareDocumentPosition(close) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    const profiles = screen.getByRole('list', { name: 'Redes' });
-    expect(profiles.compareDocumentPosition(close) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    // It no longer sits as a side note under a label.
-    expect(screen.queryByText('Respuesta')).not.toBeInTheDocument();
   });
 
-  it('links the social profiles in a new tab, saying so', () => {
-    renderSection();
+  it('lists the real channels as cards: WhatsApp only with a number, then LinkedIn and Instagram', () => {
+    const { unmount } = renderSection({ whatsapp: null });
+    expect(screen.queryByText('Escribir por WhatsApp')).toBeNull();
+    expect(screen.queryByText('WhatsApp')).toBeNull();
+    expect(within(screen.getByRole('list')).getAllByRole('listitem')).toHaveLength(socialLinks.length);
     for (const [label, href] of socialLinks) {
-      const link = screen.getByRole('link', { name: `${label} (se abre en una pestaña nueva)` });
+      const link = screen.getByRole('link', { name: `Ver perfil de ${label} (se abre en una pestaña nueva)` });
       expect(link).toHaveAttribute('href', href);
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     }
-  });
-
-  it('offers WhatsApp only with a number', () => {
-    const { unmount } = renderSection({ whatsapp: null });
-    expect(screen.queryByText('Escribir por WhatsApp')).toBeNull();
-    expect(screen.queryByText('WhatsApp')).toBeNull();
     unmount();
 
-    renderSection({ whatsapp: 'https://wa.me/5491112345678' });
+    renderSection({ whatsapp: 'https://wa.me/5491100000000' });
     const link = screen.getByRole('link', { name: 'Escribir por WhatsApp (se abre en una pestaña nueva)' });
-    expect(link).toHaveAttribute('href', 'https://wa.me/5491112345678');
+    expect(link).toHaveAttribute('href', 'https://wa.me/5491100000000');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
-    // In the aside with the profiles, before the close.
-    const close = screen.getByText(onePersonClose);
-    expect(link.compareDocumentPosition(close) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByText('WhatsApp')).toBeInTheDocument();
+    expect(within(screen.getByRole('list')).getAllByRole('listitem')).toHaveLength(socialLinks.length + 1);
   });
 
   it('shows no WhatsApp at launch, while the number is empty', () => {

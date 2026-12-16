@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ContactSection } from '@/components/contact/contact-section';
+import { PageBand } from '@/components/site/page-band';
 import { openGraphBase } from '@/lib/metadata';
 
 const title = 'Contacto · SDT';
@@ -14,7 +15,17 @@ export const metadata: Metadata = {
   openGraph: { ...openGraphBase, title, description, url: '/contacto' }
 };
 
-/** The contact section as a page of its own; ?problema= prefills it here too. */
+/** The contact section as a page of its own, under a band; ?problema= prefills it here too. */
 export default function ContactoPage() {
-  return <ContactSection titleLevel={1} />;
+  return (
+    <>
+      <PageBand
+        headingId="contacto-page-title"
+        kicker="contacto"
+        title="Contacto"
+        intro="Contá qué se traba en tu negocio. La respuesta llega a tu email."
+      />
+      <ContactSection headingId="contacto-page-title" />
+    </>
+  );
 }
