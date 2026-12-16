@@ -23,9 +23,9 @@ describe('globals.css', () => {
     expect(rule![0]).not.toMatch(/outline:\s*none/);
   });
 
-  it('stops the two title cursors blinking (WCAG 2.2.2) and leaves them visible', () => {
-    const cursors = [...css.matchAll(/(\.hero__kicker::after|\.clients__title::after)\s*\{[^}]*\}/g)];
-    expect(cursors).toHaveLength(2);
+  it('stops the title cursor blinking (WCAG 2.2.2) and leaves it visible', () => {
+    const cursors = [...css.matchAll(/\.hero__kicker::after\s*\{[^}]*\}/g)];
+    expect(cursors).toHaveLength(1);
     for (const [rule] of cursors) {
       expect(rule).toMatch(/animation:\s*hero-cursor\s+1s\s+steps\(1\)\s+\d+\s*;/);
       expect(rule).not.toMatch(/infinite/);

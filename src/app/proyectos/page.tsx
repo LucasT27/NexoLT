@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ContactSection } from '@/components/contact/contact-section';
 import { PROJECTS_INTRO, ProjectsPage } from '@/components/portfolio/projects-page';
+import { publishedClients } from '@/content/clients';
 import { publishedProjects } from '@/content/projects';
 import { openGraphBase } from '@/lib/metadata';
 
@@ -22,7 +23,7 @@ export default function ProyectosPage() {
 
   return (
     <>
-      <ProjectsPage projects={projects} />
+      <ProjectsPage projects={projects} clients={publishedClients()} />
       <ContactSection />
     </>
   );
