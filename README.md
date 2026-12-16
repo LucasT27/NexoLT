@@ -23,7 +23,7 @@ Cada tarea cerrada deja un reporte numerado en `docs/`.
 | Framework | Next.js 15 (App Router) + React 19 |
 | Lenguaje | TypeScript 5 |
 | Estilos | Tailwind CSS 3 (sin preflight) + `src/app/globals.css` con los tokens y estilos del sitio |
-| Animación | framer-motion 12 (respeta `prefers-reduced-motion`) |
+| Animación | Solo CSS y un poco de JavaScript propio (respeta `prefers-reduced-motion`) |
 | Íconos | lucide-react |
 | Tipografías | `next/font/google`: Montserrat para títulos, Open Sans para texto y JetBrains Mono para las líneas técnicas chicas |
 | Imagen social | `next/og` (`src/app/opengraph-image.tsx` y la de cada solución, generadas en el build; baja Montserrat de Google Fonts y, si no hay red, usa la fuente por defecto) |
@@ -33,7 +33,7 @@ Cada tarea cerrada deja un reporte numerado en `docs/`.
 
 No hay base de datos, API propia, analítica ni cookies.
 
-El sitio no usa ninguna librería 3D ni de animación: el hero es un carrusel de dos fotos.
+El sitio no usa ninguna librería 3D ni de animación: el movimiento es CSS y código propio, y el hero es un carrusel de dos fotos.
 
 ## Rutas
 
@@ -71,7 +71,7 @@ Las rutas del sitio anterior redirigen de forma permanente (308, en `next.config
 ├── vitest.config.ts           # Tests (jsdom, alias @/)
 ├── src/
 │   ├── app/
-│   │   ├── layout.tsx         # Fuentes, metadata SEO/OG, header, footer y estado compartido
+│   │   ├── layout.tsx         # Fuentes, metadata SEO/OG, header, footer, botones flotantes y estado compartido
 │   │   ├── page.tsx           # Home: las secciones en orden (portafolio y logos solo con datos publicados)
 │   │   ├── contacto/          # Página de contacto (con su propia imagen social, la misma tarjeta)
 │   │   ├── soluciones/[slug]/ # Página de cada solución y su imagen social
@@ -79,7 +79,7 @@ Las rutas del sitio anterior redirigen de forma permanente (308, en `next.config
 │   │   ├── icon.svg           # Favicon: la D del logo sobre azul marino
 │   │   └── globals.css        # Tokens (colores del logo, con significado fijo) y estilos de cada sección
 │   ├── content/               # Textos del sitio, tipados
-│   │   ├── problems.ts        # Catálogo de problemas: frase, caos, resultados, módulos, eventos
+│   │   ├── problems.ts        # Catálogo de problemas: id, frase, solución y módulos
 │   │   ├── modules.ts         # Módulos que las páginas de solución usan como ejemplos de "qué se construye"
 │   │   ├── solutions.ts       # Las cuatro soluciones: textos, problemas que cubren y contacto
 │   │   ├── projects.ts        # Proyectos del portafolio (sale vacío; `published` con el OK del cliente)
@@ -93,16 +93,16 @@ Las rutas del sitio anterior redirigen de forma permanente (308, en `next.config
 │   │   ├── palette.ts         # Copia de los colores para la imagen social y el color del navegador (test: igual a globals.css)
 │   │   └── metadata.ts        # Campos Open Graph compartidos
 │   └── components/
-│       ├── site/              # Header, footer, logo, encabezado de sección
+│       ├── site/              # Header, footer, logo, botones flotantes, banda de página, encabezado de sección, kicker y reveal
 │       ├── about/             # Presentación: texto y puntos
 │       ├── hero/              # Hero: carrusel de dos fotos con titular y botones
 │       ├── services/          # Servicios: las cuatro soluciones
 │       ├── portfolio/         # Proyectos: marcos de compu y celular, pantalla con recorrido, vitrina y sección
-│       ├── process/           # Proceso: los pasos del trabajo
+│       ├── process/           # Proceso: los pasos del trabajo (los muestra la sección de servicios)
 │       ├── clients/           # Logos de clientes publicados
 │       ├── solutions/         # Página de cada solución y su entrada al estado compartido
 │       ├── contact/           # Contacto: sección (con WhatsApp si hay número) y formulario
-│       └── modules/           # Íconos de módulos compartidos
+│       └── modules/           # Tarjeta e íconos de los módulos (los usan servicios y las páginas de solución)
 ├── public/brand/sdt-logo.svg  # Logo aprobado (vector); lo usan el header, el footer y la imagen social
 ├── public/assets/             # Restos del sitio anterior que Next sigue sirviendo (no los usa la home)
 ├── docs/                      # Diagnóstico, planes, specs y reportes por tarea

@@ -13,4 +13,11 @@ describe('dependencies', () => {
       expect(all).not.toHaveProperty(name);
     }
   });
+
+  it('ships no animation library (motion is CSS only)', () => {
+    const pkg = JSON.parse(readFileSync(join(process.cwd(), 'package.json'), 'utf8')) as {
+      dependencies?: Record<string, string>;
+    };
+    expect(pkg.dependencies).not.toHaveProperty('framer-motion');
+  });
 });

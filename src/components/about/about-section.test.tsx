@@ -15,5 +15,12 @@ describe('AboutSection', () => {
       'Conectado con lo que ya usás',
       'Entregado por etapas'
     ]);
+    // Spec: three points with a tick icon, decorative.
+    const icons = container.querySelectorAll('.about__point svg');
+    expect(icons).toHaveLength(3);
+    icons.forEach((icon) => {
+      expect(icon).toHaveAttribute('aria-hidden', 'true');
+      expect(icon).toHaveClass('lucide-check');
+    });
   });
 });

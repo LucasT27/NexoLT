@@ -42,9 +42,9 @@ export const faqs: readonly [string, string][] = [
 ];
 
 /**
- * The hero headline (owner copy), one sentence per line. On the page the
- * second sentence breaks again before `secondEnd`: "Tu negocio en / un solo
- * sistema.". The social card uses `heroHeadlineLines`.
+ * The hero headline (owner copy), one sentence per line. The page renders each
+ * sentence as one span; the second is `secondLead` + `secondEnd` and wraps only
+ * where the width forces it. The social card uses `heroHeadlineLines`.
  */
 export const heroHeadline = {
   first: 'Dejá las planillas.',

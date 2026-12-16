@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { usePathname } from 'next/navigation';
 import { navItems } from '@/content/site';
@@ -52,14 +52,15 @@ describe('SiteHeader', () => {
     }
   });
 
-  it('brands the home link with the SDT logo file, named SDT, and marks the header as the top', () => {
+  it('brands the home link with the SDT logo file, named SDT, and leaves the id "top" to the body', () => {
     const { container } = render(<SiteHeader />);
     const home = screen.getByRole('link', { name: 'SDT, inicio' });
     expect(home).toHaveAttribute('href', '#inicio');
     const logo = screen.getByRole('img', { name: 'SDT' });
     expect(home).toContainElement(logo);
     expect(logo).toHaveAttribute('src', '/brand/sdt-logo.svg');
-    expect(container.querySelector('header')).toHaveAttribute('id', 'top');
+    // #top lives on <body> (layout.tsx): scrolling a fixed header into view does nothing.
+    expect(container.querySelector('header')).not.toHaveAttribute('id');
   });
 
   it('has no call-to-action button in the header', () => {
@@ -149,6 +150,25 @@ describe('SiteHeader', () => {
 
     await user.click(button);
     await user.click(screen.getByRole('link', { name: 'Servicios' }));
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('closes the drawer when keyboard focus lands outside it, but not on the Menú button or inside the panel', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <SiteHeader />
+        <button type="button">Fuera</button>
+      </>
+    );
+    const button = screen.getByRole('button', { name: 'Menú' });
+    await user.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    act(() => screen.getByRole('link', { name: 'Servicios' }).focus());
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    act(() => button.focus());
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    act(() => screen.getByRole('button', { name: 'Fuera' }).focus());
     expect(button).toHaveAttribute('aria-expanded', 'false');
   });
 });

@@ -37,7 +37,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es-AR" className={`${montserrat.variable} ${openSans.variable} ${jetbrainsMono.variable}`}>
-      <body>
+      <body id="top">
         <a className="skip-link" href="#contenido">
           Saltar al contenido
         </a>

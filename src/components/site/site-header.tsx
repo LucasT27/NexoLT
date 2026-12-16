@@ -47,6 +47,7 @@ export function SiteHeader({ showProjects = publishedProjects().length > 0 }: { 
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const submenuButtonRef = useRef<HTMLButtonElement>(null);
   const dropdownRef = useRef<HTMLLIElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   // The section anchors live on the home; elsewhere they lead back to it.
   // Pages with their own contact section keep the contact link on the page.
@@ -87,6 +88,21 @@ export function SiteHeader({ showProjects = publishedProjects().length > 0 }: { 
     };
   }, [open, submenuOpen]);
 
+  // Keyboard focus must not slip behind the opaque drawer: once it lands on
+  // something outside the drawer (and not on the Menú button), close it.
+  useEffect(() => {
+    if (!open) return;
+    function onFocusIn(event: FocusEvent) {
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (panelRef.current?.contains(target) || menuButtonRef.current?.contains(target)) return;
+      setOpen(false);
+      setSubmenuOpen(false);
+    }
+    document.addEventListener('focusin', onFocusIn);
+    return () => document.removeEventListener('focusin', onFocusIn);
+  }, [open]);
+
   const close = () => {
     setOpen(false);
     setSubmenuOpen(false);
@@ -94,7 +110,7 @@ export function SiteHeader({ showProjects = publishedProjects().length > 0 }: { 
 
   return (
     <>
-      <header id="top" className="site-header on-dark" data-solid={solid}>
+      <header className="site-header on-dark" data-solid={solid}>
         <div className="site-header__inner shell">
           <HeaderLink className="site-header__brand" href={toSection('#inicio')} aria-label="SDT, inicio">
             <Logo />
@@ -113,7 +129,7 @@ export function SiteHeader({ showProjects = publishedProjects().length > 0 }: { 
             {open ? <X size={22} strokeWidth={1.75} aria-hidden="true" /> : <Menu size={22} strokeWidth={1.75} aria-hidden="true" />}
           </button>
 
-          <div id={PANEL_ID} className="site-header__panel" data-open={open}>
+          <div ref={panelRef} id={PANEL_ID} className="site-header__panel" data-open={open}>
             <nav aria-label="Principal">
               <ul className="site-nav__list">
                 {navItems(showProjects).map((item) =>

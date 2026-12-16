@@ -308,7 +308,7 @@ Todos armados con contenido existente y sin promesas nuevas.
 
 ### Cómo agregar clientes y el número de WhatsApp
 
-- **Clientes:** agregar un registro a `clients` en `src/content/clients.ts` con `name`, `logo` (`src`, `width` y `height`) y `published`. Los logos van en `public/clients/`. Se muestran atenuados y en escala de grises sobre el azul marino, así que hacen falta versiones claras o con fondo transparente para que se lean. `published: true` solo con el OK del cliente. Sin clientes publicados no hay sección ni ancla `#clientes`.
+- **Clientes:** agregar un registro a `clients` en `src/content/clients.ts` con `name`, `logo` (`src`, `width` y `height`) y `published`. Los logos van en `public/clients/`. La banda pinta cada logo como silueta blanca sobre el azul marino (`filter: brightness(0) invert(1)`), así que cada logo necesita fondo transparente (SVG, o PNG con transparencia). Un fondo opaco se vuelve un recuadro blanco. `published: true` solo con el OK del cliente. Sin clientes publicados no hay sección ni ancla `#clientes`.
 - **WhatsApp:** completar `whatsappNumber` en `src/content/site.ts` (con código de país, por ejemplo solo dígitos; `whatsappHref` descarta todo lo que no es dígito y necesita al menos 8). Con número aparece el bloque "WhatsApp" en el contacto de la home, de `/contacto` y de las cuatro páginas de solución (todas renderizan `ContactSection` con el número por defecto); sin número no aparece nada.
 
 ### Pendientes de esta tarea
@@ -344,7 +344,7 @@ Spec: [2026-12-15-sitio-sdt-aspecto-osole-design.md](superpowers/specs/2026-12-1
 
 ### Logos de clientes
 
-La banda de clientes pinta cada logo sobre blanco, así que los logos tienen que venir con fondo transparente (o con un fondo que se vea bien sobre blanco). Un logo con fondo propio se ve como un recuadro.
+La banda de clientes pinta cada logo como silueta blanca sobre el azul marino. Por eso los logos tienen que venir con fondo transparente (SVG, o PNG con transparencia): un logo con fondo opaco se ve como un recuadro blanco.
 
 ### Cómo cambiar una foto
 
@@ -365,6 +365,6 @@ Las seis fotos están bajo la Unsplash License: uso comercial libre y sin atribu
 
 ### Pendientes
 
-- Revisar los textos nuevos de arriba.
+- Revisar los textos nuevos de arriba y la descripción de la página (la meta de `src/app/layout.tsx`: "Sistemas de gestión, integraciones, webs y automatizaciones a medida para pymes y emprendimientos de Argentina. Contá tu problema y la respuesta llega a tu email.").
 - Las fotos son de archivo: reemplazarlas por fotos propias cuando existan.
-- Recorrido en el navegador (390, 768 y 1440 px) de `/`, `/soluciones/integraciones`, `/contacto` y una ruta inexistente.
+- Hecho el 2026-12-16: recorrido en el navegador a 320, 390, 768 y 1440 px de `/`, `/soluciones/integraciones`, `/contacto` y una ruta inexistente. Encontró y se corrigió: el 404 claro, el título de la banda a 320 px, el espacio libre del pie, el contraste de la banda con foto y el botón "Volver arriba" (no hacía nada).

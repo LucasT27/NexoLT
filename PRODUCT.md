@@ -50,10 +50,10 @@ El sitio existe para conseguir clientes para soluciones IT a medida: sistemas de
 
 - Nombre: SDT (decisión del dueño, 2026-12-15; antes NexoLT). Se escribe solo la sigla: qué significa no aparece en ningún lado (textos, metadatos, textos alternativos, comentarios ni imagen social). Slogan existente: "Si tiene solución, no es un problema."
 - Logo: `public/brand/sdt-logo.svg`, vector aprobado por el dueño (2026-12-15) y usado tal cual: letras blancas `#FFFFFF`, el chevron de la D en cian `#2BC6E9` sobre su cara azul petróleo `#0878A0`, fondo transparente pensado para el azul marino `#23335D`. El favicon (`src/app/icon.svg`) es la D del logo sobre un cuadrado azul marino. Los PNG de la raíz (`LOGO_PAGINA.png`, `LOGO_INSTAGRAM.png`, en verde `#007d5b`) son de la marca anterior; Instagram y mails pueden actualizarse después.
-- Paleta (2026-12-15): la del logo. Fondo azul marino `#23335D`, cian del logo para el sistema, azul petróleo como su cara en sombra; rojo y verde ajustados al azul marino. Tokens y contrastes en `src/app/globals.css`, `src/lib/palette.ts` y `docs/26-decisiones-y-pendientes-home.md`.
+- Paleta (2026-12-15): la del logo. Páginas claras con el azul marino `#23335D` y el cian del logo como acentos y en las bandas oscuras; el azul petróleo es la forma legible del cian sobre fondo claro. Tokens y contrastes en `src/app/globals.css`, `src/lib/palette.ts` y `docs/26-decisiones-y-pendientes-home.md`.
 - Perfiles: Instagram `@nexolt.ar` y LinkedIn (`nexo-lt-8b2152410`), todavía con el nombre anterior. El sitio los muestra solo como "Instagram" y "LinkedIn"; si cambian de usuario, actualizar los links en `src/content/site.ts`.
-- Dirección visual elegida por el dueño (2026-12-14): base "cibernética profesional", dirección "Centro de control".
-- Cambio de dirección (2026-12-15): el dueño pasó al aspecto de osole en los colores de SDT: página clara con bandas oscuras. Reemplaza al "Centro de control" azul marino; ver `docs/26-decisiones-y-pendientes-home.md`.
+- Dirección visual vigente (2026-12-15): páginas claras con la composición de osole.com.ar (ritmo, bandas, carrusel de fotos), con el azul marino y el cian de SDT como acentos y en las bandas oscuras. Antes (2026-12-14) fue "cibernética profesional" / "Centro de control".
+- Cambio de dirección (2026-12-15): el dueño pasó al aspecto de osole en los colores de SDT: página clara con bandas oscuras. Reemplazó al "Centro de control" de fondo azul marino; ver `docs/26-decisiones-y-pendientes-home.md`.
 - Requisito explícito: el diseño no tiene que parecer genérico ni hecho con IA.
 
 ## Evidence on Hand
