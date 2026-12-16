@@ -823,21 +823,21 @@ p {
 .hero {
   position: relative;
   overflow: hidden;
-  min-height: 560px;
-  min-height: max(560px, 100vh);
-  min-height: max(560px, 100svh);
   background: var(--navy-deep);
 }
 
+/* All slides share one grid cell, so the hero is as tall as the tallest. */
 .hero__slides {
-  position: absolute;
-  inset: 0;
+  display: grid;
 }
 
 .hero__slide {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
+  position: relative;
   display: grid;
+  min-height: 560px;
+  min-height: max(560px, 100vh);
+  min-height: max(560px, 100svh);
   place-items: center;
   padding: var(--header-h) var(--gutter) 96px;
   background: var(--navy-deep);
@@ -940,6 +940,9 @@ p {
   position: relative;
   width: 44px;
   height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .hero__dot::before {
@@ -962,8 +965,10 @@ p {
   place-items: center;
   width: 32px;
   height: 32px;
+  padding: 0;
   border: 1px solid var(--on-dark);
   border-radius: 50%;
+  background: transparent;
   color: var(--on-dark);
 }
 
