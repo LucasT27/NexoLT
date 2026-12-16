@@ -11,8 +11,9 @@ Fecha: 16 de diciembre de 2026.
 
 ## Antes de publicar
 
-1. Completar los datos del responsable en `src/content/legal.ts` (lo exige la Ley 25.326; ver docs/27).
-2. Unir el PR #1 a `main`, que es la rama que publica Netlify.
+1. Unir el PR #1 a `main`, que es la rama que publica Netlify.
+
+La página de privacidad nombra solo a SDT, por decisión del dueño (ver docs/27).
 
 ## Pasos
 

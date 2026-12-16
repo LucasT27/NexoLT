@@ -1,9 +1,10 @@
 /**
- * Who answers for the contact form's data. Ley 25.326 art. 6 asks for the
- * controller's identity and address before collecting data, so these must be
- * filled before the site goes live: the owner's name or company name, CUIT,
- * a postal (or fiscal) address and an email for privacy requests. Empty
- * values are left out of the privacy page.
+ * Who answers for the contact form's data. Empty values are left out of the
+ * privacy page, which then names only SDT and sends privacy requests to the
+ * contact form. On 2026-12-16 the owner chose to keep it that way. Ley 25.326
+ * art. 6 asks for the controller's identity and address, so filling the name
+ * or company name, CUIT, postal address and an email makes the notice fully
+ * compliant (see docs/27).
  */
 export const dataController: { name: string; taxId: string; address: string; email: string } = {
   name: '',

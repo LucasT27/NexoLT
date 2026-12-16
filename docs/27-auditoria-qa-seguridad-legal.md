@@ -11,7 +11,7 @@ No es asesoramiento legal: la parte legal sale de leer las normas vigentes y con
 | Front | Funciona en todas las páginas, en compu y celular | Nada bloqueante |
 | Back (formulario) | Valida, maneja errores y no expone datos | Contrato con Formspree (ver legal) |
 | Seguridad | Se agregaron CSP y HSTS; sin secretos ni vulnerabilidades en producción | Configurar ESLint (opcional) |
-| Legal | Aviso de privacidad, consentimiento y leyenda de la AAIP agregados; permisos de los clientes conseguidos | Datos del responsable, fotos con personas |
+| Legal | Aviso de privacidad, consentimiento y leyenda de la AAIP agregados; permisos de los clientes conseguidos | Fotos con personas; datos del responsable si se quiere cumplir del todo |
 | Publicación | Listo para Netlify con dominio propio; `robots.txt` y `sitemap.xml` agregados | Comprar el dominio y crear el sitio (docs/28) |
 
 ## 1. Front
@@ -60,7 +60,7 @@ El sitio no tiene servidor propio ni base de datos: el formulario envía directo
 
 ### Falta, y lo tiene que decidir o hacer el dueño
 
-1. **Datos del responsable (obligatorio).** La ley pide identidad y domicilio de quien guarda los datos. Con solo "SDT" no alcanza. Hay que completar `src/content/legal.ts` con nombre o razón social, CUIT, domicilio (puede ser el fiscal) y un email para temas de privacidad. Esto choca con mantener el anonimato: el nombre aparece en la página de privacidad, no en el resto del sitio.
+1. **Datos del responsable: decidido, solo SDT.** La ley pide identidad y domicilio de quien guarda los datos, y con solo "SDT" no se cumple del todo. El 16/12/2026 el dueño eligió dejar solo SDT, sabiendo que es un riesgo bajo: como referencia, osole.com.ar no tiene política de privacidad, ni consentimiento, ni la leyenda de la AAIP. Si más adelante se quiere cumplir del todo, alcanza con completar nombre o razón social, CUIT, domicilio y email en `src/content/legal.ts`.
 2. **Plazo de guarda.** La política dice "hasta dos años después del último contacto". Es una propuesta; cambiarla si se prefiere otro plazo.
 3. **Contrato con Formspree (transferencia a EE. UU.).** Estados Unidos no está en la lista de países adecuados de la AAIP. Además del consentimiento, lo prolijo es tener un acuerdo de tratamiento de datos con cláusulas modelo (Disp. 60/2016 Anexo II, Res. AAIP 198/2023 o Res. AAIP 188/2026). Pedirle a Formspree su acuerdo de procesamiento de datos (DPA). Si no lo ofrece, la alternativa es enviar el email con una función propia en Netlify.
 4. **Fotos con personas reconocibles (Código Civil y Comercial art. 53).** La licencia de Unsplash no cubre el uso de la imagen de las personas que aparecen. Tres fotos tienen caras:
