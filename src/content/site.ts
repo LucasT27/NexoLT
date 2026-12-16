@@ -70,14 +70,14 @@ export const heroSlides = [
     lines: heroHeadlineLines,
     intro: 'Se arma según cómo trabajás y se conecta con lo que ya usás.',
     photo: '/photos/hero-escritorio.jpg',
-    actions: [{ label: 'Contanos', href: '#contacto' }, { label: 'Ver soluciones', href: '#servicios' }]
+    actions: [{ label: 'Pedí información', href: '#contacto' }, { label: 'Ver soluciones', href: '#servicios' }]
   },
   {
     kicker: 'integraciones',
     lines: ['Tus herramientas,', 'trabajando juntas.'],
     intro: 'Los mismos datos en todas tus herramientas, sin cargar nada dos veces.',
     photo: '/photos/hero-taller.jpg',
-    actions: [{ label: 'Contanos', href: '#contacto' }, { label: 'Ver integraciones', href: '/soluciones/integraciones' }]
+    actions: [{ label: 'Pedí información', href: '#contacto' }, { label: 'Ver integraciones', href: '/soluciones/integraciones' }]
   }
 ] as const satisfies readonly HeroSlide[];
 
