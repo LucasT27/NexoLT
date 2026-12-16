@@ -931,6 +931,12 @@ p {
   margin-bottom: 1rem;
 }
 
+/* Keeps a space typed at the end ("webs y ") from collapsing, so the
+   cursor doesn't jump back. */
+.hero__typed {
+  white-space: pre;
+}
+
 .hero__kicker::after {
   content: '';
   display: inline-block;
@@ -1541,19 +1547,22 @@ p {
   background: var(--navy-deep);
 }
 
-/* Above the art and the beam. */
+/* Above the art and the beam. The bottom padding keeps a band free for
+   the drawing, so the text never sits on top of it. */
 .step__content {
   position: relative;
   z-index: 1;
-  padding: 28px;
+  padding: 28px 28px 136px;
 }
 
+/* The drawing lives in that bottom band, at the right. */
 .step__art {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 75%;
-  height: auto;
+  right: 16px;
+  bottom: 14px;
+  width: auto;
+  max-width: calc(100% - 32px);
+  height: 108px;
   fill: none;
   stroke: var(--accent);
   stroke-width: 1.5;
@@ -1571,15 +1580,15 @@ p {
   stroke-dasharray: 4 4;
 }
 
-/* The beam is 280px, at the card's top left, and only ever moves with
-   transform. Rest: centred at about 70% x, 35% y of the card (cqw is the
-   card width; the y offset is a fixed estimate of the card height). */
+/* The beam is 360px, at the card's top left, and only ever moves with
+   transform. Rest: centred at about 65% x and 200px down, over the lower
+   text and the drawing (cqw is the card width). */
 .step__beam {
   position: absolute;
   top: 0;
   left: 0;
-  width: 280px;
-  height: 280px;
+  width: 360px;
+  height: 360px;
   border-radius: 50%;
   background: radial-gradient(
     circle,
@@ -1589,7 +1598,7 @@ p {
   );
   mix-blend-mode: screen;
   opacity: 1;
-  transform: translate(calc(70cqw - 140px), -50px);
+  transform: translate(calc(65cqw - 180px), 20px);
   pointer-events: none;
   will-change: transform;
 }
@@ -1601,7 +1610,7 @@ p {
 
 .step[data-armed='true']:not([data-lit='true']) .step__beam {
   opacity: 0;
-  transform: translate(calc(-20cqw - 140px), -168px);
+  transform: translate(calc(-20cqw - 180px), -220px);
 }
 
 /* Lighting: the beam slides to its rest spot, then the drawing appears.

@@ -5,9 +5,14 @@ import Image from 'next/image';
 import { Fragment, useEffect, useState } from 'react';
 import { Kicker } from '@/components/site/kicker';
 import { heroSlides } from '@/content/site';
+import { solutions } from '@/content/solutions';
 import { useMotionAllowed } from '@/lib/use-motion-allowed';
+import { TypedKicker } from './typed-kicker';
 
 const SLIDE_MS = 7000;
+
+/** The first slide's kicker types these, one after another. */
+const KICKER_WORDS = [heroSlides[0].kicker, ...solutions.map((solution) => solution.title.toLowerCase())];
 
 /**
  * Home hero: two photo slides that crossfade. The first title is the page's
@@ -57,7 +62,11 @@ export function HeroSection() {
             >
               <Image className="hero__photo" src={slide.photo} alt="" fill sizes="100vw" priority={index === 0} fetchPriority={index === 0 ? 'high' : undefined} />
               <div className="hero__content">
-                <Kicker className="hero__kicker">{slide.kicker}</Kicker>
+                {index === 0 ? (
+                  <TypedKicker words={KICKER_WORDS} running={isActive && motionAllowed && !paused} />
+                ) : (
+                  <Kicker className="hero__kicker">{slide.kicker}</Kicker>
+                )}
                 <Title id={index === 0 ? 'hero-title' : undefined} className="hero__title">
                   {slide.lines.map((line, lineIndex) => (
                     <Fragment key={line}>

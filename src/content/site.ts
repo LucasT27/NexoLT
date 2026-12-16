@@ -66,7 +66,7 @@ export type HeroSlide = {
 
 export const heroSlides = [
   {
-    kicker: 'sistemas a medida',
+    kicker: 'soluciones a medida',
     lines: heroHeadlineLines,
     intro: 'Se arma según cómo trabajás y se conecta con lo que ya usás.',
     photo: '/photos/hero-planillas.jpg',

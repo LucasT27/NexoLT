@@ -8,7 +8,7 @@ import { STEP_ART } from './step-art';
 const STEP_ICONS: readonly LucideIcon[] = [Search, PenTool, CodeXml, LifeBuoy];
 
 /** Beam diameter, in px: keep in step with `.step__beam` in globals.css. */
-const BEAM_SIZE = 280;
+const BEAM_SIZE = 360;
 
 function matches(query: string): boolean {
   return typeof window.matchMedia === 'function' && window.matchMedia(query).matches;
