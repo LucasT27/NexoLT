@@ -43,7 +43,7 @@ El código, los textos, las fotos y el logo de osole son de ellos. Se rehace con
    - **"Qué se puede armar"**: grilla de tarjetas chicas con el ícono de cada módulo en un cuadrado de cian claro, título y una línea.
    - **"Cómo se trabaja"**: los cuatro pasos actuales en tarjetas con el número grande y tenue, ícono y flechas entre tarjetas.
 5. **Proyectos**, sobre fondo claro con un tinte del acento, solo con algo publicado. Es el portafolio actual con el estilo claro: lista con contador a la izquierda, marcos a la derecha y debajo el nombre, el rubro, el link para visitar, la descripción y las etiquetas.
-6. **Empresas con sistemas de SDT**, sobre navy con un brillo cian, solo con logos publicados. Título a la izquierda, grilla de logos en celdas con borde y una celda final con "¿Tu empresa necesita un sistema propio?" y el botón "Contá qué necesitás".
+6. **Empresas que trabajan con sistemas de SDT**, sobre navy con un brillo cian, solo con logos publicados. Título a la izquierda, grilla de logos en celdas con borde y una celda final con "¿Tu negocio necesita su propio sistema?" y el botón "Contá tu caso". Los textos son propios: los de osole no se copian.
 7. **Contacto**, sobre fondo gris claro.
    - Título centrado.
    - Tarjetas de datos, solo las reales: WhatsApp cuando haya número, y redes.
