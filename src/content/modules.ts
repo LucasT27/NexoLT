@@ -25,7 +25,7 @@ export const modules: readonly SystemModule[] = [
   { id: 'stock', label: 'Stock', summary: 'Cada entrada y salida queda registrada, y el stock coincide con lo que hay.' },
   { id: 'ventas', label: 'Ventas', summary: 'Cada venta queda cargada con el cliente, los productos y el cobro.' },
   { id: 'caja', label: 'Caja', summary: 'Ingresos y egresos del día, con el cierre de caja hecho.' },
-  { id: 'clientes', label: 'Clientes', summary: 'Los datos y el historial de cada cliente, siempre a mano.' },
+  { id: 'clientes', label: 'Clientes', summary: 'Los datos y el historial de cada cliente, listos para consultar.' },
   { id: 'socios', label: 'Socios', summary: 'Altas, cuotas y estado de cada socio, siempre al día.' },
   { id: 'turnos', label: 'Turnos', summary: 'La agenda de turnos, con recordatorios automáticos.' },
   { id: 'ordenes', label: 'Órdenes de trabajo', summary: 'Cada trabajo con su estado, desde que entra hasta que se entrega.' },

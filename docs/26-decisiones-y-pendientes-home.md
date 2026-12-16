@@ -380,7 +380,7 @@ Revisión de textos aprobada por el dueño, más una sección nueva en la home. 
 | id | Frase | Resultado (`outcome`) |
 | --- | --- | --- |
 | `stock` | El stock nunca coincide con lo que hay. | Cada venta y cada compra mueven el stock solas. |
-| `planillas` | Tengo los datos repartidos entre planillas, cuadernos y WhatsApp. | Toda la información del negocio, ordenada y a mano. |
+| `planillas` | Tengo los datos repartidos entre planillas, cuadernos y WhatsApp. | Toda la información del negocio, ordenada y fácil de encontrar. |
 | `numeros` (nuevo) | No sé bien cuánto vendí ni cuánto entró este mes. | Ventas, caja y reportes muestran cómo viene el mes. |
 | `turnos` | Los pedidos, turnos o trabajos se anotan en papel y se pierden. | Cada pedido, turno o trabajo queda cargado, con su estado y su aviso. |
 | `consorcios` | Los reclamos y consultas de los clientes se pierden entre mensajes. | Cada consulta queda registrada, con quién la atiende y cómo sigue. |
@@ -395,7 +395,7 @@ Revisión de textos aprobada por el dueño, más una sección nueva en la home. 
 - Página de solución: "Lo que se suele trabar" pasa a "¿Te pasa algo de esto?" y "Ver todos los servicios" a "Ver todas las soluciones".
 
 **Módulos** (`src/content/modules.ts`)
-- Clientes: "Los datos y el historial de cada cliente, siempre a mano."
+- Clientes: "Los datos y el historial de cada cliente, listos para consultar."
 - Facturación: "Cada venta genera su comprobante."
 - Integraciones: el rótulo pasa a "MercadoLibre y MercadoPago"; resumen "Las ventas y los cobros de MercadoLibre y MercadoPago entran solos al sistema."
 - Tienda: el rótulo pasa a "Pedidos online"; resumen "Los pedidos de tu tienda entran al sistema con el stock y el cobro al día."

@@ -30,7 +30,7 @@ export const problems: readonly Problem[] = [
   {
     id: 'planillas',
     phrase: 'Tengo los datos repartidos entre planillas, cuadernos y WhatsApp.',
-    outcome: 'Toda la información del negocio, ordenada y a mano.',
+    outcome: 'Toda la información del negocio, ordenada y fácil de encontrar.',
     modules: ['clientes', 'ventas', 'whatsapp', 'reportes']
   },
   {
