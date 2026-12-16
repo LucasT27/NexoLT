@@ -2390,9 +2390,12 @@ textarea {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
 
+  /* Full column width (justify-self would shrink the %-sized frames),
+     pushed to the right edge when the 50rem cap leaves room. */
   .projects__block--flip .showcase__devices {
     order: 2;
-    justify-self: end;
+    width: 100%;
+    margin-inline-start: auto;
   }
 }
 

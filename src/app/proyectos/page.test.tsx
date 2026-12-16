@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
-import type { Project } from '@/content/projects';
+import { projects, type Project } from '@/content/projects';
 import { ProjectsPage } from '@/components/portfolio/projects-page';
+import { ProblemProvider } from '@/lib/problem-state';
 import ProyectosPage, { metadata } from './page';
 
 vi.mock('next/navigation', () => ({
@@ -28,8 +29,17 @@ const a = make('uno', 'Uno');
 const b = make('dos', 'Dos');
 
 describe('/proyectos', () => {
-  it('is a 404 while no project is published', () => {
-    expect(() => render(<ProyectosPage />)).toThrow('NEXT_NOT_FOUND');
+  it('shows every published project and none of the unpublished ones', () => {
+    render(
+      <ProblemProvider>
+        <ProyectosPage />
+      </ProblemProvider>
+    );
+    for (const project of projects) {
+      const heading = screen.queryByRole('heading', { level: 2, name: project.name });
+      if (project.published) expect(heading).toBeInTheDocument();
+      else expect(heading).not.toBeInTheDocument();
+    }
   });
 
   it('has its own metadata', () => {

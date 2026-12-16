@@ -89,8 +89,9 @@ describe('content catalogs', () => {
   it('getSolution rejects unknown slugs', () => {
     expect(getSolution('foo')).toBeUndefined();
   });
-  it('ships no published project, client or WhatsApp number', () => {
-    expect(projects.filter((p) => p.published)).toEqual([]);
+  it('ships no client, logo or WhatsApp number, and projects named by rubro only', () => {
+    // The owner's call (2026-12-16): real projects, without client names or links.
+    for (const p of projects) expect(p.url).toBeUndefined();
     expect(clients).toEqual([]);
     expect(whatsappNumber).toBe('');
   });

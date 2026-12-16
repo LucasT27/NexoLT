@@ -36,7 +36,7 @@ describe('SiteHeader', () => {
   });
 
   it('shows Proyectos only when one is published', () => {
-    const { unmount } = render(<SiteHeader />);
+    const { unmount } = render(<SiteHeader showProjects={false} />);
     expect(screen.queryByRole('link', { name: 'Proyectos' })).toBeNull();
     unmount();
     render(<SiteHeader showProjects />);

@@ -22,7 +22,7 @@ describe('SiteFooter', () => {
   });
 
   it('lists the solutions, and Proyectos only when one is published', () => {
-    const { unmount } = render(<SiteFooter />);
+    const { unmount } = render(<SiteFooter showProjects={false} />);
     let nav = screen.getByRole('navigation', { name: 'Soluciones' });
     expect(solutions).toHaveLength(4);
     for (const solution of solutions) {
