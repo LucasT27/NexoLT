@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Reveal } from '@/components/site/reveal';
 import { SectionHeading } from '@/components/site/section-heading';
 import { projectAddress, type Project } from '@/content/projects';
 import { ProjectShowcase } from './project-showcase';
@@ -23,11 +24,14 @@ export function PortfolioSection({ projects, title, intro }: PortfolioSectionPro
   const hasList = projects.length > 1;
 
   return (
-    <section id="proyectos" className="portfolio" aria-labelledby="proyectos-title">
+    <section id="proyectos" className="portfolio section section--tint" aria-labelledby="proyectos-title">
       <div className="shell">
         <SectionHeading id="proyectos-title" title={title} intro={intro} />
+        <Reveal>
         <div className={hasList ? 'portfolio__layout portfolio__layout--list' : 'portfolio__layout'}>
           {hasList ? (
+            <div className="portfolio__side">
+            <p className="portfolio__count">{projects.length} proyectos</p>
             <div className="portfolio__list" role="group" aria-label="Elegí un proyecto">
               {projects.map((project) => (
                 <button
@@ -47,12 +51,14 @@ export function PortfolioSection({ projects, title, intro }: PortfolioSectionPro
                 </button>
               ))}
             </div>
+            </div>
           ) : null}
           <div id={SHOWCASE_ID} className="portfolio__stage">
             {/* Keyed: a new project starts on fresh screens, scrolled to the top. */}
             <ProjectShowcase key={selected.slug} project={selected} />
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

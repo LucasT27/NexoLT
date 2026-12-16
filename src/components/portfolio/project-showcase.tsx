@@ -38,8 +38,19 @@ export function ProjectShowcase({ project }: { project: Project }) {
     <div className="showcase">
       <Devices project={project} />
       <div className="showcase__caption">
-        <h3 className="showcase__name">{project.name}</h3>
-        <p className="showcase__rubro">{project.rubro}</p>
+        <div className="showcase__head">
+          <div className="showcase__title">
+            <h3 className="showcase__name">{project.name}</h3>
+            <p className="showcase__rubro">{project.rubro}</p>
+          </div>
+          {project.url ? (
+            <a className="btn btn--outline btn--sm showcase__visit" href={project.url} target="_blank" rel="noopener noreferrer">
+              Visitar{' '}
+              <span className="visually-hidden">{project.name} (se abre en una pestaña nueva)</span>
+              <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
+            </a>
+          ) : null}
+        </div>
         <p className="showcase__summary">{project.summary}</p>
         {project.tags.length > 0 ? (
           <ul className="showcase__tags">
@@ -49,13 +60,6 @@ export function ProjectShowcase({ project }: { project: Project }) {
               </li>
             ))}
           </ul>
-        ) : null}
-        {project.url ? (
-          <a className="showcase__visit" href={project.url} target="_blank" rel="noopener noreferrer">
-            Visitar{' '}
-            <span className="visually-hidden">{project.name} (se abre en una pestaña nueva)</span>
-            <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
-          </a>
         ) : null}
       </div>
     </div>

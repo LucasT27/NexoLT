@@ -99,6 +99,21 @@ describe('PortfolioSection', () => {
     expect(screen.getByRole('heading', { level: 3, name: 'ERP' })).toBeInTheDocument();
   });
 
+  it('counts the projects above the list when there are several', () => {
+    const { container } = render(<PortfolioSection projects={[taller, erp]} title="Proyectos" />);
+
+    const count = screen.getByText('2 proyectos');
+    expect(count).toHaveClass('portfolio__count');
+    const list = screen.getByRole('group', { name: 'Elegí un proyecto' });
+    expect(count.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(container.querySelector('section')).toHaveClass('section', 'section--tint');
+  });
+
+  it('shows no count for a single project', () => {
+    render(<PortfolioSection projects={[taller]} title="Proyectos" />);
+    expect(screen.queryByText(/proyectos$/)).toBeNull();
+  });
+
   it('an internal system has no visit link and shows its name as the address', () => {
     render(<PortfolioSection projects={[erp]} title="Proyectos" />);
 
