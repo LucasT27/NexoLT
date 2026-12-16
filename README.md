@@ -104,15 +104,12 @@ Las rutas del sitio anterior redirigen de forma permanente (308, en `next.config
 │       ├── contact/           # Contacto: sección (con WhatsApp si hay número) y formulario
 │       └── modules/           # Tarjeta e íconos de los módulos (los usan servicios y las páginas de solución)
 ├── public/brand/sdt-logo.svg  # Logo aprobado (vector); lo usan el header, el footer y la imagen social
-├── public/assets/             # Restos del sitio anterior que Next sigue sirviendo (no los usa la home)
 ├── docs/                      # Diagnóstico, planes, specs y reportes por tarea
 ├── prospecting/               # Material de prospección comercial (no forma parte del sitio)
 └── tools/                     # Scripts auxiliares (no forman parte del sitio)
 ```
 
 Los textos se editan en `src/content/`. Toda maqueta usa datos ficticios y muestra "Ejemplo ilustrativo. Se diseña a medida de tu negocio."
-
-> `index.html` y `assets/` en la raíz son restos de la versión estática anterior: Next no los usa.
 
 ### Proyectos, logos y WhatsApp
 
