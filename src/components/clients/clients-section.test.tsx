@@ -17,27 +17,35 @@ const sur: Client = {
 };
 
 describe('ClientsSection', () => {
-  it('renders nothing without clients', () => {
+  it('renders nothing without published clients', () => {
     const { container } = render(<ClientsSection clients={[]} />);
     expect(container).toBeEmptyDOMElement();
   });
 
-  it('names each logo', () => {
+  it('titles the band and lists each logo by name', () => {
     render(<ClientsSection clients={[norte, sur]} />);
 
-    const section = screen.getByRole('region', { name: 'Con quiénes se trabajó' });
+    const section = screen.getByRole('region', { name: 'Empresas que trabajan con sistemas de SDT' });
     expect(section).toHaveAttribute('id', 'clientes');
-    expect(within(section).getByRole('heading', { level: 2, name: 'Con quiénes se trabajó' })).toHaveAttribute(
-      'id',
-      'clientes-title'
-    );
+    expect(
+      within(section).getByRole('heading', { level: 2, name: 'Empresas que trabajan con sistemas de SDT' })
+    ).toHaveAttribute('id', 'clientes-title');
+    expect(
+      within(section).getByText('Negocios que usan todos los días un sistema armado a su medida.')
+    ).toBeInTheDocument();
 
-    const items = within(within(section).getByRole('list')).getAllByRole('listitem');
-    expect(items).toHaveLength(2);
     const logos = within(section).getAllByRole('img');
     expect(logos.map((img) => img.getAttribute('alt'))).toEqual(['Ferretería Norte', 'Taller Sur']);
     expect(logos[0]).toHaveAttribute('width', '320');
     expect(logos[0]).toHaveAttribute('height', '96');
     expect(logos[0]).toHaveAttribute('loading', 'lazy');
+  });
+
+  it('closes the grid with a call to write', () => {
+    render(<ClientsSection clients={[norte]} />);
+
+    const section = screen.getByRole('region', { name: 'Empresas que trabajan con sistemas de SDT' });
+    expect(within(section).getByText('¿Tu negocio necesita su propio sistema?')).toBeInTheDocument();
+    expect(within(section).getByRole('link', { name: 'Contá tu caso' })).toHaveAttribute('href', '#contacto');
   });
 });

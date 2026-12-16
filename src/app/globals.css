@@ -1329,40 +1329,109 @@ textarea {
   }
 }
 
-/* ------------------------------------------------------------------
-   Clients: the published clients' logos in one quiet row that wraps.
-   One height for all and muted (gray, softened), so no logo shouts over
-   another. They are not links, so nothing reacts to the pointer.
-------------------------------------------------------------------- */
+/* --- Clients --- */
+/* Logos on a navy band: title on the left, a grid of cells on the right. */
 
 .clients {
-  padding-block: clamp(3.5rem, 8vw, 6rem);
+  background-image: radial-gradient(760px 420px at 92% 0%, rgb(var(--accent-rgb) / 0.18), transparent 70%);
 }
 
-.clients__list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: clamp(1.75rem, 4vw, 2.5rem) clamp(2rem, 6vw, 4rem);
+.clients__layout {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 1024px) {
+  .clients__layout {
+    grid-template-columns: 1fr 2fr;
+    gap: 56px;
+    align-items: start;
+  }
+}
+
+.clients__title {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: left;
+  color: var(--on-dark);
+}
+
+.clients__title::after {
+  content: '';
+  display: inline-block;
+  width: 0.45em;
+  height: 0.85em;
+  margin-left: 0.2em;
+  vertical-align: -0.05em;
+  background: var(--accent);
+  animation: hero-cursor 1s steps(1) infinite;
+}
+
+.clients__lead {
+  margin: 0;
+  color: var(--on-dark-muted);
+}
+
+.clients__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.clients__logo {
-  width: auto;
-  height: 2rem;
-  max-width: 9rem;
-  object-fit: contain;
-  filter: grayscale(1);
-  opacity: 0.75;
+@media (min-width: 1024px) {
+  .clients__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-@media (min-width: 768px) {
-  .clients__logo {
-    height: 2.5rem;
-    max-width: 11rem;
-  }
+.clients__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  padding: 16px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.clients__logo {
+  width: auto;
+  height: auto;
+  max-width: 70%;
+  max-height: 48px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.clients__item:hover .clients__logo {
+  opacity: 1;
+}
+
+.clients__cta {
+  grid-column: span 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 120px;
+  padding: 16px 24px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.clients__cta-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--on-dark);
 }
 
 /* ------------------------------------------------------------------
