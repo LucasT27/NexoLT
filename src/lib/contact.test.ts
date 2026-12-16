@@ -67,7 +67,7 @@ describe('buildContactPayload', () => {
   it('builds the Formspree payload with problem phrase and origin', () => {
     const p = buildContactPayload(
       { nombre: 'Ana', email: 'ana@mail.com', problema: 'stock', mensaje: 'Hola, necesito ayuda', acepto: true },
-      { origin: 'mail:talleres', gotcha: '' }
+      { origin: 'mail:talleres', trap: '' }
     );
     expect(p).toEqual({
       nombre: 'Ana',
@@ -75,31 +75,43 @@ describe('buildContactPayload', () => {
       mensaje: 'Hola, necesito ayuda',
       problema: 'El stock nunca coincide con lo que hay.',
       origen: 'mail:talleres',
-      privacidad: 'aceptada',
-      _gotcha: ''
+      privacidad: 'aceptada'
     });
     expect(
       buildContactPayload(
         { nombre: 'Ana', email: 'a@b.co', problema: 'otro', mensaje: 'xxxxxxxxxxxx', acepto: true },
-        { origin: null, gotcha: '' }
+        { origin: null, trap: '' }
       )
     ).toMatchObject({ problema: 'Otro', origen: '' });
   });
 
   it('sends an empty problem when none was picked', () => {
-    expect(buildContactPayload(ok, { origin: null, gotcha: '' }).problema).toBe('');
+    expect(buildContactPayload(ok, { origin: null, trap: '' }).problema).toBe('');
   });
 
   it('the payload has no modulos field', () => {
-    expect(buildContactPayload(ok, { origin: null, gotcha: '' })).not.toHaveProperty('modulos');
+    expect(buildContactPayload(ok, { origin: null, trap: '' })).not.toHaveProperty('modulos');
   });
 
-  it('trims the typed text and passes the honeypot through', () => {
+  it('trims the typed text', () => {
     const p = buildContactPayload(
       { nombre: '  Ana ', email: ' ana@mail.com ', problema: '', mensaje: '\nNecesito ordenar el stock  ', acepto: true },
-      { origin: null, gotcha: 'bot' }
+      { origin: null, trap: '' }
     );
-    expect(p).toMatchObject({ nombre: 'Ana', email: 'ana@mail.com', mensaje: 'Necesito ordenar el stock', _gotcha: 'bot' });
+    expect(p).toMatchObject({ nombre: 'Ana', email: 'ana@mail.com', mensaje: 'Necesito ordenar el stock' });
+  });
+
+  it('marks a filled trap as possible spam instead of dropping the message', () => {
+    const p = buildContactPayload(ok, { origin: null, trap: 'Ana Pérez' });
+    expect(p).toMatchObject({ subject: 'Posible spam: consulta desde el sitio', campo_oculto: 'Ana Pérez', nombre: ok.nombre });
+    expect(p).not.toHaveProperty('_gotcha');
+  });
+
+  it('an empty trap adds no subject and no trap field', () => {
+    const p = buildContactPayload(ok, { origin: null, trap: '' });
+    expect(p).not.toHaveProperty('subject');
+    expect(p).not.toHaveProperty('campo_oculto');
+    expect(p).not.toHaveProperty('_gotcha');
   });
 });
 

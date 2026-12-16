@@ -34,7 +34,7 @@ El sitio no tiene servidor propio ni base de datos: el formulario envía directo
 
 - Validación: nombre (mínimo 2), email con formato, mensaje (mínimo 10, máximo 5000) y ahora el consentimiento. Los errores aparecen en cada campo y el foco va al primero.
 - Estados probados con el envío simulado: enviando, enviado y error. Si falla, el texto escrito se conserva.
-- Campo trampa contra bots (`_gotcha`).
+- Campo trampa contra bots (`campo_oculto`). **Corregido (16/12):** era `_gotcha` y, si venía completo, la página mostraba "Consulta recibida" sin enviar nada. El autocompletado del navegador o un gestor de contraseñas puede llenarlo, así que una persona real podía perder su consulta. Ahora la consulta siempre se envía y, si el campo trampa viene completo, llega con el asunto "Posible spam: consulta desde el sitio".
 - **Corregido:** si alguien enviaba antes de que cargara el script, el navegador ponía nombre, email y mensaje en la dirección de la página. Ahora en ese caso envía por POST directo a Formspree.
 - **Corregido:** el mensaje no tenía límite de largo; ahora tiene 5000 caracteres.
 

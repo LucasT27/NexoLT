@@ -6,6 +6,9 @@ export { FORMSPREE_ENDPOINT };
 /** Longest message the form takes. */
 export const MESSAGE_MAX_LENGTH = 5000;
 
+/** Email subject (Formspree's `subject` field) of a message whose hidden trap field came filled. */
+export const SUSPECT_SUBJECT = 'Posible spam: consulta desde el sitio';
+
 /** After this long without an answer the send counts as failed. */
 export const SUBMIT_TIMEOUT_MS = 15_000;
 
@@ -71,18 +74,25 @@ function problemText(problema: ContactFields['problema']): string {
  */
 export function buildContactPayload(
   fields: ContactFields,
-  ctx: { origin: string | null; gotcha: string }
+  ctx: { origin: string | null; trap: string }
 ): Record<string, string> {
-  return {
+  const payload: Record<string, string> = {
     nombre: fields.nombre.trim(),
     email: fields.email.trim(),
     mensaje: fields.mensaje.trim(),
     problema: problemText(fields.problema),
     origen: ctx.origin ?? '',
     // A record, in the email itself, that the visitor gave consent.
-    privacidad: fields.acepto ? 'aceptada' : '',
-    _gotcha: ctx.gotcha
+    privacidad: fields.acepto ? 'aceptada' : ''
   };
+  // The hidden trap field catches bots, but a browser's autofill or a
+  // password manager can fill it for a real person. Never drop the message
+  // for it: send it marked, so whoever reads it decides.
+  if (ctx.trap) {
+    payload.subject = SUSPECT_SUBJECT;
+    payload.campo_oculto = ctx.trap;
+  }
+  return payload;
 }
 
 /**

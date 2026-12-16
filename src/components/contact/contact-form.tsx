@@ -77,7 +77,7 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
 
   const sendingRef = useRef(false);
-  const gotchaRef = useRef<HTMLInputElement>(null);
+  const trapRef = useRef<HTMLInputElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
   const controlRefs = useRef<Partial<Record<ContactField, TextControl | null>>>({});
 
@@ -126,17 +126,12 @@ export function ContactForm() {
       return;
     }
 
-    // Honeypot filled: a bot. Formspree would drop it silently and answer
-    // OK, so do the same without sending anything.
-    const gotcha = gotchaRef.current?.value ?? '';
-    if (gotcha) {
-      setStatus('sent');
-      return;
-    }
+    // A filled trap still sends, marked as possible spam (see buildContactPayload).
+    const trap = trapRef.current?.value ?? '';
 
     sendingRef.current = true;
     setStatus('sending');
-    const ok = await sendContact(buildContactPayload(fields, { origin: state.origin, gotcha }));
+    const ok = await sendContact(buildContactPayload(fields, { origin: state.origin, trap }));
     sendingRef.current = false;
     setStatus(ok ? 'sent' : 'error');
   }
@@ -236,10 +231,11 @@ export function ContactForm() {
             ) : null}
           </div>
 
-          {/* Honeypot: off screen, out of the tab order and of the accessibility tree. */}
+          {/* Trap for bots: off screen, out of the tab order and of the accessibility tree.
+              Not Formspree's _gotcha, which drops the message without a word. */}
           <div className="bot-field" aria-hidden="true">
-            <label htmlFor={idFor('gotcha')}>No completar</label>
-            <input ref={gotchaRef} id={idFor('gotcha')} name="_gotcha" type="text" tabIndex={-1} autoComplete="off" />
+            <label htmlFor={idFor('trap')}>No completar</label>
+            <input ref={trapRef} id={idFor('trap')} name="campo_oculto" type="text" tabIndex={-1} autoComplete="off" />
           </div>
 
           <div className="contact-form__actions">
