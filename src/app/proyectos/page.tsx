@@ -1,59 +1,30 @@
-import { Metadata } from 'next';
-import { ContactBand, PageHero, SectionIntro } from '../components';
-import { modelCases } from '../data';
-import { ModelCaseTabs } from '../model-case-tabs';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { ContactSection } from '@/components/contact/contact-section';
+import { PROJECTS_INTRO, ProjectsPage } from '@/components/portfolio/projects-page';
+import { publishedClients } from '@/content/clients';
+import { publishedProjects } from '@/content/projects';
+import { openGraphBase } from '@/lib/metadata';
+
+const title = 'Proyectos · SDT';
 
 export const metadata: Metadata = {
-  title: 'Proyectos - NexoLT',
-  description: 'Proyectos desarrollados por NexoLT: ERPs, ecommerce, automatizaciones e integraciones.'
+  title,
+  description: PROJECTS_INTRO,
+  alternates: { canonical: '/proyectos' },
+  // Its own og:title/og:url, so a shared link doesn't read as the home.
+  openGraph: { ...openGraphBase, title, description: PROJECTS_INTRO, url: '/proyectos' }
 };
 
+/** /proyectos: reachable only once a project is published; otherwise a 404. */
 export default function ProyectosPage() {
+  const projects = publishedProjects();
+  if (projects.length === 0) notFound();
+
   return (
-    <main>
-      <PageHero
-        eyebrow="Proyectos"
-        title="Software real para operaciones reales."
-        text="Estos proyectos muestran como llevamos problemas concretos a sistemas, ecommerce, automatizaciones e integraciones que se pueden usar todos los dias."
-        image="/assets/images/rubros-software.jpg"
-        alt="Casos de uso digitales para distintos equipos y rubros"
-      />
-
-      <SectionIntro
-        eyebrow="Trabajos realizados"
-        title="Cada caso tiene problema, solucion y una demo visual"
-        text="La idea no es mostrar solo una lista de funciones: mostramos que necesidad habia, que sistema se construyo y como se veria el software funcionando."
-      />
-      <section className="model-case-grid">
-        {modelCases.map((item) => (
-          <article key={item.title}>
-            <span>{item.type}</span>
-            <h3>{item.title}</h3>
-            <ModelCaseTabs item={item} />
-          </article>
-        ))}
-      </section>
-
-      <section className="wide-panel">
-        <div>
-          <p className="eyebrow">Criterio</p>
-          <h2>No vendemos piezas sueltas: buscamos resolver un flujo completo</h2>
-          <p>
-            Una web puede necesitar automatizaciones. Un sistema interno puede necesitar reportes.
-            Una integracion puede revelar que hace falta rediseñar una parte del proceso.
-          </p>
-        </div>
-        <div className="pill-list">
-          <span>Analisis</span>
-          <span>UX/UI</span>
-          <span>Frontend</span>
-          <span>Backend</span>
-          <span>Integraciones</span>
-          <span>QA</span>
-        </div>
-      </section>
-
-      <ContactBand title="Mostranos tu idea y la convertimos en plan." />
-    </main>
+    <>
+      <ProjectsPage projects={projects} clients={publishedClients()} />
+      <ContactSection />
+    </>
   );
 }

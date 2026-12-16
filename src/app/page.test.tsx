@@ -1,0 +1,31 @@
+import { describe, expect, it } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { ProblemProvider } from '@/lib/problem-state';
+import HomePage from './page';
+
+describe('HomePage', () => {
+  it('orders the home sections', () => {
+    // Launch state: no published project, no client and no WhatsApp number,
+    // so the portfolio and the logos are absent.
+    const { container } = render(
+      <ProblemProvider>
+        <HomePage />
+      </ProblemProvider>
+    );
+    const ids = Array.from(container.querySelectorAll(':scope > section'), (section) => section.id);
+    expect(ids).toEqual(['inicio', 'problemas', 'que-hace', 'servicios', 'contacto']);
+    expect(screen.queryByText('Dudas antes de escribir')).toBeNull();
+    expect(container.querySelector('#clientes')).toBeNull();
+    expect(screen.queryByText('Escribir por WhatsApp')).toBeNull();
+  });
+
+  it('has no projects section: they live on /proyectos', () => {
+    const { container } = render(
+      <ProblemProvider>
+        <HomePage />
+      </ProblemProvider>
+    );
+    expect(container.querySelector('#proyectos')).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Proyectos' })).toBeNull();
+  });
+});
