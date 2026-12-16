@@ -31,7 +31,7 @@ export const projects: readonly Project[] = [
     challenge: 'Presupuestos, services y el historial de cada moto estaban en papel y planillas sueltas.',
     done: 'Presupuestos con seña y saldo, tablero de órdenes por estado, checklist de service e historial por patente, con documentos listos para imprimir.',
     solutions: ['sistemas-de-gestion'],
-    screenshots: { desktop: { src: '/projects/taller-de-motos/desktop.jpg', width: 2560, height: 2198 } },
+    screenshots: { desktop: { src: '/projects/taller-de-motos/desktop-2x.jpg', width: 2560, height: 2198 } },
     published: true
   },
   {
@@ -41,7 +41,7 @@ export const projects: readonly Project[] = [
     challenge: 'Los reclamos de cada edificio se seguían entre llamadas y mensajes, y se perdía quién los atendía y qué faltaba.',
     done: 'Un tablero por edificio con tareas por vencimiento, agenda, archivos e historial de cada unidad, con búsqueda en todo.',
     solutions: ['sistemas-de-gestion'],
-    screenshots: { desktop: { src: '/projects/consorcios/desktop.jpg', width: 2560, height: 3176 } },
+    screenshots: { desktop: { src: '/projects/consorcios/desktop-2x.jpg', width: 2560, height: 3176 } },
     published: true
   },
   {
@@ -52,8 +52,8 @@ export const projects: readonly Project[] = [
     done: 'Catálogo, cobro online, envíos calculados, cuentas de clientes y un panel para pedidos y stock.',
     solutions: ['webs-y-tiendas', 'integraciones'],
     screenshots: {
-      desktop: { src: '/projects/tienda-online/desktop.jpg', width: 1440, height: 3200 },
-      mobile: { src: '/projects/tienda-online/mobile.jpg', width: 780, height: 4800 }
+      desktop: { src: '/projects/tienda-online/desktop-2x.jpg', width: 2560, height: 5200 },
+      mobile: { src: '/projects/tienda-online/mobile-3x.jpg', width: 1170, height: 7200 }
     },
     published: true
   },
@@ -64,7 +64,7 @@ export const projects: readonly Project[] = [
     challenge: 'Ventas, stock por gramo, caja y reportes estaban repartidos entre planillas y mensajes, y los números del mes no cerraban.',
     done: 'Un sistema de escritorio con stock por lote, ventas, caja diaria, cierres mensuales y reportes, que se actualiza solo.',
     solutions: ['sistemas-de-gestion'],
-    screenshots: { desktop: { src: '/projects/dispensario/desktop.jpg', width: 2560, height: 2022 } },
+    screenshots: { desktop: { src: '/projects/dispensario/desktop-2x.jpg', width: 2560, height: 2022 } },
     published: true
   }
 ];
