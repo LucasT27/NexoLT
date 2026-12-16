@@ -316,3 +316,54 @@ Todos armados con contenido existente y sin promesas nuevas.
 - El dueño aporta: qué proyectos van (con el OK de cada cliente) y sus capturas, los logos con permiso y el número de WhatsApp. Hasta entonces el sitio sale sin portafolio, sin logos y sin WhatsApp.
 - Revisar los textos nuevos listados arriba.
 - Decidir si los botones de problemas del hero vuelven en el celular (ver arriba).
+
+## Aspecto de osole (2026-12-15)
+
+Spec: [2026-12-15-sitio-sdt-aspecto-osole-design.md](superpowers/specs/2026-12-15-sitio-sdt-aspecto-osole-design.md). Se rehízo el aspecto de todo el sitio para que siga el de osole.com.ar (composición, ritmo e interacción), con la paleta, los textos y el logo de SDT. Las rutas, los datos y las reglas de contenido siguen igual.
+
+### Qué cambió
+
+- La página pasa del azul marino del "centro de control" a un fondo claro con bandas oscuras. Los colores salen solo de los tokens de `src/app/globals.css`; los pares de contraste los verifica `src/lib/palette.test.ts`.
+- Tipografías: Montserrat para títulos, Open Sans para texto y JetBrains Mono para las líneas técnicas chicas. La imagen social también usa Montserrat.
+- Se rehicieron, una por una: el encabezado (transparente sobre el hero, sólido en el resto, con cajón en el celular), el hero con carrusel de dos fotos, la presentación (se nombra solo como SDT), los servicios, el portafolio, los clientes, el contacto, el pie y las páginas de solución.
+- Salieron de la home: el simulador de problemas, el diagrama del hero y las preguntas frecuentes. El texto de las preguntas sigue en `faqs` (`src/content/site.ts`) por si vuelven; ninguna pantalla lo muestra.
+- Se quitó el CSS sin uso, incluidos `.group-label` e `.illustrative-note`, y la función `solutionForProblem` con su prueba, que nada usaba.
+- Movimiento: con "reducir movimiento" el hero no avanza solo, el cursor no parpadea y `Reveal` no oculta nada.
+
+### Textos nuevos para que el dueño revise
+
+- **Hero, diapositiva 2:** "integraciones y automatizaciones" / "Tus herramientas, trabajando juntas." / "Tus herramientas pasándose los datos solas, y los pasos que hoy repetís a mano, hechos por el sistema." Botones "Contá tu problema" y "Ver integraciones".
+- **Texto y puntos de la sección de presentación:** título "Sistemas hechos a la medida de tu negocio"; texto "SDT diseña y construye sistemas de gestión, integraciones, webs y automatizaciones para pymes y emprendimientos de Argentina. Cada sistema se arma según cómo trabajás y se conecta con lo que ya usás." más la línea de la misma persona; puntos "Hecho a medida", "Conectado con lo que ya usás" y "Entregado por etapas".
+- **Resúmenes de los módulos** (`src/content/modules.ts`, campo `summary`): uno por módulo, por ejemplo Stock: "Cada entrada y salida queda registrada, y el stock coincide con lo que hay."
+- **Bajadas de las soluciones** (`tagline`): "stock, ventas y caja"; "MercadoLibre, MercadoPago y tus planillas"; "web y tienda online"; "avisos, reportes y comprobantes".
+- **Introducción de servicios:** "Sistemas de gestión, integraciones, webs y automatizaciones, armados según cómo trabaja tu negocio."
+- **Clientes:** título "Empresas que trabajan con sistemas de SDT"; bajada "Negocios que usan todos los días un sistema armado a su medida."; llamado "¿Tu negocio necesita su propio sistema?" con el botón "Contá tu caso".
+- **Pie, columna 4:** "¿Algo se traba en tu negocio?", el slogan y el botón "Contá tu problema".
+- **Introducción de `/contacto`:** "Contá qué se traba en tu negocio. La respuesta llega a tu email."
+
+### Logos de clientes
+
+La banda de clientes pinta cada logo sobre blanco, así que los logos tienen que venir con fondo transparente (o con un fondo que se vea bien sobre blanco). Un logo con fondo propio se ve como un recuadro.
+
+### Cómo cambiar una foto
+
+Reemplazar el archivo en `public/photos/` conservando el nombre. La foto tiene que ser apaisada y de al menos 1600 px de ancho. Solo la primera foto del hero se carga con prioridad; las demás se cargan en diferido.
+
+### Créditos de las fotos
+
+Las seis fotos están bajo la Unsplash License: uso comercial libre y sin atribución obligatoria. Se listan igual para poder reemplazarlas o citarlas.
+
+| Archivo | Fotógrafo | Página en Unsplash |
+| --- | --- | --- |
+| `hero-planillas.jpg` | Johan Mouchet | https://unsplash.com/photos/8ugbanJkZDg |
+| `hero-taller.jpg` | Anton Savinov | https://unsplash.com/photos/KeLUeVSplNY |
+| `sistemas-de-gestion.jpg` | Cova Software | https://unsplash.com/photos/QyFMymchZDE |
+| `integraciones.jpg` | Firmbee.com | https://unsplash.com/photos/2mc2B5iX6as |
+| `webs-y-tiendas.jpg` | Rifki Kurniawan | https://unsplash.com/photos/k63Or81F8-M |
+| `automatizaciones.jpg` | Arnold Francisca | https://unsplash.com/photos/f77Bh3inUpE |
+
+### Pendientes
+
+- Revisar los textos nuevos de arriba.
+- Las fotos son de archivo: reemplazarlas por fotos propias cuando existan.
+- Recorrido en el navegador (390, 768 y 1440 px) de `/`, `/soluciones/integraciones`, `/contacto` y una ruta inexistente.

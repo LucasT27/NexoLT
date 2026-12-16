@@ -5,7 +5,7 @@ import { solutionPath, solutions } from '@/content/solutions';
 import { publishedProjects } from '@/content/projects';
 import { Logo } from './logo';
 
-const NEW_TAB_NOTE = <span className="visually-hidden"> (se abre en una pestaña nueva)</span>;
+const NEW_TAB_NOTE = <span className="visually-hidden">(se abre en una pestaña nueva)</span>;
 
 export function SiteFooter({
   showProjects = publishedProjects().length > 0,

@@ -4,7 +4,7 @@ Sitio de SDT para conseguir clientes de soluciones IT a medida: sistemas de gest
 
 URL pública: <https://nexolt.netlify.app/> (el dominio todavía lleva el nombre anterior; cambiarlo es una decisión aparte).
 
-La home es un "Centro de control" en el azul marino del logo: el visitante ve los servicios y los proyectos publicados, elige su problema, ve cómo se resolvería y escribe con el problema ya cargado. Cada solución tiene además su propia página. Contexto de producto en [PRODUCT.md](PRODUCT.md); diseño base en [docs/superpowers/specs/2026-12-14-home-centro-control-design.md](docs/superpowers/specs/2026-12-14-home-centro-control-design.md) y estructura actual (servicios, soluciones y portafolio) en [docs/superpowers/specs/2026-12-15-sitio-sdt-estructura-osole-design.md](docs/superpowers/specs/2026-12-15-sitio-sdt-estructura-osole-design.md).
+La home tiene un aspecto claro, con bandas oscuras, que sigue el de osole.com.ar con los colores, los textos y el logo de SDT: hero con carrusel de fotos, presentación, servicios, proyectos publicados, clientes y contacto. Cada solución tiene además su propia página. Contexto de producto en [PRODUCT.md](PRODUCT.md); diseño base en [docs/superpowers/specs/2026-12-14-home-centro-control-design.md](docs/superpowers/specs/2026-12-14-home-centro-control-design.md) y estructura actual (servicios, soluciones y portafolio) en [docs/superpowers/specs/2026-12-15-sitio-sdt-estructura-osole-design.md](docs/superpowers/specs/2026-12-15-sitio-sdt-estructura-osole-design.md).
 
 ## Flujo de trabajo obligatorio
 
@@ -25,8 +25,8 @@ Cada tarea cerrada deja un reporte numerado en `docs/`.
 | Estilos | Tailwind CSS 3 (sin preflight) + `src/app/globals.css` con los tokens y estilos del sitio |
 | Animación | framer-motion 12 (respeta `prefers-reduced-motion`) |
 | Íconos | lucide-react |
-| Tipografías | `next/font/google`: Archivo (variable, eje `wdth`) para títulos y texto, JetBrains Mono para etiquetas técnicas |
-| Imagen social | `next/og` (`src/app/opengraph-image.tsx` y la de cada solución, generadas en el build; baja Archivo de Google Fonts y, si no hay red, usa la fuente por defecto) |
+| Tipografías | `next/font/google`: Montserrat para títulos, Open Sans para texto y JetBrains Mono para las líneas técnicas chicas |
+| Imagen social | `next/og` (`src/app/opengraph-image.tsx` y la de cada solución, generadas en el build; baja Montserrat de Google Fonts y, si no hay red, usa la fuente por defecto) |
 | Formulario | Formspree (envío desde el cliente, sin backend propio) |
 | Tests | Vitest 5 + Testing Library + jsdom |
 | Hosting | Netlify + `@netlify/plugin-nextjs` |
@@ -39,7 +39,7 @@ El sitio no usa ninguna librería 3D: el hero dibuja el diagrama 2D (SVG).
 
 | Ruta | Qué es |
 |------|--------|
-| `/` | Home: hero (`#inicio`), servicios (`#servicios`), proyectos (`#proyectos`, solo con proyectos publicados), simulador de problemas (`#problemas`), proceso y preguntas frecuentes (`#proceso`), logos de clientes (`#clientes`, solo con clientes publicados) y contacto (`#contacto`) |
+| `/` | Home: hero (`#inicio`), presentación, servicios (`#servicios`), proyectos (`#proyectos`, solo con proyectos publicados), proceso (`#proceso`), logos de clientes (`#clientes`, solo con clientes publicados) y contacto (`#contacto`) |
 | `/contacto` | El formulario de contacto como página propia |
 | `/soluciones/[slug]` | Una página por solución (`sistemas-de-gestion`, `integraciones`, `webs-y-tiendas`, `automatizaciones`), estáticas |
 | `/opengraph-image`, `/contacto/opengraph-image`, `/soluciones/[slug]/opengraph-image` | Imagen social 1200×630, generada en el build (Next la enlaza sola como `og:image` y `twitter:image`) |
@@ -206,6 +206,7 @@ Configuración (`netlify.toml`):
 
 Historial completo en [`docs/`](docs/). Los más relevantes del estado actual:
 
+- [Spec del aspecto de osole](docs/superpowers/specs/2026-12-15-sitio-sdt-aspecto-osole-design.md)
 - [Spec de la home "Centro de control"](docs/superpowers/specs/2026-12-14-home-centro-control-design.md)
 - [25 - Reporte de la home "Centro de control"](docs/25-reporte-home-centro-control.md)
 - [12 - Migración a Next.js](docs/12-reporte-migracion-next.md)

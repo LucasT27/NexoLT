@@ -28,36 +28,35 @@ export function PortfolioSection({ projects, title, intro }: PortfolioSectionPro
       <div className="shell">
         <SectionHeading id="proyectos-title" title={title} intro={intro} />
         <Reveal>
-        <div className={hasList ? 'portfolio__layout portfolio__layout--list' : 'portfolio__layout'}>
-          {hasList ? (
-            <div className="portfolio__side">
-            <p className="portfolio__count">{projects.length} proyectos</p>
-            <div className="portfolio__list" role="group" aria-label="Elegí un proyecto">
-              {projects.map((project) => (
-                <button
-                  key={project.slug}
-                  type="button"
-                  className="portfolio__option"
-                  aria-pressed={project.slug === selected.slug}
-                  aria-controls={SHOWCASE_ID}
-                  onClick={() => setSelectedSlug(project.slug)}
-                >
-                  <span className="portfolio__port" aria-hidden="true" />
-                  <span className="portfolio__option-text">
-                    <span className="portfolio__option-name">{project.name}</span>{' '}
-                    {/* The domain says it is live; an internal system has none, so its rubro. */}
-                    <span className="portfolio__option-meta">{project.url ? projectAddress(project) : project.rubro}</span>
-                  </span>
-                </button>
-              ))}
+          <div className={hasList ? 'portfolio__layout portfolio__layout--list' : 'portfolio__layout'}>
+            {hasList ? (
+              <div className="portfolio__side">
+                <p className="portfolio__count">{projects.length} proyectos</p>
+                <div className="portfolio__list" role="group" aria-label="Elegí un proyecto">
+                  {projects.map((project) => (
+                    <button
+                      key={project.slug}
+                      type="button"
+                      className="portfolio__option"
+                      aria-pressed={project.slug === selected.slug}
+                      aria-controls={SHOWCASE_ID}
+                      onClick={() => setSelectedSlug(project.slug)}
+                    >
+                      <span className="portfolio__option-text">
+                        <span className="portfolio__option-name">{project.name}</span>{' '}
+                        {/* The domain says it is live; an internal system has none, so its rubro. */}
+                        <span className="portfolio__option-meta">{project.url ? projectAddress(project) : project.rubro}</span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+            <div id={SHOWCASE_ID} className="portfolio__stage">
+              {/* Keyed: a new project starts on fresh screens, scrolled to the top. */}
+              <ProjectShowcase key={selected.slug} project={selected} />
             </div>
-            </div>
-          ) : null}
-          <div id={SHOWCASE_ID} className="portfolio__stage">
-            {/* Keyed: a new project starts on fresh screens, scrolled to the top. */}
-            <ProjectShowcase key={selected.slug} project={selected} />
           </div>
-        </div>
         </Reveal>
       </div>
     </section>

@@ -53,6 +53,7 @@ El sitio existe para conseguir clientes para soluciones IT a medida: sistemas de
 - Paleta (2026-12-15): la del logo. Fondo azul marino `#23335D`, cian del logo para el sistema, azul petróleo como su cara en sombra; rojo y verde ajustados al azul marino. Tokens y contrastes en `src/app/globals.css`, `src/lib/palette.ts` y `docs/26-decisiones-y-pendientes-home.md`.
 - Perfiles: Instagram `@nexolt.ar` y LinkedIn (`nexo-lt-8b2152410`), todavía con el nombre anterior. El sitio los muestra solo como "Instagram" y "LinkedIn"; si cambian de usuario, actualizar los links en `src/content/site.ts`.
 - Dirección visual elegida por el dueño (2026-12-14): base "cibernética profesional", dirección "Centro de control".
+- Cambio de dirección (2026-12-15): el dueño pasó al aspecto de osole en los colores de SDT: página clara con bandas oscuras. Reemplaza al "Centro de control" azul marino; ver `docs/26-decisiones-y-pendientes-home.md`.
 - Requisito explícito: el diseño no tiene que parecer genérico ni hecho con IA.
 
 ## Evidence on Hand

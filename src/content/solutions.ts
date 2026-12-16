@@ -59,12 +59,6 @@ export function getSolution(slug: string): Solution | undefined {
   return solutions.find((s) => s.slug === slug);
 }
 
-export function solutionForProblem(id: ProblemId): Solution {
-  const found = solutions.find((s) => s.problemIds.includes(id));
-  if (!found) throw new Error(`Problem without solution: ${id}`);
-  return found;
-}
-
 /** Union of the modules of the solution's problems, in `modules` catalog order. */
 export function solutionModules(solution: Solution): ModuleId[] {
   const wanted = new Set<ModuleId>(solution.problemIds.flatMap((id) => getProblem(id).modules));

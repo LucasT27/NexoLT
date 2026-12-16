@@ -4,7 +4,7 @@ import path from 'node:path';
 import { problems, isProblemId, getProblem } from './problems';
 import { modules } from './modules';
 import { faqs, navItems, processSteps, whatsappNumber, whatsappHref } from './site';
-import { solutions, getSolution, solutionModules, solutionForProblem, type SolutionSlug } from './solutions';
+import { solutions, getSolution, solutionModules, type SolutionSlug } from './solutions';
 import { projects, publishedProjects, projectsForSolution, projectAddress, type Project } from './projects';
 import { clients, publishedClients, type Client } from './clients';
 
@@ -133,12 +133,6 @@ describe('content catalogs', () => {
     const hidden: Client = { name: 'B', logo, published: false };
     expect(publishedClients([shown, hidden])).toEqual([shown]);
     expect(publishedClients([hidden])).toEqual([]);
-  });
-  it('solutionForProblem maps problems to solutions as the spec says', () => {
-    for (const id of ['stock', 'planillas', 'turnos', 'consorcios'] as const) expect(solutionForProblem(id).slug).toBe('sistemas-de-gestion');
-    expect(solutionForProblem('integraciones').slug).toBe('integraciones');
-    expect(solutionForProblem('online').slug).toBe('webs-y-tiendas');
-    expect(solutionForProblem('repetitivo').slug).toBe('automatizaciones');
   });
   it('projectAddress shows the host or the name', () => {
     const shot = { src: '/projects/x/d.png', width: 1, height: 1 };
