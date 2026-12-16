@@ -15,7 +15,7 @@ const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mon
 
 const title = 'SDT · Soluciones IT a medida para tu negocio';
 const description =
-  'Sistemas de gestión, automatizaciones, integraciones y webs a medida para pymes y emprendimientos de Argentina. Elegí tu problema y mirá cómo se resuelve.';
+  'Sistemas de gestión, integraciones, webs y automatizaciones a medida para pymes y emprendimientos de Argentina. Contá tu problema y la respuesta llega a tu email.';
 
 // The social image comes from the file convention (src/app/opengraph-image.tsx):
 // Next adds it as og:image and twitter:image, with size and alt.

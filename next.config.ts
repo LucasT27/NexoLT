@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
     return [
       { source: '/soluciones', destination: '/#servicios', permanent: true },
       { source: '/integraciones', destination: '/soluciones/integraciones', permanent: true },
-      { source: '/rubros', destination: '/#problemas', permanent: true },
+      { source: '/rubros', destination: '/#servicios', permanent: true },
       { source: '/implementacion', destination: '/#proceso', permanent: true },
       { source: '/proyectos', destination: '/#proyectos', permanent: true }
     ];

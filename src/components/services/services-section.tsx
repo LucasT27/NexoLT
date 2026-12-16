@@ -1,37 +1,46 @@
-import Link from 'next/link';
+import { ModuleCard } from '@/components/modules/module-card';
+import { ProcessSteps } from '@/components/process/process-steps';
+import { Reveal } from '@/components/site/reveal';
 import { SectionHeading } from '@/components/site/section-heading';
-import { getProblem } from '@/content/problems';
-import { solutionPath, solutions } from '@/content/solutions';
+import { modules } from '@/content/modules';
+import { solutions } from '@/content/solutions';
+import { ServiceCard } from './service-card';
 
 /**
- * The four solutions, right after the hero: one stacked list, a rule
- * between rows. Each title is the link to its page, and the problems it
- * answers, in the visitor's words, are the list it labels.
+ * The home's services: the four solutions as photo cards, what can be
+ * built (every module), and how the work goes. The process block keeps the
+ * #proceso anchor, which /implementacion redirects to.
  */
 export function ServicesSection() {
   return (
-    <section id="servicios" className="services" aria-labelledby="servicios-title">
+    <section id="servicios" className="services section section--alt" aria-labelledby="servicios-title">
       <div className="shell">
-        <SectionHeading id="servicios-title" title="Qué se puede resolver" />
-        <ul className="services__list">
-          {solutions.map((solution) => {
-            const titleId = `servicios-${solution.slug}`;
-            return (
-              <li key={solution.slug} className="services__item">
-                <h3 id={titleId} className="services__title">
-                  <Link className="services__link" href={solutionPath(solution.slug)}>
-                    {solution.title}
-                  </Link>
-                </h3>
-                <ul className="services__problems" aria-labelledby={titleId}>
-                  {solution.problemIds.map((id) => (
-                    <li key={id}>{getProblem(id).phrase}</li>
-                  ))}
-                </ul>
-              </li>
-            );
-          })}
-        </ul>
+        <Reveal>
+          <SectionHeading
+            id="servicios-title"
+            title="Servicios"
+            intro="Sistemas de gestión, integraciones, webs y automatizaciones, armados según cómo trabaja tu negocio."
+          />
+          <ul className="services__cards">
+            {solutions.map((solution) => (
+              <ServiceCard key={solution.slug} solution={solution} />
+            ))}
+          </ul>
+        </Reveal>
+        <Reveal className="services__block">
+          <h3 className="services__block-title">Qué se puede armar</h3>
+          <ul className="module-grid">
+            {modules.map((m) => (
+              <ModuleCard key={m.id} id={m.id} headingLevel={4} />
+            ))}
+          </ul>
+        </Reveal>
+        <Reveal className="services__block">
+          <div id="proceso">
+            <h3 className="services__block-title">Cómo se trabaja</h3>
+            <ProcessSteps />
+          </div>
+        </Reveal>
       </div>
     </section>
   );

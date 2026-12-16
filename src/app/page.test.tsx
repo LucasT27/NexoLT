@@ -25,7 +25,9 @@ describe('HomePage', () => {
       </ProblemProvider>
     );
     const ids = Array.from(container.querySelectorAll(':scope > section'), (section) => section.id);
-    expect(ids).toEqual(['inicio', 'que-hace', 'servicios', 'problemas', 'proceso', 'contacto']);
+    expect(ids).toEqual(['inicio', 'que-hace', 'servicios', 'contacto']);
+    expect(container.querySelector('#problemas')).toBeNull();
+    expect(screen.queryByText('Dudas antes de escribir')).toBeNull();
     expect(container.querySelector('#clientes')).toBeNull();
     expect(screen.queryByText('Escribir por WhatsApp')).toBeNull();
   });

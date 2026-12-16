@@ -17,19 +17,26 @@ describe('content catalogs', () => {
     expect(getProblem('stock').phrase).toBe('El stock nunca coincide');
     expect(getProblem('consorcios').phrase).toBe('Expensas y reclamos por todos lados');
   });
-  it('every suggested module exists and every problem has 3 outputs, chaos and events', () => {
+  it('every suggested module exists', () => {
     const ids = new Set(modules.map((m) => m.id));
     for (const p of problems) {
       expect(p.modules.length).toBeGreaterThan(0);
       p.modules.forEach((m) => expect(ids.has(m)).toBe(true));
-      expect(p.outputs).toHaveLength(3);
-      expect(p.chaos.length).toBeGreaterThanOrEqual(3);
-      expect(p.events.length).toBeGreaterThanOrEqual(3);
     }
   });
-  it('the stock and turnos chaos sheets keep their lines', () => {
-    expect(getProblem('stock').chaos).toContainEqual({ kind: 'sheet', text: 'Stock: 14 / Real: 9' });
-    expect(getProblem('turnos').chaos).toContainEqual({ kind: 'sheet', text: 'Orden 118: falta el repuesto' });
+  it('gives every solution a tagline and a photo under /photos/', () => {
+    for (const s of solutions) {
+      expect(s.tagline).not.toBe('');
+      expect(s.photo).toMatch(/^\/photos\/[a-z-]+\.jpg$/);
+      expect(publicFileExists(s.photo), `missing public${s.photo}`).toBe(true);
+    }
+  });
+  it('gives every module a one-line summary', () => {
+    for (const m of modules) {
+      expect(m.summary).not.toBe('');
+      expect(m.summary.endsWith('.')).toBe(true);
+      expect(m.summary.length).toBeLessThanOrEqual(90);
+    }
   });
   it('consorcios and integraciones use their own modules', () => {
     expect(getProblem('consorcios').modules).toEqual(expect.arrayContaining(['expensas', 'reclamos']));

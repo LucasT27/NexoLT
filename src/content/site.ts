@@ -33,6 +33,7 @@ export const processSteps: readonly { title: string; text: string }[] = [
   { title: 'Acompañamiento', text: 'Con el sistema ya en uso, se sigue ajustando y se le suman módulos cuando tu negocio los necesita.' }
 ];
 
+// Not on the home since the osole-look redesign; kept so the owner can bring it back.
 export const faqs: readonly [string, string][] = [
   ['¿Sirve para mi rubro?', 'Depende de lo que se traba en tu negocio, y eso se ve cuando contás tu caso. El alcance se adapta al tamaño del equipo y a cómo trabajás hoy. No hace falta ser una empresa grande.'],
   ['¿Se puede conectar con las herramientas que ya uso?', 'Se puede, y el cómo depende de cada herramienta: primero se revisa si deja conectarse directo o exportar los datos, y después se elige el camino más estable.'],
@@ -82,8 +83,6 @@ export const heroSlides = [
 ] as const satisfies readonly HeroSlide[];
 
 export const slogan = 'Si tiene solución, no es un problema.';
-
-export const illustrativeNote = 'Ejemplo ilustrativo. Se diseña a medida de tu negocio.';
 
 /*
  * Who answers. SDT is one person (PRODUCT.md), said without first person.

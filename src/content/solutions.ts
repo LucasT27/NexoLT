@@ -7,6 +7,10 @@ export type Solution = {
   slug: SolutionSlug;
   title: string;
   intro: string;
+  /** Short label over the title on the home's service cards. */
+  tagline: string;
+  /** Card photo under public/. */
+  photo: string;
   problemIds: readonly ProblemId[];
   /** The problem preselected in the contact form; null when the page covers several. */
   contactProblem: ProblemId | null;
@@ -15,6 +19,8 @@ export type Solution = {
 export const solutions: readonly Solution[] = [
   {
     slug: 'sistemas-de-gestion',
+    tagline: 'stock, ventas y caja',
+    photo: '/photos/sistemas-de-gestion.jpg',
     title: 'Sistemas de gestión',
     intro: 'Stock, ventas, caja, turnos o expensas en un solo sistema, armado según cómo trabaja tu negocio.',
     problemIds: ['stock', 'planillas', 'turnos', 'consorcios'],
@@ -22,6 +28,8 @@ export const solutions: readonly Solution[] = [
   },
   {
     slug: 'integraciones',
+    tagline: 'MercadoLibre, MercadoPago y tus planillas',
+    photo: '/photos/integraciones.jpg',
     title: 'Integraciones',
     intro: 'Las herramientas que ya usás, como MercadoLibre, MercadoPago y tus planillas, pasándose los datos solas.',
     problemIds: ['integraciones'],
@@ -29,6 +37,8 @@ export const solutions: readonly Solution[] = [
   },
   {
     slug: 'webs-y-tiendas',
+    tagline: 'web y tienda online',
+    photo: '/photos/webs-y-tiendas.jpg',
     title: 'Webs y tiendas',
     intro: 'Una web para que te encuentren y una tienda para vender online, que se puede conectar con tu stock y tus cobros.',
     problemIds: ['online'],
@@ -36,6 +46,8 @@ export const solutions: readonly Solution[] = [
   },
   {
     slug: 'automatizaciones',
+    tagline: 'avisos, reportes y comprobantes',
+    photo: '/photos/automatizaciones.jpg',
     title: 'Automatizaciones',
     intro: 'Los pasos que hoy repetís a mano, como avisos, reportes o comprobantes, los hace el sistema.',
     problemIds: ['repetitivo'],

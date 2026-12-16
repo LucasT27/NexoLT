@@ -4,23 +4,23 @@ import { processSteps } from '@/content/site';
 import { ProcessSteps } from './process-steps';
 
 describe('ProcessSteps', () => {
-  it('lists the steps in order, each with its title and what happens', () => {
-    render(<ProcessSteps />);
-    const list = screen.getByRole('list');
-    expect(list.tagName).toBe('OL');
+  it('numbers the four steps in order, with the number hidden from screen readers', () => {
+    const { container } = render(<ProcessSteps />);
+    const list = container.querySelector('ol.steps') as HTMLElement;
+    expect(list).not.toBeNull();
 
     const items = within(list).getAllByRole('listitem');
-    expect(items).toHaveLength(processSteps.length);
-    processSteps.forEach((step, index) => {
-      expect(within(items[index]).getByRole('heading', { level: 3, name: step.title })).toBeInTheDocument();
-      expect(within(items[index]).getByText(step.text)).toBeInTheDocument();
-    });
-  });
+    expect(items).toHaveLength(4);
+    expect(screen.getAllByRole('heading', { level: 4 }).map((h) => h.textContent)).toEqual([
+      'Diagnóstico',
+      'Diseño',
+      'Desarrollo',
+      'Acompañamiento'
+    ]);
+    processSteps.forEach((step, index) => expect(within(items[index]).getByText(step.text)).toBeInTheDocument());
 
-  it('is a plain list: no step numbers and no state that changes on scroll', () => {
-    const { container } = render(<ProcessSteps />);
-    expect(container.textContent).not.toMatch(/\b0[1-9]\b/);
-    expect(screen.getByRole('list')).not.toHaveAttribute('data-armed');
-    for (const item of screen.getAllByRole('listitem')) expect(item).not.toHaveAttribute('data-lit');
+    const number = items[0].querySelector('.step__number');
+    expect(number).toHaveTextContent('01');
+    expect(number).toHaveAttribute('aria-hidden', 'true');
   });
 });

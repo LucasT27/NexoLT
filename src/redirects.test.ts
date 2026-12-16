@@ -8,7 +8,7 @@ describe('next.config redirects', () => {
     expect(map).toEqual({
       '/soluciones': ['/#servicios', true],
       '/integraciones': ['/soluciones/integraciones', true],
-      '/rubros': ['/#problemas', true],
+      '/rubros': ['/#servicios', true],
       '/implementacion': ['/#proceso', true],
       '/proyectos': ['/#proyectos', true]
     });
