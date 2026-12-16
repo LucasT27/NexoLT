@@ -273,6 +273,8 @@ Un revisor leyó el diseño y planteó siete dudas que no necesitaban al dueño.
 6. **Página de solución sin proyectos de su tipo:** se publica igual, sin el bloque de proyectos. No hay mensajes del tipo "próximamente".
 7. **Sin página `/soluciones`:** la redirección va a `/#servicios`. Cada página de solución linkea a las otras tres y a `/#servicios`.
 
+8. **LCP del hero con proyecto publicado:** desde 768 px la captura de compu (el marco del navegador) pasa a ser el elemento LCP; en celulares (menos de 768 px) el LCP sigue siendo el h1 `#hero-title`, porque solo se ve el marco angosto del celular. Las capturas conservan `loading="lazy"` a propósito: con `eager` el celular bajaría la captura de compu que no se muestra. Si más adelante pesa más la velocidad en compu, las opciones son limitar el tamaño del marco del hero o darle prioridad a la imagen de compu del hero desde 768 px.
+
 Decisión adicional: los botones de problemas del hero siguen ocultos por debajo de 768 px (decisión anterior del dueño, hecha cuando el simulador venía enseguida del hero). Ahora entre el hero y el simulador están los servicios, así que conviene revisar si en el celular esos botones deberían volver.
 
 ### Textos nuevos para que el dueño revise
@@ -307,7 +309,7 @@ Todos armados con contenido existente y sin promesas nuevas.
 ### Cómo agregar clientes y el número de WhatsApp
 
 - **Clientes:** agregar un registro a `clients` en `src/content/clients.ts` con `name`, `logo` (`src`, `width` y `height`) y `published`. Los logos van en `public/clients/`. Se muestran atenuados y en escala de grises sobre el azul marino, así que hacen falta versiones claras o con fondo transparente para que se lean. `published: true` solo con el OK del cliente. Sin clientes publicados no hay sección ni ancla `#clientes`.
-- **WhatsApp:** completar `whatsappNumber` en `src/content/site.ts` (con código de país, por ejemplo solo dígitos; `whatsappHref` descarta todo lo que no es dígito y necesita al menos 8). Con número aparece el bloque "WhatsApp" en el contacto de la home y de `/contacto`; sin número no aparece nada.
+- **WhatsApp:** completar `whatsappNumber` en `src/content/site.ts` (con código de país, por ejemplo solo dígitos; `whatsappHref` descarta todo lo que no es dígito y necesita al menos 8). Con número aparece el bloque "WhatsApp" en el contacto de la home, de `/contacto` y de las cuatro páginas de solución (todas renderizan `ContactSection` con el número por defecto); sin número no aparece nada.
 
 ### Pendientes de esta tarea
 
