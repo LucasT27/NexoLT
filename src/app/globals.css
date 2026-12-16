@@ -1048,8 +1048,8 @@ p {
 }
 
 /* --- Problems --- */
-/* A white board: a navy list of five topics (a column from 768px, a
-   scrolling row below) and a panel with the problem and a possible
+/* A white board: a navy list of five topics (a column from 768px, pills
+   that wrap below, so all five stay in sight) and a panel with the problem and a possible
    solution for the chosen one. */
 .problems__board {
   overflow: hidden;
@@ -1067,21 +1067,17 @@ p {
 
 .problems__tabs {
   display: flex;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px;
   background: var(--navy-deep);
-  scrollbar-width: none;
-}
-
-.problems__tabs::-webkit-scrollbar {
-  display: none;
 }
 
 @media (min-width: 768px) {
   .problems__tabs {
     flex-direction: column;
-    gap: 4px;
+    flex-wrap: nowrap;
     padding: 16px 12px;
-    overflow-x: visible;
   }
 }
 
@@ -1111,6 +1107,21 @@ p {
 
 .problems__tab svg {
   flex: none;
+}
+
+/* Below 768px the pills shrink a little so the five fit in two rows at 320px. */
+@media (max-width: 767.98px) {
+  .problems__tab {
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .problems__tab svg {
+    width: 16px;
+    height: 16px;
+  }
 }
 
 .problems__tab[aria-selected='true'] {
@@ -2347,9 +2358,12 @@ textarea {
 
 .portfolio__layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
 }
 
+/* min-width 0: the pill row scrolls inside instead of widening the page. */
+.portfolio__picker,
 .portfolio__stage {
   min-width: 0;
 }
