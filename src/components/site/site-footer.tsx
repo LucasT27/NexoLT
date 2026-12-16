@@ -29,7 +29,7 @@ export function SiteFooter({ showProjects = publishedProjects().length > 0 }: { 
           </ul>
         </nav>
 
-        <nav aria-label="Contacto y redes">
+        <nav aria-label={showProjects ? 'Proyectos, contacto y redes' : 'Contacto y redes'}>
           <ul className="site-footer__links">
             {showProjects && (
               <li>

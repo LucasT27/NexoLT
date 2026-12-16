@@ -38,4 +38,15 @@ describe('SiteFooter', () => {
     render(<SiteFooter showProjects />);
     expect(screen.getByRole('link', { name: 'Proyectos' })).toHaveAttribute('href', '/#proyectos');
   });
+
+  it('names the second nav after what it holds', () => {
+    const { unmount } = render(<SiteFooter showProjects={false} />);
+    expect(screen.getByRole('navigation', { name: 'Contacto y redes' })).toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Proyectos, contacto y redes' })).not.toBeInTheDocument();
+    unmount();
+    render(<SiteFooter showProjects />);
+    const nav = screen.getByRole('navigation', { name: 'Proyectos, contacto y redes' });
+    expect(nav).toContainElement(screen.getByRole('link', { name: 'Proyectos' }));
+    expect(screen.queryByRole('navigation', { name: 'Contacto y redes' })).not.toBeInTheDocument();
+  });
 });
