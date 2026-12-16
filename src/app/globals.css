@@ -753,6 +753,17 @@ p {
   color: var(--on-dark-muted);
 }
 
+.site-footer__bar a {
+  margin-left: 12px;
+  color: var(--on-dark-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer__bar a:hover {
+  color: var(--on-dark);
+}
+
 @media (max-width: 767.98px) {
   /* Clear the floating buttons stack (up arrow, gap, WhatsApp, offset). */
   .site-footer__bar {
@@ -1859,6 +1870,44 @@ textarea {
   }
 }
 
+/* --- Privacy page --- */
+.legal__body {
+  max-width: 760px;
+}
+
+.legal__body h2 {
+  margin: 36px 0 10px;
+  font-size: 20px;
+}
+
+.legal__body h2:first-child {
+  margin-top: 0;
+}
+
+.legal__body p,
+.legal__body li {
+  color: var(--text);
+  line-height: 1.65;
+}
+
+.legal__body a {
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal__aaip {
+  margin-top: 40px;
+  padding: 16px 18px;
+  border-left: 3px solid var(--accent-deep);
+  background: var(--page-alt);
+  font-size: 14px;
+}
+
+.legal__updated {
+  font-size: 14px;
+}
+
 /* --- Contact --- */
 /* The home's last section and /contacto: the real channels in a row of
    three, then the form at the width of the shell, then who answers. Red
@@ -2025,6 +2074,45 @@ textarea {
 .contact-field__error svg {
   flex: none;
   margin-top: 1px;
+}
+
+/* Consent: the box sits beside its text, the error below both. */
+.contact-consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  align-items: start;
+}
+
+.contact-consent__box {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--accent-deep);
+}
+
+.contact-consent__label {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.contact-consent__label a {
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-consent__error {
+  grid-column: 2;
+}
+
+/* The AAIP legend Res. 14/2018 requires next to the form. */
+.contact-form__legal {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
 }
 
 .contact-form__actions {

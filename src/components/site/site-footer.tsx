@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
+import { PRIVACY_PATH } from '@/content/legal';
 import { slogan, socialLinks, whatsappHref, whatsappNumber } from '@/content/site';
 import { solutionPath, solutions } from '@/content/solutions';
 import { publishedProjects } from '@/content/projects';
@@ -93,7 +94,9 @@ export function SiteFooter({
 
       <div className="site-footer__bar">
         <div className="shell">
-          <p>© {new Date().getFullYear()} SDT. Todos los derechos reservados.</p>
+          <p>
+            © {new Date().getFullYear()} SDT. Todos los derechos reservados. <Link href={PRIVACY_PATH}>Privacidad</Link>
+          </p>
         </div>
       </div>
     </footer>

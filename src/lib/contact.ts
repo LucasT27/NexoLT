@@ -9,10 +9,17 @@ export const MESSAGE_MAX_LENGTH = 5000;
 /** After this long without an answer the send counts as failed. */
 export const SUBMIT_TIMEOUT_MS = 15_000;
 
-export type ContactFields = { nombre: string; email: string; problema: ProblemId | 'otro' | ''; mensaje: string };
+export type ContactFields = {
+  nombre: string;
+  email: string;
+  problema: ProblemId | 'otro' | '';
+  mensaje: string;
+  /** The visitor ticked the consent box (Ley 25.326 arts. 5 and 12). */
+  acepto: boolean;
+};
 
 /** Fields that can be invalid; the problem is optional. In form order. */
-export type ContactField = 'nombre' | 'email' | 'mensaje';
+export type ContactField = 'nombre' | 'email' | 'mensaje' | 'acepto';
 
 export type ContactValidation = { ok: true } | { ok: false; field: ContactField; message: string };
 
@@ -20,12 +27,13 @@ export type ContactErrors = Partial<Record<ContactField, string>>;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export const CONTACT_FIELDS: readonly ContactField[] = ['nombre', 'email', 'mensaje'];
+export const CONTACT_FIELDS: readonly ContactField[] = ['nombre', 'email', 'mensaje', 'acepto'];
 
 const rules: Record<ContactField, { valid(fields: ContactFields): boolean; message: string }> = {
   nombre: { valid: (f) => f.nombre.trim().length >= 2, message: 'Ingresá un nombre válido.' },
   email: { valid: (f) => EMAIL_PATTERN.test(f.email.trim()), message: 'Ingresá un email válido.' },
-  mensaje: { valid: (f) => f.mensaje.trim().length >= 10, message: 'Contá un poco más sobre tu consulta.' }
+  mensaje: { valid: (f) => f.mensaje.trim().length >= 10, message: 'Contá un poco más sobre tu consulta.' },
+  acepto: { valid: (f) => f.acepto, message: 'Para enviar, marcá que aceptás el uso de estos datos.' }
 };
 
 /** The message for one field, or null when it is fine. */
@@ -71,6 +79,8 @@ export function buildContactPayload(
     mensaje: fields.mensaje.trim(),
     problema: problemText(fields.problema),
     origen: ctx.origin ?? '',
+    // A record, in the email itself, that the visitor gave consent.
+    privacidad: fields.acepto ? 'aceptada' : '',
     _gotcha: ctx.gotcha
   };
 }

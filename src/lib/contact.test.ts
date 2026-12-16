@@ -9,7 +9,7 @@ import {
   type ContactFields
 } from './contact';
 
-const ok: ContactFields = { nombre: 'Ana', email: 'ana@mail.com', problema: '', mensaje: 'Necesito ordenar el stock' };
+const ok: ContactFields = { nombre: 'Ana', email: 'ana@mail.com', problema: '', mensaje: 'Necesito ordenar el stock', acepto: true };
 
 describe('validateContact', () => {
   it('validates name, email and message with the spec messages', () => {
@@ -41,17 +41,23 @@ describe('validateContact', () => {
   });
 
   it('reports the first invalid field in form order', () => {
-    expect(validateContact({ nombre: '', email: '', problema: '', mensaje: '' })).toMatchObject({ field: 'nombre' });
+    expect(validateContact({ nombre: '', email: '', problema: '', mensaje: '', acepto: false })).toMatchObject({ field: 'nombre' });
+    expect(validateContact({ ...ok, acepto: false })).toEqual({
+      ok: false,
+      field: 'acepto',
+      message: 'Para enviar, marcá que aceptás el uso de estos datos.'
+    });
     expect(validateContact({ ...ok, email: 'x', mensaje: '' })).toMatchObject({ field: 'email' });
   });
 });
 
 describe('collectContactErrors', () => {
   it('lists every invalid field with its message, and nothing when all is valid', () => {
-    expect(collectContactErrors({ nombre: '', email: 'nope', problema: '', mensaje: '' })).toEqual({
+    expect(collectContactErrors({ nombre: '', email: 'nope', problema: '', mensaje: '', acepto: false })).toEqual({
       nombre: 'Ingresá un nombre válido.',
       email: 'Ingresá un email válido.',
-      mensaje: 'Contá un poco más sobre tu consulta.'
+      mensaje: 'Contá un poco más sobre tu consulta.',
+      acepto: 'Para enviar, marcá que aceptás el uso de estos datos.'
     });
     expect(collectContactErrors(ok)).toEqual({});
   });
@@ -60,7 +66,7 @@ describe('collectContactErrors', () => {
 describe('buildContactPayload', () => {
   it('builds the Formspree payload with problem phrase and origin', () => {
     const p = buildContactPayload(
-      { nombre: 'Ana', email: 'ana@mail.com', problema: 'stock', mensaje: 'Hola, necesito ayuda' },
+      { nombre: 'Ana', email: 'ana@mail.com', problema: 'stock', mensaje: 'Hola, necesito ayuda', acepto: true },
       { origin: 'mail:talleres', gotcha: '' }
     );
     expect(p).toEqual({
@@ -69,11 +75,12 @@ describe('buildContactPayload', () => {
       mensaje: 'Hola, necesito ayuda',
       problema: 'El stock nunca coincide con lo que hay.',
       origen: 'mail:talleres',
+      privacidad: 'aceptada',
       _gotcha: ''
     });
     expect(
       buildContactPayload(
-        { nombre: 'Ana', email: 'a@b.co', problema: 'otro', mensaje: 'xxxxxxxxxxxx' },
+        { nombre: 'Ana', email: 'a@b.co', problema: 'otro', mensaje: 'xxxxxxxxxxxx', acepto: true },
         { origin: null, gotcha: '' }
       )
     ).toMatchObject({ problema: 'Otro', origen: '' });
@@ -89,7 +96,7 @@ describe('buildContactPayload', () => {
 
   it('trims the typed text and passes the honeypot through', () => {
     const p = buildContactPayload(
-      { nombre: '  Ana ', email: ' ana@mail.com ', problema: '', mensaje: '\nNecesito ordenar el stock  ' },
+      { nombre: '  Ana ', email: ' ana@mail.com ', problema: '', mensaje: '\nNecesito ordenar el stock  ', acepto: true },
       { origin: null, gotcha: 'bot' }
     );
     expect(p).toMatchObject({ nombre: 'Ana', email: 'ana@mail.com', mensaje: 'Necesito ordenar el stock', _gotcha: 'bot' });

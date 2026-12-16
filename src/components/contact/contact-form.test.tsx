@@ -37,6 +37,7 @@ const nameInput = () => screen.getByLabelText('Nombre');
 const emailInput = () => screen.getByLabelText('Email');
 const problemSelect = () => screen.getByLabelText(/¿Qué te pasa\?/) as HTMLSelectElement;
 const messageInput = () => screen.getByLabelText('Mensaje');
+const consentBox = () => screen.getByRole('checkbox', { name: /Acepto que estos datos se usen/ });
 const submitButton = () => screen.getByRole('button', { name: /Enviar consulta|Enviando…/ });
 const honeypot = (container: HTMLElement) => container.querySelector<HTMLInputElement>('input[name="_gotcha"]')!;
 
@@ -44,6 +45,7 @@ async function fillValid(user: ReturnType<typeof userEvent.setup>) {
   await user.type(nameInput(), 'Ana');
   await user.type(emailInput(), 'ana@mail.com');
   await user.type(messageInput(), 'Necesito ordenar el stock');
+  await user.click(consentBox());
 }
 
 function sentBody(fetchMock: ReturnType<typeof vi.fn>): Record<string, string> {
@@ -94,6 +96,27 @@ describe('ContactForm: fields', () => {
     expect(form).toHaveAttribute('action', 'https://formspree.io/f/mbdwbgag');
     expect(messageInput()).toHaveAttribute('maxlength', '5000');
   });
+
+  it('asks for consent, links the privacy page in a new tab and shows the AAIP legend', async () => {
+    const user = userEvent.setup();
+    renderForm();
+    expect(consentBox()).not.toBeChecked();
+    const link = screen.getByRole('link', { name: /política de privacidad/ });
+    expect(link).toHaveAttribute('href', '/privacidad');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(screen.getByText(/LA AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA/)).toBeInTheDocument();
+
+    await user.type(nameInput(), 'Ana');
+    await user.type(emailInput(), 'ana@mail.com');
+    await user.type(messageInput(), 'Necesito ordenar el stock');
+    await user.click(submitButton());
+    expect(consentBox()).toHaveFocus();
+    expect(consentBox()).toHaveAccessibleDescription('Para enviar, marcá que aceptás el uso de estos datos.');
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await user.click(consentBox());
+    expect(consentBox()).not.toHaveAttribute('aria-invalid');
+  });
 });
 
 describe('ContactForm: problem prefill', () => {
@@ -136,7 +159,8 @@ describe('ContactForm: validation', () => {
     const cases: [HTMLElement, string][] = [
       [nameInput(), 'Ingresá un nombre válido.'],
       [emailInput(), 'Ingresá un email válido.'],
-      [messageInput(), 'Contá un poco más sobre tu consulta.']
+      [messageInput(), 'Contá un poco más sobre tu consulta.'],
+      [consentBox(), 'Para enviar, marcá que aceptás el uso de estos datos.']
     ];
     for (const [field, message] of cases) {
       expect(field).toHaveAttribute('aria-invalid', 'true');
@@ -226,6 +250,7 @@ describe('ContactForm: sending', () => {
       mensaje: 'Necesito ordenar el stock',
       problema: 'Los reclamos y consultas de los clientes se pierden entre mensajes.',
       origen: 'mail:talleres',
+      privacidad: 'aceptada',
       _gotcha: ''
     });
 

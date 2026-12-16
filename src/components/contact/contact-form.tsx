@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FocusEvent, type FormEvent, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { Check, CircleAlert, LoaderCircle } from 'lucide-react';
+import { AAIP_LEGEND, PRIVACY_PATH } from '@/content/legal';
 import { problems } from '@/content/problems';
 import {
   buildContactPayload,
@@ -23,7 +24,8 @@ type Status = 'idle' | 'sending' | 'error' | 'sent';
 const SENDING_TEXT = 'Enviando consulta…';
 const ERROR_TEXT = 'No se pudo enviar la consulta. Probá de nuevo en unos segundos.';
 
-type TextFields = Pick<ContactFields, ContactField>;
+type TextField = Exclude<ContactField, 'acepto'>;
+type TextFields = Pick<ContactFields, TextField>;
 type TextControl = HTMLInputElement | HTMLTextAreaElement;
 
 type FieldProps = { id: string; label: string; hint?: string; error?: string; children: ReactNode };
@@ -69,6 +71,7 @@ export function ContactForm() {
   const [text, setText] = useState<TextFields>({ nombre: '', email: '', mensaje: '' });
   // null until the visitor picks in the select; meanwhile it follows the page.
   const [picked, setPicked] = useState<ContactFields['problema'] | null>(null);
+  const [accepted, setAccepted] = useState(false);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [attempted, setAttempted] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
@@ -79,7 +82,7 @@ export function ContactForm() {
   const controlRefs = useRef<Partial<Record<ContactField, TextControl | null>>>({});
 
   const problema = picked ?? (state.problemChosen ? state.problemId : '');
-  const fields: ContactFields = { ...text, problema };
+  const fields: ContactFields = { ...text, problema, acepto: accepted };
   const sending = status === 'sending';
   const sent = status === 'sent';
 
@@ -89,12 +92,12 @@ export function ContactForm() {
   }, [sent]);
 
   function onTextChange(event: ChangeEvent<TextControl>) {
-    const name = event.target.name as ContactField;
+    const name = event.target.name as TextField;
     const next = { ...text, [name]: event.target.value };
     setText(next);
     // A flagged field drops its message as soon as it is fixed; new
     // messages only appear on blur or submit, never mid-typing.
-    if (errors[name] && !fieldError(name, { ...next, problema })) {
+    if (errors[name] && !fieldError(name, { ...next, problema, acepto: accepted })) {
       setErrors((current) => ({ ...current, [name]: undefined }));
     }
   }
@@ -138,7 +141,18 @@ export function ContactForm() {
     setStatus(ok ? 'sent' : 'error');
   }
 
-  const textProps = (name: ContactField) => ({
+  function onConsentChange(event: ChangeEvent<HTMLInputElement>) {
+    const checked = event.target.checked;
+    setAccepted(checked);
+    if (errors.acepto && checked) setErrors((current) => ({ ...current, acepto: undefined }));
+  }
+
+  const invalidProps = (name: ContactField) => ({
+    'aria-invalid': errors[name] ? true : undefined,
+    'aria-describedby': errors[name] ? `${idFor(name)}-error` : undefined
+  });
+
+  const textProps = (name: TextField) => ({
     id: idFor(name),
     name,
     value: text[name],
@@ -148,8 +162,7 @@ export function ContactForm() {
     ref: (node: TextControl | null) => {
       controlRefs.current[name] = node;
     },
-    'aria-invalid': errors[name] ? true : undefined,
-    'aria-describedby': errors[name] ? `${idFor(name)}-error` : undefined
+    ...invalidProps(name)
   });
 
   return (
@@ -191,6 +204,38 @@ export function ContactForm() {
             <textarea {...textProps('mensaje')} rows={5} maxLength={MESSAGE_MAX_LENGTH} />
           </Field>
 
+          <div className="contact-consent">
+            <input
+              id={idFor('acepto')}
+              className="contact-consent__box"
+              name="acepto"
+              type="checkbox"
+              required
+              checked={accepted}
+              onChange={onConsentChange}
+              onBlur={onTextBlur}
+              ref={(node) => {
+                controlRefs.current.acepto = node;
+              }}
+              {...invalidProps('acepto')}
+            />
+            <label className="contact-consent__label" htmlFor={idFor('acepto')}>
+              Acepto que estos datos se usen para responder la consulta y se envíen a Formspree (Estados Unidos), según
+              la{' '}
+              <a href={PRIVACY_PATH} target="_blank" rel="noopener">
+                política de privacidad
+                <span className="visually-hidden"> (se abre en una pestaña nueva)</span>
+              </a>
+              .
+            </label>
+            {errors.acepto ? (
+              <p id={`${idFor('acepto')}-error`} className="contact-field__error contact-consent__error">
+                <CircleAlert size={15} strokeWidth={1.75} aria-hidden="true" />
+                {errors.acepto}
+              </p>
+            ) : null}
+          </div>
+
           {/* Honeypot: off screen, out of the tab order and of the accessibility tree. */}
           <div className="bot-field" aria-hidden="true">
             <label htmlFor={idFor('gotcha')}>No completar</label>
@@ -209,6 +254,8 @@ export function ContactForm() {
               )}
             </button>
           </div>
+
+          <p className="contact-form__legal">{AAIP_LEGEND}</p>
         </form>
       )}
 
