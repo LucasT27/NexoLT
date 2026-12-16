@@ -13,15 +13,16 @@ describe('SiteHeader', () => {
     window.scrollY = 0;
   });
 
-  it('lists Inicio, Servicios, Soluciones and Contacto, plus Proyectos when one is published', () => {
-    expect(navItems(false).map((i) => i.label)).toEqual(['Inicio', 'Servicios', 'Soluciones', 'Contacto']);
-    expect(navItems(true).map((i) => i.label)).toEqual(['Inicio', 'Servicios', 'Soluciones', 'Proyectos', 'Contacto']);
+  it('lists Inicio, Soluciones and Contacto, plus Proyectos when one is published', () => {
+    expect(navItems(false).map((i) => i.label)).toEqual(['Inicio', 'Soluciones', 'Contacto']);
+    expect(navItems(true).map((i) => i.label)).toEqual(['Inicio', 'Soluciones', 'Proyectos', 'Contacto']);
   });
 
   it('links to the home sections on the home, and back to the home elsewhere', () => {
     const { unmount } = render(<SiteHeader />);
     expect(screen.getByRole('link', { name: 'Inicio' })).toHaveAttribute('href', '#inicio');
-    expect(screen.getByRole('link', { name: 'Servicios' })).toHaveAttribute('href', '#servicios');
+    expect(screen.queryByRole('link', { name: 'Servicios' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Todas las soluciones' })).toHaveAttribute('href', '#servicios');
     expect(screen.getByRole('link', { name: 'Contacto' })).toHaveAttribute('href', '#contacto');
     expect(screen.getByRole('link', { name: 'SDT, inicio' })).toHaveAttribute('href', '#inicio');
     unmount();
@@ -29,7 +30,7 @@ describe('SiteHeader', () => {
     vi.mocked(usePathname).mockReturnValue('/otra');
     render(<SiteHeader />);
     expect(screen.getByRole('link', { name: 'Inicio' })).toHaveAttribute('href', '/');
-    expect(screen.getByRole('link', { name: 'Servicios' })).toHaveAttribute('href', '/#servicios');
+    expect(screen.getByRole('link', { name: 'Todas las soluciones' })).toHaveAttribute('href', '/#servicios');
     expect(screen.getByRole('link', { name: 'Contacto' })).toHaveAttribute('href', '/#contacto');
     expect(screen.getByRole('link', { name: 'SDT, inicio' })).toHaveAttribute('href', '/');
   });
@@ -47,7 +48,7 @@ describe('SiteHeader', () => {
       vi.mocked(usePathname).mockReturnValue(path);
       const { unmount } = render(<SiteHeader />);
       expect(screen.getByRole('link', { name: 'Contacto' })).toHaveAttribute('href', '#contacto');
-      expect(screen.getByRole('link', { name: 'Servicios' })).toHaveAttribute('href', '/#servicios');
+      expect(screen.getByRole('link', { name: 'Todas las soluciones' })).toHaveAttribute('href', '/#servicios');
       unmount();
     }
   });
@@ -65,7 +66,7 @@ describe('SiteHeader', () => {
 
   it('has no call-to-action button in the header', () => {
     render(<SiteHeader />);
-    expect(screen.queryByRole('link', { name: 'Contá tu problema' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Contá qué te pasa' })).toBeNull();
   });
 
   it('knows which pages hold the contact section', () => {
@@ -84,6 +85,7 @@ describe('SiteHeader', () => {
     await user.click(button);
     expect(button).toHaveAttribute('aria-expanded', 'true');
     const links = [
+      ['Todas las soluciones', '#servicios'],
       ['Sistemas de gestión', '/soluciones/sistemas-de-gestion'],
       ['Integraciones', '/soluciones/integraciones'],
       ['Webs y tiendas', '/soluciones/webs-y-tiendas'],
@@ -149,7 +151,7 @@ describe('SiteHeader', () => {
     expect(header).toHaveAttribute('data-solid', 'false');
 
     await user.click(button);
-    await user.click(screen.getByRole('link', { name: 'Servicios' }));
+    await user.click(screen.getByRole('link', { name: 'Inicio' }));
     expect(button).toHaveAttribute('aria-expanded', 'false');
   });
 
@@ -164,7 +166,7 @@ describe('SiteHeader', () => {
     const button = screen.getByRole('button', { name: 'Menú' });
     await user.click(button);
     expect(button).toHaveAttribute('aria-expanded', 'true');
-    act(() => screen.getByRole('link', { name: 'Servicios' }).focus());
+    act(() => screen.getByRole('link', { name: 'Inicio' }).focus());
     expect(button).toHaveAttribute('aria-expanded', 'true');
     act(() => button.focus());
     expect(button).toHaveAttribute('aria-expanded', 'true');

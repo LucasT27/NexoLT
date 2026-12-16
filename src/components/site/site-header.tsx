@@ -54,7 +54,7 @@ export function SiteHeader({ showProjects = publishedProjects().length > 0 }: { 
   const onHome = pathname === '/';
   const overlays = headerOverlaysPage(pathname);
   const solid = !overlays || scrolled || open;
-  const toSection = (hash: string) => (hash === '#inicio' ? (onHome ? hash : '/') : onHome ? hash : `/${hash}`);
+  const toSection = (hash: '#inicio' | '#servicios' | '#proyectos' | '#contacto') => (hash === '#inicio' ? (onHome ? hash : '/') : onHome ? hash : `/${hash}`);
   const contactHref = hasContactSection(pathname) ? '#contacto' : '/#contacto';
 
   useEffect(() => {
@@ -147,6 +147,11 @@ export function SiteHeader({ showProjects = publishedProjects().length > 0 }: { 
                         <ChevronDown className="site-nav__chevron" size={16} strokeWidth={2} aria-hidden="true" />
                       </button>
                       <ul id={SUBMENU_ID} className="site-nav__submenu">
+                        <li>
+                          <HeaderLink className="site-nav__sublink" href={toSection('#servicios')} onClick={close}>
+                            Todas las soluciones
+                          </HeaderLink>
+                        </li>
                         {solutions.map((solution) => (
                           <li key={solution.slug}>
                             <HeaderLink className="site-nav__sublink" href={solutionPath(solution.slug)} onClick={close}>

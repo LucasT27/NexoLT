@@ -1,59 +1,75 @@
 import type { ModuleId } from './modules';
 
-export type ProblemId = 'stock' | 'planillas' | 'repetitivo' | 'online' | 'integraciones' | 'turnos' | 'consorcios';
+export type ProblemId =
+  | 'stock'
+  | 'planillas'
+  | 'numeros'
+  | 'turnos'
+  | 'consorcios'
+  | 'integraciones'
+  | 'repetitivo'
+  | 'online';
 
 export type Problem = {
   id: ProblemId;
+  /** In the visitor's voice (first person), answering "¿Qué te pasa?". */
   phrase: string;
-  solution: string;
+  /** The line under the phrase: what changes once it is solved. */
+  outcome: string;
   modules: ModuleId[];
 };
 
+// The ids are kept: mail links use ?problema=turnos and ?problema=consorcios.
 export const problems: readonly Problem[] = [
   {
     id: 'stock',
-    phrase: 'El stock nunca coincide',
-    solution: 'Gestión de stock, ventas y caja',
+    phrase: 'El stock nunca coincide con lo que hay.',
+    outcome: 'Cada venta y cada compra mueven el stock solas.',
     modules: ['stock', 'ventas', 'caja']
   },
   {
     id: 'planillas',
-    phrase: 'Todo vive en planillas y WhatsApp',
-    solution: 'Sistema centralizado con avisos automáticos',
+    phrase: 'Tengo los datos repartidos entre planillas, cuadernos y WhatsApp.',
+    outcome: 'Toda la información del negocio, ordenada y a mano.',
     modules: ['clientes', 'ventas', 'whatsapp', 'reportes']
   },
   {
-    id: 'repetitivo',
-    phrase: 'Pierdo horas en tareas repetitivas',
-    solution: 'Automatización de pasos y avisos',
-    modules: ['whatsapp', 'reportes', 'facturacion']
-  },
-  {
-    id: 'online',
-    phrase: 'No me encuentran ni me compran online',
-    solution: 'Web comercial o tienda online con cobro',
-    modules: ['tienda', 'ventas', 'stock']
-  },
-  {
-    id: 'integraciones',
-    phrase: 'Mis herramientas no se hablan',
-    solution: 'Integración entre MercadoLibre, MercadoPago, planillas y sistema',
-    modules: ['integraciones', 'ventas', 'stock']
+    id: 'numeros',
+    phrase: 'No sé bien cuánto vendí ni cuánto entró este mes.',
+    outcome: 'Ventas, caja y reportes muestran cómo viene el mes.',
+    modules: ['ventas', 'caja', 'reportes']
   },
   {
     id: 'turnos',
-    phrase: 'Turnos y órdenes de trabajo en papel',
-    solution: 'Sistema de turnos y órdenes (talleres, servicios)',
+    phrase: 'Los pedidos, turnos o trabajos se anotan en papel y se pierden.',
+    outcome: 'Cada pedido, turno o trabajo queda cargado, con su estado y su aviso.',
     modules: ['turnos', 'ordenes', 'clientes', 'whatsapp']
   },
   {
     id: 'consorcios',
-    phrase: 'Expensas y reclamos por todos lados',
-    solution: 'Gestión de consorcios: expensas, reclamos, avisos',
+    phrase: 'Los reclamos y consultas de los clientes se pierden entre mensajes.',
+    outcome: 'Cada consulta queda registrada, con quién la atiende y cómo sigue.',
     modules: ['expensas', 'reclamos', 'whatsapp']
+  },
+  {
+    id: 'integraciones',
+    phrase: 'Cargo lo mismo en MercadoLibre, en la planilla y en el sistema.',
+    outcome: 'Se carga una vez y los datos pasan solos de un lado al otro.',
+    modules: ['integraciones', 'ventas', 'stock']
+  },
+  {
+    id: 'repetitivo',
+    phrase: 'Pierdo horas en tareas que se repiten todos los días.',
+    outcome: 'El sistema se encarga y vos revisás.',
+    modules: ['whatsapp', 'reportes', 'facturacion']
+  },
+  {
+    id: 'online',
+    phrase: 'No me encuentran en internet o no puedo vender online.',
+    outcome: 'Tu negocio aparece en internet y te pueden comprar a cualquier hora.',
+    modules: ['tienda', 'ventas', 'stock']
   }
 ];
-
 
 export function isProblemId(value: unknown): value is ProblemId {
   return typeof value === 'string' && problems.some((p) => p.id === value);

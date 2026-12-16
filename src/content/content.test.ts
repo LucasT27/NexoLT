@@ -4,18 +4,27 @@ import path from 'node:path';
 import { problems, isProblemId, getProblem } from './problems';
 import { modules } from './modules';
 import { faqs, navItems, processSteps, whatsappNumber, whatsappHref } from './site';
-import { solutions, getSolution, solutionModules, type SolutionSlug } from './solutions';
+import { solutions, getSolution, solutionModules, solutionForProblem, type SolutionSlug } from './solutions';
 import { projects, publishedProjects, projectsForSolution, projectAddress, type Project } from './projects';
 import { clients, publishedClients, type Client } from './clients';
 
 const publicFileExists = (src: string) => existsSync(path.join(process.cwd(), 'public', src));
 
 describe('content catalogs', () => {
-  it('has the seven spec problems in order', () => {
-    expect(problems.map((p) => p.id)).toEqual(['stock', 'planillas', 'repetitivo', 'online', 'integraciones', 'turnos', 'consorcios']);
-    expect(problems.map((p) => p.phrase)).toEqual(['El stock nunca coincide', 'Todo vive en planillas y WhatsApp', 'Pierdo horas en tareas repetitivas', 'No me encuentran ni me compran online', 'Mis herramientas no se hablan', 'Turnos y órdenes de trabajo en papel', 'Expensas y reclamos por todos lados']);
-    expect(getProblem('stock').phrase).toBe('El stock nunca coincide');
-    expect(getProblem('consorcios').phrase).toBe('Expensas y reclamos por todos lados');
+  it('has the eight problems in order', () => {
+    expect(problems.map((p) => p.id)).toEqual(['stock', 'planillas', 'numeros', 'turnos', 'consorcios', 'integraciones', 'repetitivo', 'online']);
+    expect(problems.map((p) => p.phrase)).toEqual([
+      'El stock nunca coincide con lo que hay.',
+      'Tengo los datos repartidos entre planillas, cuadernos y WhatsApp.',
+      'No sé bien cuánto vendí ni cuánto entró este mes.',
+      'Los pedidos, turnos o trabajos se anotan en papel y se pierden.',
+      'Los reclamos y consultas de los clientes se pierden entre mensajes.',
+      'Cargo lo mismo en MercadoLibre, en la planilla y en el sistema.',
+      'Pierdo horas en tareas que se repiten todos los días.',
+      'No me encuentran en internet o no puedo vender online.'
+    ]);
+    expect(getProblem('stock').phrase).toBe('El stock nunca coincide con lo que hay.');
+    expect(getProblem('consorcios').outcome).toBe('Cada consulta queda registrada, con quién la atiende y cómo sigue.');
   });
   it('every suggested module exists', () => {
     const ids = new Set(modules.map((m) => m.id));
@@ -48,8 +57,8 @@ describe('content catalogs', () => {
     expect(isProblemId(undefined)).toBe(false);
   });
   it('navigation and process match the spec', () => {
-    expect(navItems(false).map((n) => n.label)).toEqual(['Inicio', 'Servicios', 'Soluciones', 'Contacto']);
-    expect(navItems(true).map((n) => n.label)).toEqual(['Inicio', 'Servicios', 'Soluciones', 'Proyectos', 'Contacto']);
+    expect(navItems(false).map((n) => n.label)).toEqual(['Inicio', 'Soluciones', 'Contacto']);
+    expect(navItems(true).map((n) => n.label)).toEqual(['Inicio', 'Soluciones', 'Proyectos', 'Contacto']);
     expect(processSteps.map((s) => s.title)).toEqual(['Diagnóstico', 'Diseño', 'Desarrollo', 'Acompañamiento']);
   });
   it('FAQ answers never open with a bare "Sí."', () => {
@@ -61,19 +70,27 @@ describe('content catalogs', () => {
     expect(copy).not.toMatch(/potenci|soluciones integrales|transformación digital/i);
   });
 
-  it('every problem belongs to exactly one solution', () => {
-    for (const p of problems) expect(solutions.filter((s) => s.problemIds.includes(p.id))).toHaveLength(1);
+  it('every problem belongs to at least one solution', () => {
+    for (const p of problems) expect(solutions.some((s) => s.problemIds.includes(p.id))).toBe(true);
   });
-  it('a solution preselects a problem only when it has one', () => {
+  it('solutionForProblem returns the first solution, in catalog order, that covers the problem', () => {
+    const slugOf = (id: Parameters<typeof solutionForProblem>[0]) => solutionForProblem(id).slug;
+    for (const id of ['stock', 'planillas', 'numeros', 'turnos', 'consorcios'] as const) expect(slugOf(id)).toBe('sistemas-de-gestion');
+    expect(slugOf('integraciones')).toBe('integraciones');
+    expect(slugOf('online')).toBe('webs-y-tiendas');
+    expect(slugOf('repetitivo')).toBe('automatizaciones');
+  });
+  it('a solution preselects a problem only when it is its own', () => {
+    expect(solutions.map((s) => s.contactProblem)).toEqual([null, 'integraciones', 'online', 'repetitivo']);
     for (const s of solutions) {
-      expect(s.contactProblem).toBe(s.problemIds.length === 1 ? s.problemIds[0] : null);
+      if (s.contactProblem) expect(solutionForProblem(s.contactProblem).slug).toBe(s.slug);
     }
   });
   it('solution modules follow the catalog order', () => {
     const mods = (slug: SolutionSlug) => solutionModules(getSolution(slug)!);
-    expect(mods('integraciones')).toEqual(['stock', 'ventas', 'integraciones']);
-    expect(mods('webs-y-tiendas')).toEqual(['stock', 'ventas', 'tienda']);
-    expect(mods('automatizaciones')).toEqual(['facturacion', 'reportes', 'whatsapp']);
+    expect(mods('integraciones')).toEqual(['stock', 'ventas', 'clientes', 'reportes', 'whatsapp', 'integraciones']);
+    expect(mods('webs-y-tiendas')).toEqual(['stock', 'ventas', 'caja', 'tienda']);
+    expect(mods('automatizaciones')).toEqual(['ventas', 'caja', 'facturacion', 'reportes', 'whatsapp']);
     expect(mods('sistemas-de-gestion')).toEqual(['stock', 'ventas', 'caja', 'clientes', 'turnos', 'ordenes', 'expensas', 'reclamos', 'reportes', 'whatsapp']);
   });
   it('getSolution rejects unknown slugs', () => {

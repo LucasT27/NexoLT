@@ -118,7 +118,7 @@ La marca pasa de NexoLT a **SDT** y la paleta pasa a los colores del logo nuevo.
 
 ### Qué cambió
 
-1. **Nombre:** títulos ("SDT · Soluciones IT a medida para tu negocio", "Contacto · SDT"), `og:site_name` ("SDT"), nombre de los links al inicio del encabezado y el pie ("SDT, inicio"), texto alternativo del logo ("SDT") y de la imagen social ("SDT: Dejá las planillas. Tu negocio en un solo sistema."). `PRODUCT.md` y `README.md` dicen SDT.
+1. **Nombre:** títulos ("SDT · Soluciones IT a medida para tu negocio", "Contacto · SDT"), `og:site_name` ("SDT"), nombre de los links al inicio del encabezado y el pie ("SDT, inicio"), texto alternativo del logo ("SDT") y de la imagen social ("SDT: Todo tu negocio, en un solo lugar."). `PRODUCT.md` y `README.md` dicen SDT.
 2. **Logo:** el vector aprobado está en `public/brand/sdt-logo.svg`, sin tocar. `Logo` lo muestra como imagen de 22 × 89 px en el encabezado y el pie. Sale el logotipo de texto "Nexo" + "LT" en cian.
 3. **Paleta:** tokens nuevos en `globals.css` (tabla abajo). El azul petróleo del logo entra como `--accent-deep`: la cara del cian.
 4. **Literales copiados a tokens:** la selección de texto, el fondo del encabezado, las sombras y los respaldos del formulario usaban `rgba(...)` copiados; ahora leen `--accent-deep`, `--bg-rgb`, `--shadow-rgb`, `--problem-rgb` y `--solved-rgb`. Los tres rellenos "cian al 11–12 %" de los controles elegidos y la caja del sistema pasan a `--accent-fill`.
@@ -365,6 +365,60 @@ Las seis fotos están bajo la Unsplash License: uso comercial libre y sin atribu
 
 ### Pendientes
 
-- Revisar los textos nuevos de arriba y la descripción de la página (la meta de `src/app/layout.tsx`: "Sistemas de gestión, integraciones, webs y automatizaciones a medida para pymes y emprendimientos de Argentina. Contá tu problema y la respuesta llega a tu email.").
+- Revisar los textos nuevos de arriba y la descripción de la página (la meta de `src/app/layout.tsx`: "Sistemas de gestión, integraciones, webs y automatizaciones a medida para pymes y emprendimientos de Argentina. Contá qué te pasa y la respuesta llega a tu email.").
 - Las fotos son de archivo: reemplazarlas por fotos propias cuando existan.
 - Hecho el 2026-12-16: recorrido en el navegador a 320, 390, 768 y 1440 px de `/`, `/soluciones/integraciones`, `/contacto` y una ruta inexistente. Encontró y se corrigió: el 404 claro, el título de la banda a 320 px, el espacio libre del pie, el contraste de la banda con foto y el botón "Volver arriba" (no hacía nada).
+
+### Textos revisados (2026-12-16)
+
+Revisión de textos aprobada por el dueño, más una sección nueva en la home. Las listas de textos de las secciones anteriores quedan como registro de su momento; para el estado actual vale esta lista. Todo está en voseo, sin "nosotros", y solo se muestra "SDT".
+
+**Sección nueva "¿Te pasa algo de esto?"** (`#problemas`, entre el hero y la presentación; `src/components/problems/problems-section.tsx`). Bajada: "Algunas trabas de todos los días. Elegí la que se parezca a la tuya." Una tarjeta por problema, con su frase, su resultado y el link "Ver <solución en minúscula>" a la página de la solución que lo cubre (`solutionForProblem`, la primera solución del catálogo que lo incluye).
+
+**Problemas** (`src/content/problems.ts`). Los ids se mantienen porque los mails llevan `?problema=turnos` y `?problema=consorcios`. `numeros` es nuevo. El campo `solution` pasó a llamarse `outcome`. Las frases están en primera persona porque son la voz del visitante, que contesta "¿Qué te pasa?"; el sitio nunca habla en primera persona. El selector del formulario lista estas 8 frases y "Otro".
+
+| id | Frase | Resultado (`outcome`) |
+| --- | --- | --- |
+| `stock` | El stock nunca coincide con lo que hay. | Cada venta y cada compra mueven el stock solas. |
+| `planillas` | Tengo los datos repartidos entre planillas, cuadernos y WhatsApp. | Toda la información del negocio, ordenada y a mano. |
+| `numeros` (nuevo) | No sé bien cuánto vendí ni cuánto entró este mes. | Ventas, caja y reportes muestran cómo viene el mes. |
+| `turnos` | Los pedidos, turnos o trabajos se anotan en papel y se pierden. | Cada pedido, turno o trabajo queda cargado, con su estado y su aviso. |
+| `consorcios` | Los reclamos y consultas de los clientes se pierden entre mensajes. | Cada consulta queda registrada, con quién la atiende y cómo sigue. |
+| `integraciones` | Cargo lo mismo en MercadoLibre, en la planilla y en el sistema. | Se carga una vez y los datos pasan solos de un lado al otro. |
+| `repetitivo` | Pierdo horas en tareas que se repiten todos los días. | El sistema se encarga y vos revisás. |
+| `online` | No me encuentran en internet o no puedo vender online. | Tu negocio aparece en internet y te pueden comprar a cualquier hora. |
+
+**Soluciones** (`src/content/solutions.ts`)
+- Problemas de cada una: sistemas de gestión = `stock`, `planillas`, `numeros`, `turnos`, `consorcios`; integraciones = `integraciones`, `planillas`; webs y tiendas = `online`, `stock`; automatizaciones = `repetitivo`, `numeros`. Un problema puede estar en más de una solución; los módulos de cada página salen de la unión de sus problemas. El problema que preselecciona el formulario (`contactProblem`) no cambia.
+- Bajadas (`tagline`): "para el día a día del negocio", "para no cargar dos veces", "para vender por internet", "para ganar tiempo".
+- Introducción de sistemas de gestión: "Stock, ventas, caja, clientes y turnos, conectados en un mismo sistema." Las otras tres no cambian.
+- Página de solución: "Lo que se suele trabar" pasa a "¿Te pasa algo de esto?" y "Ver todos los servicios" a "Ver todas las soluciones".
+
+**Módulos** (`src/content/modules.ts`)
+- Clientes: "Los datos y el historial de cada cliente, siempre a mano."
+- Facturación: "Cada venta genera su comprobante."
+- Integraciones: el rótulo pasa a "MercadoLibre y MercadoPago"; resumen "Las ventas y los cobros de MercadoLibre y MercadoPago entran solos al sistema."
+- Tienda: el rótulo pasa a "Pedidos online"; resumen "Los pedidos de tu tienda entran al sistema con el stock y el cobro al día."
+
+**Hero y titular** (`src/content/site.ts`)
+- Titular: "Todo tu negocio, en un solo lugar." (antes "Dejá las planillas. Tu negocio en un solo sistema."). La imagen social y su texto alternativo lo toman de ahí.
+- Diapositiva 1, bajada: "Sin datos repartidos entre planillas, cuadernos y WhatsApp. Se arma según cómo trabajás y se conecta con lo que ya usás. Nada enlatado." Botones "Contá qué te pasa" y "Ver soluciones".
+- Diapositiva 2, rótulo "integraciones"; bajada "Tus planillas, MercadoLibre, MercadoPago y WhatsApp, con los mismos datos y sin cargar nada dos veces." Botones "Contá qué te pasa" y "Ver integraciones".
+
+**Presentación**
+- Texto: "SDT diseña y construye sistemas de gestión, integraciones, webs y automatizaciones para pymes y emprendimientos de Argentina, de la primera charla a la puesta en marcha."
+- Puntos: "Una sola persona de punta a punta", "Entregado por etapas", "Se sigue ajustando con el uso".
+- La línea "La misma persona que lee tu consulta diseña y construye la solución." sale de la presentación y se elimina (`onePersonLine`). La frase sobre quién responde queda una sola vez, cerrando el contacto (`onePersonClose`). El test de la home pasa de dos lugares a uno.
+
+**Proceso:** solo cambia "Diseño": "Antes de construir nada, ves cómo van a ser las pantallas y los avisos."
+
+**Navegación**
+- Se quita "Servicios". Orden: Inicio, Soluciones (desplegable), Proyectos (solo con un proyecto publicado), Contacto.
+- El desplegable de Soluciones, en la barra y en el cajón del celular, empieza con "Todas las soluciones", que lleva a `#servicios` de la home (desde otras páginas, a `/#servicios`).
+
+**Secciones y llamados**
+- Sección de soluciones de la home (`#servicios`, el id se mantiene porque las redirecciones y los links lo usan): título "Soluciones", bajada "Cuatro tipos de solución que se pueden combinar entre sí."; el bloque "Qué se puede armar" pasa a "Algunos ejemplos de lo que se puede armar".
+- Todos los "Contá tu problema" pasan a "Contá qué te pasa": botones del hero, botón del pie y la descripción de la página (meta de `src/app/layout.tsx`: "... Contá qué te pasa y la respuesta llega a tu email.").
+- Introducción de contacto: "Alcanza con contar qué te pasa: no hace falta tener todo definido. La respuesta llega a tu email."
+
+**Pendiente para el dueño:** revisar esta lista. Queda sin cambiar el título de la sección de contacto en `/contacto` ("Contá qué se traba en tu negocio") y la pregunta del pie ("¿Algo se traba en tu negocio?").

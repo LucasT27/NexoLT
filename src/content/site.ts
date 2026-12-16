@@ -1,11 +1,10 @@
 export type NavItem =
-  | { kind: 'link'; label: string; href: '#inicio' | '#servicios' | '#proyectos' | '#contacto' }
+  | { kind: 'link'; label: string; href: '#inicio' | '#proyectos' | '#contacto' }
   | { kind: 'solutions'; label: 'Soluciones' };
 
 export function navItems(showProjects: boolean): readonly NavItem[] {
   return [
     { kind: 'link', label: 'Inicio', href: '#inicio' },
-    { kind: 'link', label: 'Servicios', href: '#servicios' },
     { kind: 'solutions', label: 'Soluciones' },
     ...(showProjects ? [{ kind: 'link', label: 'Proyectos', href: '#proyectos' } as const] : []),
     { kind: 'link', label: 'Contacto', href: '#contacto' }
@@ -28,7 +27,7 @@ export const socialLinks = [
 
 export const processSteps: readonly { title: string; text: string }[] = [
   { title: 'Diagnóstico', text: 'Contás cómo trabajás hoy y dónde se traba. Se revisan las planillas y los programas que ya usás, y se elige qué resolver primero.' },
-  { title: 'Diseño', text: 'Antes de construir nada, ves cómo van a ser las pantallas y los avisos, pensados para tu manera de trabajar.' },
+  { title: 'Diseño', text: 'Antes de construir nada, ves cómo van a ser las pantallas y los avisos.' },
   { title: 'Desarrollo', text: 'Se construye por etapas. Cada entrega la probás y se ajusta sobre la marcha.' },
   { title: 'Acompañamiento', text: 'Con el sistema ya en uso, se sigue ajustando y se le suman módulos cuando tu negocio los necesita.' }
 ];
@@ -47,9 +46,9 @@ export const faqs: readonly [string, string][] = [
  * where the width forces it. The social card uses `heroHeadlineLines`.
  */
 export const heroHeadline = {
-  first: 'Dejá las planillas.',
-  secondLead: 'Tu negocio en',
-  secondEnd: 'un solo sistema.'
+  first: 'Todo tu negocio,',
+  secondLead: 'en un solo',
+  secondEnd: 'lugar.'
 } as const;
 
 export const heroHeadlineLines = [
@@ -69,29 +68,29 @@ export const heroSlides = [
   {
     kicker: 'sistemas a medida',
     lines: heroHeadlineLines,
-    intro: 'Se arma según cómo trabajás y se conecta con lo que ya usás, como WhatsApp o MercadoLibre. Nada enlatado.',
+    intro: 'Sin datos repartidos entre planillas, cuadernos y WhatsApp. Se arma según cómo trabajás y se conecta con lo que ya usás. Nada enlatado.',
     photo: '/photos/hero-planillas.jpg',
-    actions: [{ label: 'Contá tu problema', href: '#contacto' }, { label: 'Ver servicios', href: '#servicios' }]
+    actions: [{ label: 'Contá qué te pasa', href: '#contacto' }, { label: 'Ver soluciones', href: '#servicios' }]
   },
   {
-    kicker: 'integraciones y automatizaciones',
+    kicker: 'integraciones',
     lines: ['Tus herramientas,', 'trabajando juntas.'],
-    intro: 'Tus herramientas pasándose los datos solas, y los pasos que hoy repetís a mano, hechos por el sistema.',
+    intro: 'Tus planillas, MercadoLibre, MercadoPago y WhatsApp, con los mismos datos y sin cargar nada dos veces.',
     photo: '/photos/hero-taller.jpg',
-    actions: [{ label: 'Contá tu problema', href: '#contacto' }, { label: 'Ver integraciones', href: '/soluciones/integraciones' }]
+    actions: [{ label: 'Contá qué te pasa', href: '#contacto' }, { label: 'Ver integraciones', href: '/soluciones/integraciones' }]
   }
 ] as const satisfies readonly HeroSlide[];
 
 export const slogan = 'Si tiene solución, no es un problema.';
 
+export const aboutLead = { start: 'Sistemas hechos', accent: 'a la medida de tu negocio' } as const;
+export const aboutText =
+  'SDT diseña y construye sistemas de gestión, integraciones, webs y automatizaciones para pymes y emprendimientos de Argentina, de la primera charla a la puesta en marcha.';
+export const aboutPoints = ['Una sola persona de punta a punta', 'Entregado por etapas', 'Se sigue ajustando con el uso'] as const;
+
 /*
  * Who answers. SDT is one person (PRODUCT.md), said without first person.
- * Shown in exactly two places: the about section and the close of the
- * contact section. Not repeated anywhere else.
+ * Said once in words, closing the contact section; the about section carries
+ * it only through its first point.
  */
-export const onePersonLine = 'La misma persona que lee tu consulta diseña y construye la solución.';
-
-export const aboutLead = { start: 'Sistemas hechos', accent: 'a la medida de tu negocio' } as const;
-export const aboutText = `SDT diseña y construye sistemas de gestión, integraciones, webs y automatizaciones para pymes y emprendimientos de Argentina. Cada sistema se arma según cómo trabajás y se conecta con lo que ya usás. ${onePersonLine}`;
-export const aboutPoints = ['Hecho a medida', 'Conectado con lo que ya usás', 'Entregado por etapas'] as const;
 export const onePersonClose = 'Tu consulta la lee y la responde la misma persona que después diseña y construye la solución.';

@@ -7,9 +7,9 @@ import { ServicesSection } from './services-section';
 describe('ServicesSection', () => {
   it('shows the four solutions as photo cards that lead to their pages', () => {
     render(<ServicesSection />);
-    const section = screen.getByRole('region', { name: 'Servicios' });
+    const section = screen.getByRole('region', { name: 'Soluciones' });
     expect(section).toHaveAttribute('id', 'servicios');
-    expect(within(section).getByRole('heading', { level: 2, name: 'Servicios' })).toHaveAttribute('id', 'servicios-title');
+    expect(within(section).getByRole('heading', { level: 2, name: 'Soluciones' })).toHaveAttribute('id', 'servicios-title');
 
     for (const solution of solutions) {
       expect(within(section).getByRole('heading', { level: 3, name: solution.title })).toBeInTheDocument();
@@ -21,9 +21,9 @@ describe('ServicesSection', () => {
     }
   });
 
-  it('lists every module with its summary under "Qué se puede armar"', () => {
+  it('lists every module with its summary under "Algunos ejemplos de lo que se puede armar"', () => {
     const { container } = render(<ServicesSection />);
-    const title = screen.getByRole('heading', { level: 3, name: 'Qué se puede armar' });
+    const title = screen.getByRole('heading', { level: 3, name: 'Algunos ejemplos de lo que se puede armar' });
     const block = title.parentElement as HTMLElement;
     const labels = within(block).getAllByRole('heading', { level: 4 });
     expect(labels.map((h) => h.textContent)).toEqual(modules.map((m) => m.label));

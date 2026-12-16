@@ -18,8 +18,8 @@ export function ServicesSection() {
         <Reveal>
           <SectionHeading
             id="servicios-title"
-            title="Servicios"
-            intro="Sistemas de gestión, integraciones, webs y automatizaciones, armados según cómo trabaja tu negocio."
+            title="Soluciones"
+            intro="Cuatro tipos de solución que se pueden combinar entre sí."
           />
           <ul className="services__cards">
             {solutions.map((solution) => (
@@ -28,7 +28,7 @@ export function ServicesSection() {
           </ul>
         </Reveal>
         <Reveal className="services__block">
-          <h3 className="services__block-title">Qué se puede armar</h3>
+          <h3 className="services__block-title">Algunos ejemplos de lo que se puede armar</h3>
           <ul className="module-grid">
             {modules.map((m) => (
               <ModuleCard key={m.id} id={m.id} headingLevel={4} />

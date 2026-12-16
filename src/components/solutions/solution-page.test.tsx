@@ -68,12 +68,12 @@ describe('SolutionPage', () => {
     renderPage('sistemas-de-gestion');
     const sistemas = solution('sistemas-de-gestion');
 
-    expect(screen.getByRole('heading', { level: 2, name: 'Lo que se suele trabar' })).toBeInTheDocument();
-    const region = screen.getByRole('region', { name: 'Lo que se suele trabar' });
+    expect(screen.getByRole('heading', { level: 2, name: '¿Te pasa algo de esto?' })).toBeInTheDocument();
+    const region = screen.getByRole('region', { name: '¿Te pasa algo de esto?' });
     for (const id of sistemas.problemIds) {
       const problem = getProblem(id);
       const card = within(region).getByRole('heading', { level: 3, name: problem.phrase }).closest('li') as HTMLElement;
-      expect(within(card).getByText(problem.solution)).toBeInTheDocument();
+      expect(within(card).getByText(problem.outcome)).toBeInTheDocument();
     }
     expect(within(region).getAllByRole('listitem')).toHaveLength(sistemas.problemIds.length);
   });
@@ -92,7 +92,7 @@ describe('SolutionPage', () => {
     }
   });
 
-  it('offers the other three solutions as cards, and the way back to all services', () => {
+  it('offers the other three solutions as cards, and the way back to all solutions', () => {
     const { container } = renderPage('integraciones');
 
     expect(screen.getByRole('heading', { level: 2, name: 'Otras soluciones' })).toBeInTheDocument();
@@ -106,7 +106,7 @@ describe('SolutionPage', () => {
         within(region).getByRole('link', { name: `Ver más sobre ${other.title.toLowerCase()}` })
       ).toHaveAttribute('href', solutionPath(other.slug));
     }
-    expect(within(region).getByRole('link', { name: 'Ver todos los servicios' })).toHaveAttribute('href', '/#servicios');
+    expect(within(region).getByRole('link', { name: 'Ver todas las soluciones' })).toHaveAttribute('href', '/#servicios');
 
     // No published project of its kind: no block, no "próximamente".
     expect(container.querySelector('#proyectos')).toBeNull();
@@ -124,13 +124,14 @@ describe('SolutionPage', () => {
     expect(problemSelect().value).toBe('');
     expect(screen.getByText('origin:sistemas-de-gestion')).toBeInTheDocument();
 
-    // Its four problems, in the visitor's words.
-    const problems = within(screen.getByRole('region', { name: 'Lo que se suele trabar' })).getAllByRole('heading', { level: 3 });
+    // Its five problems, in the visitor's words.
+    const problems = within(screen.getByRole('region', { name: '¿Te pasa algo de esto?' })).getAllByRole('heading', { level: 3 });
     expect(problems.map((item) => item.textContent)).toEqual([
-      'El stock nunca coincide',
-      'Todo vive en planillas y WhatsApp',
-      'Turnos y órdenes de trabajo en papel',
-      'Expensas y reclamos por todos lados'
+      'El stock nunca coincide con lo que hay.',
+      'Tengo los datos repartidos entre planillas, cuadernos y WhatsApp.',
+      'No sé bien cuánto vendí ni cuánto entró este mes.',
+      'Los pedidos, turnos o trabajos se anotan en papel y se pierden.',
+      'Los reclamos y consultas de los clientes se pierden entre mensajes.'
     ]);
   });
 
@@ -164,7 +165,7 @@ describe('SolutionPage', () => {
     const outline = Array.from(container.querySelectorAll('h1, h2'), (heading) => heading.textContent);
     expect(outline).toEqual([
       'Integraciones',
-      'Lo que se suele trabar',
+      '¿Te pasa algo de esto?',
       'Qué se construye',
       'Proyectos de integraciones',
       'Otras soluciones',

@@ -67,7 +67,7 @@ describe('buildContactPayload', () => {
       nombre: 'Ana',
       email: 'ana@mail.com',
       mensaje: 'Hola, necesito ayuda',
-      problema: 'El stock nunca coincide',
+      problema: 'El stock nunca coincide con lo que hay.',
       origen: 'mail:talleres',
       _gotcha: ''
     });

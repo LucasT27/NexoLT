@@ -39,14 +39,14 @@ export function SolutionPage({ solution, projects }: SolutionPageProps) {
       <section className="solution-problems section" aria-labelledby="solucion-trabas">
         <div className="shell">
           <Reveal>
-            <SectionHeading id="solucion-trabas" title="Lo que se suele trabar" />
+            <SectionHeading id="solucion-trabas" title="¿Te pasa algo de esto?" />
             <ul className="solution-problems__list">
               {solution.problemIds.map((id) => {
                 const problem = getProblem(id);
                 return (
                   <li key={id} className="solution-problems__item card">
                     <h3 className="solution-problems__phrase">{problem.phrase}</h3>
-                    <p className="solution-problems__answer">{problem.solution}</p>
+                    <p className="solution-problems__answer">{problem.outcome}</p>
                   </li>
                 );
               })}
@@ -81,7 +81,7 @@ export function SolutionPage({ solution, projects }: SolutionPageProps) {
             </ul>
             <p className="solution-others__all">
               <Link className="btn btn--outline" href="/#servicios">
-                Ver todos los servicios
+                Ver todas las soluciones
               </Link>
             </p>
           </Reveal>

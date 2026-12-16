@@ -35,7 +35,7 @@ afterEach(() => {
 describe('HeroSection', () => {
   it('names the page with the first slide as the only h1', () => {
     render(<HeroSection />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Dejá las planillas. Tu negocio en un solo sistema.' })).toHaveAttribute('id', 'hero-title');
+    expect(screen.getByRole('heading', { level: 1, name: 'Todo tu negocio, en un solo lugar.' })).toHaveAttribute('id', 'hero-title');
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
   });
 
@@ -114,11 +114,11 @@ describe('HeroSection', () => {
     expect(screen.queryByRole('button', { name: 'Pausar el carrusel' })).toBeNull();
   });
 
-  it('links the first slide actions to the contact form and the services', () => {
+  it('links the first slide actions to the contact form and the solutions', () => {
     render(<HeroSection />);
     const first = within(slide(1));
-    expect(first.getByRole('link', { name: 'Contá tu problema' })).toHaveAttribute('href', '#contacto');
-    expect(first.getByRole('link', { name: 'Ver servicios' })).toHaveAttribute('href', '#servicios');
+    expect(first.getByRole('link', { name: 'Contá qué te pasa' })).toHaveAttribute('href', '#contacto');
+    expect(first.getByRole('link', { name: 'Ver soluciones' })).toHaveAttribute('href', '#servicios');
   });
 
   it('loads only the first photo with priority', () => {

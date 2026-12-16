@@ -89,7 +89,7 @@ describe('social image', () => {
   }
 
   it('names the brand SDT in its alt text and nowhere names the previous one', async () => {
-    expect(root.alt).toBe('SDT: Dejá las planillas. Tu negocio en un solo sistema.');
+    expect(root.alt).toBe('SDT: Todo tu negocio, en un solo lugar.');
     const { element } = await captured();
     expect(text(element)).not.toMatch(/nexo/i);
   });

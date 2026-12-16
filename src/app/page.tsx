@@ -3,6 +3,7 @@ import { AboutSection } from '@/components/about/about-section';
 import { ClientsSection } from '@/components/clients/clients-section';
 import { ContactSection } from '@/components/contact/contact-section';
 import { HeroSection } from '@/components/hero/hero-section';
+import { ProblemsSection } from '@/components/problems/problems-section';
 import { PortfolioSection } from '@/components/portfolio/portfolio-section';
 import { ServicesSection } from '@/components/services/services-section';
 import { publishedClients } from '@/content/clients';
@@ -20,6 +21,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <ProblemsSection />
       <AboutSection />
       <ServicesSection />
       <PortfolioSection
