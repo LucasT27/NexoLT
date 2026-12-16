@@ -45,7 +45,7 @@ export function ContactSection({ headingId, whatsapp = whatsappHref(whatsappNumb
         {headingId ? null : (
           <SectionHeading
             id={labelId}
-            title="Escribinos para tener más información"
+            title="Pedí más información"
             intro="No hace falta tener todo definido."
           />
         )}
