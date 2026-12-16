@@ -18,7 +18,7 @@ import {
 import type { ModuleId } from '@/content/modules';
 
 /** One icon per system module, shared by every mockup that lists modules
- *  (the simulator in section 02 and the builder in section 03). */
+ *  (the simulator mockup and the solution pages). */
 export const MODULE_ICONS: Record<ModuleId, LucideIcon> = {
   stock: Package,
   ventas: Receipt,

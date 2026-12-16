@@ -48,7 +48,7 @@ export function HeroSection({ featured }: { featured: Project | null }) {
           <>
             {/* Diagram before chips: from 1024px the chips run under the
                 diagram, so this is also their reading order there. Phones
-                hide the chips (§02's picker does the choosing). */}
+                hide the chips (the simulator, after the services, does the choosing). */}
             <HeroStage />
             <HeroChips />
           </>
