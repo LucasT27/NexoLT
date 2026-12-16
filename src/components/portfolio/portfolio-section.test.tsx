@@ -16,9 +16,9 @@ const taller: Project = {
   name: 'Taller',
   rubro: 'Taller mecánico',
   url: 'https://www.taller.com.ar',
-  summary: 'Turnos y órdenes de trabajo en un solo lugar.',
-  tags: ['Turnos', 'Órdenes de trabajo'],
-  solutions: ['sistemas-de-gestion'],
+  challenge: 'Los turnos se anotaban en papel y se perdían.',
+  done: 'Los turnos y los trabajos quedaron en un solo lugar, con su estado.',
+  solutions: ['sistemas-de-gestion', 'automatizaciones'],
   screenshots: shots('taller'),
   published: true
 };
@@ -27,8 +27,8 @@ const erp: Project = {
   slug: 'erp',
   name: 'ERP',
   rubro: 'Distribuidora',
-  summary: 'Stock, ventas y caja conectados.',
-  tags: ['Stock', 'Ventas', 'Caja'],
+  challenge: 'El stock nunca coincidía con lo que había.',
+  done: 'Stock, ventas y caja conectados.',
   solutions: ['sistemas-de-gestion'],
   screenshots: shots('erp'),
   published: true
@@ -45,18 +45,18 @@ const addressBar = (projectName: string) => {
 
 describe('PortfolioSection', () => {
   it('renders nothing without projects', () => {
-    const { container } = render(<PortfolioSection projects={[]} title="Proyectos" />);
+    const { container } = render(<PortfolioSection projects={[]} title="Trabajos realizados" />);
     expect(container).toBeEmptyDOMElement();
   });
 
   it('shows one project without a list', () => {
     const { container } = render(
-      <PortfolioSection projects={[taller]} title="Proyectos" intro="Trabajos entregados, con el permiso de cada cliente." />
+      <PortfolioSection projects={[taller]} title="Trabajos realizados" intro="Algunos trabajos entregados, con el permiso de cada cliente." />
     );
 
-    const section = screen.getByRole('region', { name: 'Proyectos' });
+    const section = screen.getByRole('region', { name: 'Trabajos realizados' });
     expect(section).toHaveAttribute('id', 'proyectos');
-    expect(screen.getByRole('heading', { level: 2, name: 'Proyectos' })).toHaveAttribute('id', 'proyectos-title');
+    expect(screen.getByRole('heading', { level: 2, name: 'Trabajos realizados' })).toHaveAttribute('id', 'proyectos-title');
     expect(container.querySelectorAll('[aria-pressed]')).toHaveLength(0);
 
     expect(region('Captura de Taller en compu')).toBeInTheDocument();
@@ -65,8 +65,15 @@ describe('PortfolioSection', () => {
 
     expect(screen.getByRole('heading', { level: 3, name: 'Taller' })).toBeInTheDocument();
     expect(screen.getByText('Taller mecánico')).toBeInTheDocument();
-    expect(screen.getByText('Turnos y órdenes de trabajo en un solo lugar.')).toBeInTheDocument();
-    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Turnos', 'Órdenes de trabajo']);
+    expect(screen.getByText('Qué había que resolver')).toBeInTheDocument();
+    expect(screen.getByText('Los turnos se anotaban en papel y se perdían.')).toBeInTheDocument();
+    expect(screen.getByText('Qué se hizo')).toBeInTheDocument();
+    expect(screen.getByText('Los turnos y los trabajos quedaron en un solo lugar, con su estado.')).toBeInTheDocument();
+    expect(screen.getByText('Soluciones')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Sistemas de gestión' })).toHaveAttribute('href', '/soluciones/sistemas-de-gestion');
+    expect(screen.getByRole('link', { name: 'Automatizaciones' })).toHaveAttribute('href', '/soluciones/automatizaciones');
+    // No tags and no technology lists: the only list items are the solution pills.
+    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Sistemas de gestión', 'Automatizaciones']);
 
     const visit = screen.getByRole('link', { name: `Visitar Taller ${newTab}` });
     expect(visit).toHaveAttribute('href', 'https://www.taller.com.ar');
@@ -76,7 +83,7 @@ describe('PortfolioSection', () => {
 
   it('switches projects from the list', async () => {
     const user = userEvent.setup();
-    render(<PortfolioSection projects={[taller, erp]} title="Proyectos" />);
+    render(<PortfolioSection projects={[taller, erp]} title="Trabajos realizados" />);
 
     const tallerButton = screen.getByRole('button', { name: /^Taller/ });
     const erpButton = screen.getByRole('button', { name: /^ERP/ });
@@ -100,22 +107,28 @@ describe('PortfolioSection', () => {
   });
 
   it('counts the projects above the list when there are several', () => {
-    const { container } = render(<PortfolioSection projects={[taller, erp]} title="Proyectos" />);
+    const { container } = render(<PortfolioSection projects={[taller, erp]} title="Trabajos realizados" />);
 
-    const count = screen.getByText('2 proyectos');
+    const count = screen.getByText('2 trabajos');
     expect(count).toHaveClass('portfolio__count');
-    const list = screen.getByRole('group', { name: 'Elegí un proyecto' });
+    const list = screen.getByRole('group', { name: 'Elegí un trabajo' });
     expect(count.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(container.querySelector('section')).toHaveClass('section', 'section--tint');
   });
 
+  it('labels a single solution in the singular', () => {
+    render(<ProjectShowcase project={erp} />);
+    expect(screen.getByText('Solución')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Sistemas de gestión' })).toHaveAttribute('href', '/soluciones/sistemas-de-gestion');
+  });
+
   it('shows no count for a single project', () => {
-    render(<PortfolioSection projects={[taller]} title="Proyectos" />);
-    expect(screen.queryByText(/proyectos$/)).toBeNull();
+    render(<PortfolioSection projects={[taller]} title="Trabajos realizados" />);
+    expect(screen.queryByText(/trabajos$/)).toBeNull();
   });
 
   it('an internal system has no visit link and shows its name as the address', () => {
-    render(<PortfolioSection projects={[erp]} title="Proyectos" />);
+    render(<PortfolioSection projects={[erp]} title="Trabajos realizados" />);
 
     expect(screen.queryByRole('link', { name: /Visitar/ })).toBeNull();
     expect(addressBar('ERP').getByText('ERP')).toBeInTheDocument();

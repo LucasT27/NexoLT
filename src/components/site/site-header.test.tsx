@@ -13,9 +13,9 @@ describe('SiteHeader', () => {
     window.scrollY = 0;
   });
 
-  it('lists Inicio, Soluciones and Contacto, plus Proyectos when one is published', () => {
+  it('lists Inicio, Soluciones and Contacto, plus Trabajos when one is published', () => {
     expect(navItems(false).map((i) => i.label)).toEqual(['Inicio', 'Soluciones', 'Contacto']);
-    expect(navItems(true).map((i) => i.label)).toEqual(['Inicio', 'Soluciones', 'Proyectos', 'Contacto']);
+    expect(navItems(true).map((i) => i.label)).toEqual(['Inicio', 'Soluciones', 'Trabajos', 'Contacto']);
   });
 
   it('links to the home sections on the home, and back to the home elsewhere', () => {
@@ -35,12 +35,12 @@ describe('SiteHeader', () => {
     expect(screen.getByRole('link', { name: 'SDT, inicio' })).toHaveAttribute('href', '/');
   });
 
-  it('shows Proyectos only when one is published', () => {
+  it('shows Trabajos only when one is published', () => {
     const { unmount } = render(<SiteHeader />);
-    expect(screen.queryByRole('link', { name: 'Proyectos' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Trabajos' })).toBeNull();
     unmount();
     render(<SiteHeader showProjects />);
-    expect(screen.getByRole('link', { name: 'Proyectos' })).toHaveAttribute('href', '#proyectos');
+    expect(screen.getByRole('link', { name: 'Trabajos' })).toHaveAttribute('href', '#proyectos');
   });
 
   it('on /contacto and solution pages keeps the contact item on the page, which holds the form', () => {

@@ -26,8 +26,8 @@ export default function HomePage() {
       <ServicesSection />
       <PortfolioSection
         projects={publishedProjects()}
-        title="Proyectos"
-        intro="Trabajos entregados, con el permiso de cada cliente."
+        title="Trabajos realizados"
+        intro="Algunos trabajos entregados, con el permiso de cada cliente."
       />
       <ClientsSection clients={publishedClients()} />
       <ContactSection />

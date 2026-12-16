@@ -31,25 +31,25 @@ export const problems: readonly Problem[] = [
     id: 'planillas',
     phrase: 'Tengo los datos repartidos entre planillas, cuadernos y WhatsApp.',
     outcome: 'Toda la información del negocio, ordenada y fácil de encontrar.',
-    modules: ['clientes', 'ventas', 'whatsapp', 'reportes']
+    modules: ['clientes', 'ventas', 'avisos', 'reportes']
   },
   {
     id: 'numeros',
     phrase: 'No sé bien cuánto vendí ni cuánto entró este mes.',
     outcome: 'Ventas, caja y reportes muestran cómo viene el mes.',
-    modules: ['ventas', 'caja', 'reportes']
+    modules: ['ventas', 'caja', 'cobros', 'reportes']
   },
   {
     id: 'turnos',
     phrase: 'Los pedidos, turnos o trabajos se anotan en papel y se pierden.',
     outcome: 'Cada pedido, turno o trabajo queda cargado, con su estado y su aviso.',
-    modules: ['turnos', 'ordenes', 'clientes', 'whatsapp']
+    modules: ['turnos', 'ordenes', 'clientes', 'avisos']
   },
   {
     id: 'consorcios',
     phrase: 'Los reclamos y consultas de los clientes se pierden entre mensajes.',
     outcome: 'Cada consulta queda registrada, con quién la atiende y cómo sigue.',
-    modules: ['expensas', 'reclamos', 'whatsapp']
+    modules: ['reclamos', 'clientes', 'avisos']
   },
   {
     id: 'integraciones',
@@ -61,7 +61,7 @@ export const problems: readonly Problem[] = [
     id: 'repetitivo',
     phrase: 'Pierdo horas en tareas que se repiten todos los días.',
     outcome: 'El sistema se encarga y vos revisás.',
-    modules: ['whatsapp', 'reportes', 'facturacion']
+    modules: ['avisos', 'reportes', 'facturacion']
   },
   {
     id: 'online',

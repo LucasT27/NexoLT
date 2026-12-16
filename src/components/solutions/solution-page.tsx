@@ -68,7 +68,7 @@ export function SolutionPage({ solution, projects }: SolutionPageProps) {
         </div>
       </section>
 
-      <PortfolioSection projects={projects} title={`Proyectos de ${solution.title.toLowerCase()}`} />
+      <PortfolioSection projects={projects} title={`Trabajos de ${solution.title.toLowerCase()}`} />
 
       <section className="solution-others section" aria-labelledby="otras-soluciones-title">
         <div className="shell">

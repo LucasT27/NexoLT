@@ -1,10 +1,10 @@
 # SDT - Sitio web
 
-Sitio de SDT para conseguir clientes de soluciones IT a medida: sistemas de gestión, automatizaciones, integraciones y webs para pymes y emprendimientos de Argentina.
+Sitio de SDT para conseguir clientes de soluciones IT a medida: sistemas de gestión, automatizaciones, integraciones y webs para pymes y emprendimientos.
 
 URL pública: <https://nexolt.netlify.app/> (el dominio todavía lleva el nombre anterior; cambiarlo es una decisión aparte).
 
-La home tiene un aspecto claro, con bandas oscuras, que sigue el de osole.com.ar con los colores, los textos y el logo de SDT: hero con carrusel de fotos, problemas del día a día ("¿Te pasa algo de esto?"), presentación, soluciones, proyectos publicados, clientes y contacto. Cada solución tiene además su propia página. Contexto de producto en [PRODUCT.md](PRODUCT.md); diseño base en [docs/superpowers/specs/2026-12-14-home-centro-control-design.md](docs/superpowers/specs/2026-12-14-home-centro-control-design.md) y estructura actual (servicios, soluciones y portafolio) en [docs/superpowers/specs/2026-12-15-sitio-sdt-estructura-osole-design.md](docs/superpowers/specs/2026-12-15-sitio-sdt-estructura-osole-design.md).
+La home tiene un aspecto claro, con bandas oscuras, que sigue el de osole.com.ar con los colores, los textos y el logo de SDT: hero con carrusel de fotos, problemas del día a día ("¿Te pasa algo de esto?"), presentación, soluciones, trabajos realizados (solo los publicados), clientes y contacto. Cada solución tiene además su propia página. Contexto de producto en [PRODUCT.md](PRODUCT.md); diseño base en [docs/superpowers/specs/2026-12-14-home-centro-control-design.md](docs/superpowers/specs/2026-12-14-home-centro-control-design.md) y estructura actual (servicios, soluciones y portafolio) en [docs/superpowers/specs/2026-12-15-sitio-sdt-estructura-osole-design.md](docs/superpowers/specs/2026-12-15-sitio-sdt-estructura-osole-design.md).
 
 ## Flujo de trabajo obligatorio
 
@@ -39,7 +39,7 @@ El sitio no usa ninguna librería 3D ni de animación: el movimiento es CSS y c�
 
 | Ruta | Qué es |
 |------|--------|
-| `/` | Home: hero (`#inicio`), problemas (`#problemas`), presentación, soluciones (`#servicios`), proyectos (`#proyectos`, solo con proyectos publicados), proceso (`#proceso`), logos de clientes (`#clientes`, solo con clientes publicados) y contacto (`#contacto`) |
+| `/` | Home: hero (`#inicio`), problemas (`#problemas`), presentación, soluciones (`#servicios`), trabajos realizados (`#proyectos`, solo con trabajos publicados), proceso (`#proceso`), logos de clientes (`#clientes`, solo con clientes publicados) y contacto (`#contacto`) |
 | `/contacto` | El formulario de contacto como página propia |
 | `/soluciones/[slug]` | Una página por solución (`sistemas-de-gestion`, `integraciones`, `webs-y-tiendas`, `automatizaciones`), estáticas |
 | `/opengraph-image`, `/contacto/opengraph-image`, `/soluciones/[slug]/opengraph-image` | Imagen social 1200×630, generada en el build (Next la enlaza sola como `og:image` y `twitter:image`) |
@@ -82,7 +82,7 @@ Las rutas del sitio anterior redirigen de forma permanente (308, en `next.config
 │   │   ├── problems.ts        # Catálogo de problemas: id, frase (en primera persona, la del visitante), `outcome` (la línea de abajo) y módulos
 │   │   ├── modules.ts         # Módulos que las páginas de solución usan como ejemplos de "qué se construye"
 │   │   ├── solutions.ts       # Las cuatro soluciones: textos, problemas que cubren y contacto
-│   │   ├── projects.ts        # Proyectos del portafolio (sale vacío; `published` con el OK del cliente)
+│   │   ├── projects.ts        # Trabajos realizados (sale vacío; `challenge` y `done` en palabras de todos los días, sin tecnologías; `published` con el OK del cliente)
 │   │   ├── clients.ts         # Logos de clientes (sale vacío; `published` con el OK del cliente)
 │   │   └── site.ts            # Navegación, redes, WhatsApp, pasos del proceso, FAQs (guardadas, sin pantalla), slogan
 │   ├── lib/                   # Lógica pura, con tests
@@ -98,7 +98,7 @@ Las rutas del sitio anterior redirigen de forma permanente (308, en `next.config
 │       ├── about/             # Presentación: texto y puntos
 │       ├── hero/              # Hero: carrusel de dos fotos con titular y botones
 │       ├── services/          # Soluciones: las cuatro soluciones, los módulos de ejemplo y el proceso
-│       ├── portfolio/         # Proyectos: marcos de compu y celular, pantalla con recorrido, vitrina y sección
+│       ├── portfolio/         # Trabajos realizados: marcos de compu y celular, pantalla con recorrido, vitrina con la historia y sección
 │       ├── process/           # Proceso: los pasos del trabajo (los muestra la sección de servicios)
 │       ├── clients/           # Logos de clientes publicados
 │       ├── solutions/         # Página de cada solución y su entrada al estado compartido

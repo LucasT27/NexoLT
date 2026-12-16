@@ -8,8 +8,10 @@ export type Project = {
   rubro: string;
   /** Public address; absent for internal systems. */
   url?: string;
-  summary: string;
-  tags: readonly string[];
+  /** What the client needed to solve, in everyday words. No technical terms. */
+  challenge: string;
+  /** What was built, as a short overview. No technologies or technical details. */
+  done: string;
   solutions: readonly SolutionSlug[];
   screenshots: { desktop: Screenshot; mobile: Screenshot };
   published: boolean;

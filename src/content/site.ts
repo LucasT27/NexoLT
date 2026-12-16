@@ -6,7 +6,7 @@ export function navItems(showProjects: boolean): readonly NavItem[] {
   return [
     { kind: 'link', label: 'Inicio', href: '#inicio' },
     { kind: 'solutions', label: 'Soluciones' },
-    ...(showProjects ? [{ kind: 'link', label: 'Proyectos', href: '#proyectos' } as const] : []),
+    ...(showProjects ? [{ kind: 'link', label: 'Trabajos', href: '#proyectos' } as const] : []),
     { kind: 'link', label: 'Contacto', href: '#contacto' }
   ];
 }
@@ -85,7 +85,7 @@ export const slogan = 'Si tiene solución, no es un problema.';
 
 export const aboutLead = { start: 'Sistemas hechos', accent: 'a la medida de tu negocio' } as const;
 export const aboutText =
-  'SDT diseña y construye sistemas de gestión, integraciones, webs y automatizaciones para pymes y emprendimientos de Argentina, de la primera charla a la puesta en marcha.';
+  'SDT diseña y construye sistemas de gestión, integraciones, webs y automatizaciones para pymes y emprendimientos, de la primera charla a la puesta en marcha.';
 export const aboutPoints = ['Una sola persona de punta a punta', 'Entregado por etapas', 'Se sigue ajustando con el uso'] as const;
 
 /*

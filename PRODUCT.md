@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Dueños, encargados y administradores de pymes, emprendimientos y empresas de Argentina que sienten que su operación se traba: stock que no coincide, información repartida en planillas y WhatsApp, tareas que se hacen a mano, una web que no trae clientes.
+Dueños, encargados y administradores de pymes, emprendimientos y empresas que sienten que su operación se traba: stock que no coincide, información repartida en planillas y WhatsApp, tareas que se hacen a mano, una web que no trae clientes.
 
 Situación principal de llegada: reciben un mail de SDT pensado para su tipo de negocio (por ejemplo talleres de autos o motos, administraciones de consorcios, pymes que necesitan un ERP) y entran al sitio desde el link. Llegan con poco tiempo y algo de desconfianza, muchas veces desde el celular. Su tarea en el sitio: reconocer rápido su propio problema, entender que tiene solución a medida y decidir si vale la pena escribir.
 
@@ -42,6 +42,7 @@ El sitio existe para conseguir clientes para soluciones IT a medida: sistemas de
 - Campaña CannaERP (asociaciones y clubes): el sitio general les muestra un ERP genérico y lo que se puede hacer con él, no el producto específico.
 - No mostrar cifras, testimonios ni casos inventados. Las estadísticas actuales del sitio (18+ procesos, 240+ horas, 32+ integraciones, 12+ proyectos) no son reales y deben eliminarse.
 - Idioma: español rioplatense (voseo), con tildes correctas.
+- El sitio no nombra un país ni una ciudad (decisión del dueño, 2026-12-16).
 - Indecisos:
   - Páginas de entrada por rubro (talleres, consorcios, ERP pyme) para linkear desde cada mail: confirmadas como necesidad futura, sin diseñar todavía.
   - Si se publica el número de WhatsApp: el bloque de contacto ya existe y aparece solo cuando `whatsappNumber` en `src/content/site.ts` tiene un número.

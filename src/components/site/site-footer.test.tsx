@@ -21,18 +21,18 @@ describe('SiteFooter', () => {
     }
   });
 
-  it('lists the solutions, and Proyectos only when one is published', () => {
+  it('lists the solutions, and Trabajos only when one is published', () => {
     const { unmount } = render(<SiteFooter />);
     let nav = screen.getByRole('navigation', { name: 'Soluciones' });
     expect(solutions).toHaveLength(4);
     for (const solution of solutions) {
       expect(within(nav).getByRole('link', { name: solution.title })).toHaveAttribute('href', solutionPath(solution.slug));
     }
-    expect(screen.queryByRole('link', { name: 'Proyectos' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Trabajos' })).not.toBeInTheDocument();
     unmount();
     render(<SiteFooter showProjects />);
     nav = screen.getByRole('navigation', { name: 'Soluciones' });
-    expect(within(nav).getByRole('link', { name: 'Proyectos' })).toHaveAttribute('href', '/#proyectos');
+    expect(within(nav).getByRole('link', { name: 'Trabajos' })).toHaveAttribute('href', '/#proyectos');
   });
 
   it('lists the ways to get in touch', () => {

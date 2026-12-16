@@ -13,8 +13,8 @@ const conector: Project = {
   slug: 'conector',
   name: 'Conector',
   rubro: 'Distribuidora',
-  summary: 'Ventas de MercadoLibre, cobros y planilla en un solo lugar.',
-  tags: ['MercadoLibre', 'MercadoPago'],
+  challenge: 'Cargar lo mismo en varios lados.',
+  done: 'Las ventas y los cobros pasan solos al sistema.',
   solutions: ['integraciones'],
   screenshots: {
     desktop: { src: '/projects/conector/desktop.webp', width: 1440, height: 4200 },
@@ -159,7 +159,7 @@ describe('SolutionPage', () => {
   it('shows its published projects under a title of its own, before the other solutions', () => {
     const { container } = renderPage('integraciones', [conector]);
 
-    const portfolio = screen.getByRole('region', { name: 'Proyectos de integraciones' });
+    const portfolio = screen.getByRole('region', { name: 'Trabajos de integraciones' });
     expect(portfolio).toHaveAttribute('id', 'proyectos');
 
     const outline = Array.from(container.querySelectorAll('h1, h2'), (heading) => heading.textContent);
@@ -167,7 +167,7 @@ describe('SolutionPage', () => {
       'Integraciones',
       '¿Te pasa algo de esto?',
       'Qué se construye',
-      'Proyectos de integraciones',
+      'Trabajos de integraciones',
       'Otras soluciones',
       'Contá qué se traba en tu negocio'
     ]);

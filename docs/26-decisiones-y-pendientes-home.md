@@ -110,7 +110,7 @@ Primera fase del informe `reports/Web inmersiva sin aspecto de IA.md` (filas 1 a
 - Resuelto: la FAQ "¿Sirve para cualquier rubro? Sí." (ahora "¿Sirve para mi rubro?", sin respuesta absoluta).
 - Ya no aplican: la animación de los pasos del proceso, las reglas de los pasos "lejos de las demás" y el riel con degradé que no animaba (no hay riel). La decisión R5 (etiqueta después del título) quedó sin efecto: no hay etiqueta.
 - Baja el riesgo del cambio de fuente de la mono: ahora solo la usan horas y celdas.
-- Siguen: el pie todavía dice "Soluciones IT a medida para negocios de Argentina." y la descripción de la página (metadatos) enumera las cuatro categorías; Distribución y Asociaciones comparten problema (fase 2); el detector de Impeccable no marca estos rasgos (mismo resultado antes y después: solo `nested-cards` en los fragmentos del caos y el marco del celular).
+- Siguen: el pie decía "Soluciones IT a medida para negocios de Argentina." (hoy: "Soluciones IT a medida para tu negocio.") y la descripción de la página (metadatos) enumera las cuatro categorías; Distribución y Asociaciones comparten problema (fase 2); el detector de Impeccable no marca estos rasgos (mismo resultado antes y después: solo `nested-cards` en los fragmentos del caos y el marco del celular).
 
 ## Marca SDT y paleta (2026-12-15)
 
@@ -286,7 +286,7 @@ Todos armados con contenido existente y sin promesas nuevas.
   - Integraciones: "Las herramientas que ya usás, como MercadoLibre, MercadoPago y tus planillas, pasándose los datos solas."
   - Webs y tiendas: "Una web para que te encuentren y una tienda para vender online, que se puede conectar con tu stock y tus cobros."
   - Automatizaciones: "Los pasos que hoy repetís a mano, como avisos, reportes o comprobantes, los hace el sistema."
-- Títulos y rótulos: "Qué se puede resolver" (servicios), "Proyectos" (título del portafolio), "Trabajos entregados, con el permiso de cada cliente." (bajada del portafolio), "Elegí un proyecto" (rótulo del selector), "Con quiénes se trabajó" (logos), "Lo que se suele trabar", "Qué se construye", "Proyectos de <solución en minúscula>" (título del portafolio en cada página de solución), "Otras soluciones", "Ver todos los servicios", el rótulo "WhatsApp" y el botón "Escribir por WhatsApp".
+- Títulos y rótulos: "Qué se puede resolver" (servicios), "Trabajos realizados" (título del portafolio), "Algunos trabajos entregados, con el permiso de cada cliente." (bajada del portafolio), "Elegí un trabajo" (rótulo del selector), "N trabajos" (contador), "Trabajos" (navegación y pie), "Qué había que resolver", "Qué se hizo", "Solución" y "Soluciones" (rótulos de cada trabajo), "Con quiénes se trabajó" (logos), "Lo que se suele trabar", "Qué se construye", "Trabajos de <solución en minúscula>" (título del portafolio en cada página de solución), "Otras soluciones", "Ver todos los servicios", el rótulo "WhatsApp" y el botón "Escribir por WhatsApp".
 - Nombres accesibles: el enlace "Visitar" y cada pantalla se anuncian a los lectores de pantalla como "Captura de <nombre> en compu" y "Captura de <nombre> en celular".
 
 ### Cómo agregar un proyecto
@@ -295,8 +295,9 @@ Todos armados con contenido existente y sin promesas nuevas.
    - `slug`: identificador en minúsculas y sin espacios; es también el nombre de la carpeta de las capturas.
    - `name` y `rubro`.
    - `url`: la dirección pública. Se omite en los sistemas internos; sin `url` no hay enlace "Visitar" y la barra de direcciones del marco muestra el nombre del proyecto.
-   - `summary`: qué se hizo, en voz impersonal y sin promesas.
-   - `tags`: etiquetas cortas.
+   - `challenge`: qué necesitaba resolver el cliente, en palabras de todos los días.
+   - `done`: qué se hizo, como resumen y sin tecnologías ni detalles técnicos.
+   - No hay `tags` ni listas de tecnologías: el dueño escribe ambos textos en palabras de todos los días, en voz impersonal y sin promesas.
    - `solutions`: una o más de `sistemas-de-gestion`, `integraciones`, `webs-y-tiendas`, `automatizaciones`; con eso aparece en la página de cada solución.
    - `screenshots`: `{ desktop, mobile }`, cada una con `src`, `width` y `height` reales de la imagen.
    - `featured`: opcional; el destacado sale en el hero. Si ninguno lo tiene, sale el primero publicado.
@@ -333,7 +334,7 @@ Spec: [2026-12-15-sitio-sdt-aspecto-osole-design.md](superpowers/specs/2026-12-1
 ### Textos nuevos para que el dueño revise
 
 - **Hero, diapositiva 2:** "integraciones y automatizaciones" / "Tus herramientas, trabajando juntas." / "Tus herramientas pasándose los datos solas, y los pasos que hoy repetís a mano, hechos por el sistema." Botones "Contá tu problema" y "Ver integraciones".
-- **Texto y puntos de la sección de presentación:** título "Sistemas hechos a la medida de tu negocio"; texto "SDT diseña y construye sistemas de gestión, integraciones, webs y automatizaciones para pymes y emprendimientos de Argentina. Cada sistema se arma según cómo trabajás y se conecta con lo que ya usás." más la línea de la misma persona; puntos "Hecho a medida", "Conectado con lo que ya usás" y "Entregado por etapas".
+- **Texto y puntos de la sección de presentación:** título "Sistemas hechos a la medida de tu negocio"; texto "SDT diseña y construye sistemas de gestión, integraciones, webs y automatizaciones para pymes y emprendimientos. Cada sistema se arma según cómo trabajás y se conecta con lo que ya usás." más la línea de la misma persona; puntos "Hecho a medida", "Conectado con lo que ya usás" y "Entregado por etapas".
 - **Resúmenes de los módulos** (`src/content/modules.ts`, campo `summary`): uno por módulo, por ejemplo Stock: "Cada entrada y salida queda registrada, y el stock coincide con lo que hay."
 - **Bajadas de las soluciones** (`tagline`): "stock, ventas y caja"; "MercadoLibre, MercadoPago y tus planillas"; "web y tienda online"; "avisos, reportes y comprobantes".
 - **Introducción de servicios:** "Sistemas de gestión, integraciones, webs y automatizaciones, armados según cómo trabaja tu negocio."
@@ -365,7 +366,7 @@ Las seis fotos están bajo la Unsplash License: uso comercial libre y sin atribu
 
 ### Pendientes
 
-- Revisar los textos nuevos de arriba y la descripción de la página (la meta de `src/app/layout.tsx`: "Sistemas de gestión, integraciones, webs y automatizaciones a medida para pymes y emprendimientos de Argentina. Contá qué te pasa y la respuesta llega a tu email.").
+- Revisar los textos nuevos de arriba y la descripción de la página (la meta de `src/app/layout.tsx`: "Sistemas de gestión, integraciones, webs y automatizaciones a medida para pymes y emprendimientos. Contá qué te pasa y la respuesta llega a tu email.").
 - Las fotos son de archivo: reemplazarlas por fotos propias cuando existan.
 - Hecho el 2026-12-16: recorrido en el navegador a 320, 390, 768 y 1440 px de `/`, `/soluciones/integraciones`, `/contacto` y una ruta inexistente. Encontró y se corrigió: el 404 claro, el título de la banda a 320 px, el espacio libre del pie, el contraste de la banda con foto y el botón "Volver arriba" (no hacía nada).
 
@@ -406,7 +407,7 @@ Revisión de textos aprobada por el dueño, más una sección nueva en la home. 
 - Diapositiva 2, rótulo "integraciones"; bajada "Tus planillas, MercadoLibre, MercadoPago y WhatsApp, con los mismos datos y sin cargar nada dos veces." Botones "Contá qué te pasa" y "Ver integraciones".
 
 **Presentación**
-- Texto: "SDT diseña y construye sistemas de gestión, integraciones, webs y automatizaciones para pymes y emprendimientos de Argentina, de la primera charla a la puesta en marcha."
+- Texto: "SDT diseña y construye sistemas de gestión, integraciones, webs y automatizaciones para pymes y emprendimientos, de la primera charla a la puesta en marcha."
 - Puntos: "Una sola persona de punta a punta", "Entregado por etapas", "Se sigue ajustando con el uso".
 - La línea "La misma persona que lee tu consulta diseña y construye la solución." sale de la presentación y se elimina (`onePersonLine`). La frase sobre quién responde queda una sola vez, cerrando el contacto (`onePersonClose`). El test de la home pasa de dos lugares a uno.
 
@@ -422,3 +423,10 @@ Revisión de textos aprobada por el dueño, más una sección nueva en la home. 
 - Introducción de contacto: "Alcanza con contar qué te pasa: no hace falta tener todo definido. La respuesta llega a tu email."
 
 **Pendiente para el dueño:** revisar esta lista. Queda sin cambiar el título de la sección de contacto en `/contacto` ("Contá qué se traba en tu negocio") y la pregunta del pie ("¿Algo se traba en tu negocio?").
+
+## Cuatro cambios (2026-12-16)
+
+- **Sin lugares:** el sitio no nombra un país ni una ciudad (decisión del dueño). Se cambiaron el texto de presentación, el pie ("Soluciones IT a medida para tu negocio.") y la descripción de la página. `lang="es-AR"` se mantiene: es la variante del idioma, no se muestra y hace que los lectores de pantalla lean bien el voseo.
+- **Módulos generales:** los 14 ejemplos de la home y de "Qué se construye" son simples y no dependen de una app externa ni de un rubro. Ids nuevos: `socios` pasa a `compras`, `expensas` a `cobros` y `whatsapp` a `avisos`. Textos nuevos para revisar: los 14 rótulos y resúmenes de `src/content/modules.ts`.
+- **"Cómo se trabaja" con linterna:** cada tarjeta es oscura y se ilumina como con una linterna que revela un dibujo de línea del paso. Sin JS, con movimiento reducido o sin IntersectionObserver se ve iluminada y quieta. Con JS, cada tarjeta se ilumina una vez al cruzar la franja central de la pantalla (escalonadas 120 ms) y, con mouse, el haz sigue al puntero. Decisión: el `li` sostiene la flecha y una superficie interior recorta los efectos, porque `overflow: hidden` en el `li` cortaría las flechas entre tarjetas.
+- **Trabajos realizados:** el selector pasa a una fila de botones sobre la vitrina; cada trabajo muestra los marcos a la izquierda y la historia a la derecha (desde 1024 px). Textos nuevos para revisar: ver la lista de títulos y rótulos de arriba.

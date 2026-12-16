@@ -1,16 +1,16 @@
 import {
-  Building2,
+  BellRing,
   CalendarClock,
   ChartColumn,
   ClipboardList,
   FileText,
-  IdCard,
-  MessageCircle,
+  HandCoins,
   MessageSquareWarning,
   Package,
   Plug,
   Receipt,
   Store,
+  Truck,
   Users,
   Wallet,
   type LucideIcon
@@ -18,20 +18,20 @@ import {
 import type { ModuleId } from '@/content/modules';
 
 /** One icon per system module, shared by every mockup that lists modules
- *  (the simulator mockup and the solution pages). */
+ *  (the home's examples grid and the solution pages). */
 export const MODULE_ICONS: Record<ModuleId, LucideIcon> = {
   stock: Package,
   ventas: Receipt,
   caja: Wallet,
   clientes: Users,
-  socios: IdCard,
+  compras: Truck,
   turnos: CalendarClock,
   ordenes: ClipboardList,
-  expensas: Building2,
+  cobros: HandCoins,
   reclamos: MessageSquareWarning,
   facturacion: FileText,
   reportes: ChartColumn,
-  whatsapp: MessageCircle,
+  avisos: BellRing,
   integraciones: Plug,
   tienda: Store
 };

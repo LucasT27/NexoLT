@@ -11,10 +11,11 @@ type PortfolioSectionProps = { projects: readonly Project[]; title: string; intr
 const SHOWCASE_ID = 'proyectos-vista';
 
 /**
- * The published projects, one at a time in device frames. Several projects
- * get a list to choose from (beside the showcase from 1024px, a horizontal
- * scroller above it below that); a single one shows alone. With nothing
- * published the section is not rendered at all.
+ * The published works, one at a time in device frames with a short story
+ * beside them. Several works get a row of pills to choose from, above the
+ * showcase at every width (it wraps on desktop and scrolls sideways on
+ * phones); a single one shows alone. With nothing published the section is
+ * not rendered at all.
  */
 export function PortfolioSection({ projects, title, intro }: PortfolioSectionProps) {
   const [selectedSlug, setSelectedSlug] = useState(projects[0]?.slug);
@@ -28,11 +29,11 @@ export function PortfolioSection({ projects, title, intro }: PortfolioSectionPro
       <div className="shell">
         <SectionHeading id="proyectos-title" title={title} intro={intro} />
         <Reveal>
-          <div className={hasList ? 'portfolio__layout portfolio__layout--list' : 'portfolio__layout'}>
+          <div className="portfolio__layout">
             {hasList ? (
-              <div className="portfolio__side">
-                <p className="portfolio__count">{projects.length} proyectos</p>
-                <div className="portfolio__list" role="group" aria-label="Elegí un proyecto">
+              <div className="portfolio__picker">
+                <p className="portfolio__count">{projects.length} trabajos</p>
+                <div className="portfolio__list" role="group" aria-label="Elegí un trabajo">
                   {projects.map((project) => (
                     <button
                       key={project.slug}
