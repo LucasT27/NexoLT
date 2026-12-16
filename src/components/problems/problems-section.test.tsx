@@ -1,49 +1,68 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
-import { problems, type ProblemId } from '@/content/problems';
+import userEvent from '@testing-library/user-event';
+import { getModule } from '@/content/modules';
+import { problemAreas } from '@/content/problem-areas';
 import { ProblemsSection } from './problems-section';
 
-function cardOf(id: ProblemId) {
-  const problem = problems.find((p) => p.id === id);
-  if (!problem) throw new Error(`Missing problem: ${id}`);
-  const card = screen.getByRole('heading', { level: 3, name: problem.phrase }).closest('li');
-  if (!card) throw new Error(`No card for ${id}`);
-  return { card, problem };
-}
+const panel = () => screen.getByRole('tabpanel');
 
 describe('ProblemsSection', () => {
   it('is labelled by its heading', () => {
     const { container } = render(<ProblemsSection />);
-    const section = container.querySelector('#problemas');
-    expect(section).toHaveAttribute('aria-labelledby', 'problemas-title');
+    expect(container.querySelector('#problemas')).toHaveAttribute('aria-labelledby', 'problemas-title');
     expect(screen.getByRole('heading', { level: 2, name: '¿Te pasa algo de esto?' })).toHaveAttribute('id', 'problemas-title');
+    expect(screen.getByText('Elegí un tema y mirá una posible solución.')).toBeInTheDocument();
   });
 
-  it('shows one card per problem, each with its phrase as a heading', () => {
-    const { container } = render(<ProblemsSection />);
-    expect(container.querySelectorAll('.problems__card')).toHaveLength(8);
-    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(8);
-    for (const problem of problems) {
-      const { card } = cardOf(problem.id);
-      expect(within(card).getByText(problem.outcome)).toBeInTheDocument();
-    }
-  });
-
-  it.each([
-    ['stock', '/soluciones/sistemas-de-gestion'],
-    ['numeros', '/soluciones/sistemas-de-gestion'],
-    ['integraciones', '/soluciones/integraciones'],
-    ['online', '/soluciones/webs-y-tiendas'],
-    ['repetitivo', '/soluciones/automatizaciones']
-  ] as const)('links the %s card to %s', (id, href) => {
+  it('shows the five tabs in order, with the first selected', () => {
     render(<ProblemsSection />);
-    const { card } = cardOf(id);
-    expect(within(card).getByRole('link')).toHaveAttribute('href', href);
+    const tabs = within(screen.getByRole('tablist', { name: 'Temas' })).getAllByRole('tab');
+    expect(tabs.map((t) => t.textContent)).toEqual(['Datos', 'Stock', 'Ventas', 'Comunicación', 'Tiempos']);
+    expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
+    tabs.slice(1).forEach((t) => expect(t).toHaveAttribute('aria-selected', 'false'));
+    expect(tabs.map((t) => t.getAttribute('tabindex'))).toEqual(['0', '-1', '-1', '-1', '-1']);
   });
 
-  it('names the solution in the link text', () => {
+  it('shows the Datos problem and its solution link first', () => {
     render(<ProblemsSection />);
-    const { card } = cardOf('online');
-    expect(within(card).getByRole('link', { name: 'Ver webs y tiendas' })).toBeInTheDocument();
+    expect(within(panel()).getByText(problemAreas[0].problem)).toBeInTheDocument();
+    expect(within(panel()).getByText(problemAreas[0].solution)).toBeInTheDocument();
+    expect(within(panel()).getByRole('link', { name: 'Ver sistemas de gestión' })).toHaveAttribute('href', '/soluciones/sistemas-de-gestion');
+  });
+
+  it('clicking Stock shows its problem and link', async () => {
+    const user = userEvent.setup();
+    render(<ProblemsSection />);
+    const stock = screen.getByRole('tab', { name: 'Stock' });
+    await user.click(stock);
+    expect(stock).toHaveAttribute('aria-selected', 'true');
+    expect(within(panel()).getByText('El stock nunca coincide con lo que hay.')).toBeInTheDocument();
+    expect(within(panel()).getByRole('link')).toHaveAttribute('href', '/soluciones/integraciones');
+    expect(panel()).toHaveAttribute('aria-labelledby', stock.id);
+  });
+
+  it('ArrowRight moves selection and focus; End goes to the last tab', async () => {
+    const user = userEvent.setup();
+    render(<ProblemsSection />);
+    screen.getByRole('tab', { name: 'Datos' }).focus();
+    await user.keyboard('{ArrowRight}');
+    const stock = screen.getByRole('tab', { name: 'Stock' });
+    expect(stock).toHaveAttribute('aria-selected', 'true');
+    expect(stock).toHaveFocus();
+    await user.keyboard('{End}');
+    expect(screen.getByRole('tab', { name: 'Tiempos' })).toHaveAttribute('aria-selected', 'true');
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByRole('tab', { name: 'Datos' })).toHaveFocus();
+    await user.keyboard('{ArrowLeft}');
+    expect(screen.getByRole('tab', { name: 'Tiempos' })).toHaveFocus();
+  });
+
+  it('the chips show the modules of the selected area', async () => {
+    const user = userEvent.setup();
+    render(<ProblemsSection />);
+    await user.click(screen.getByRole('tab', { name: 'Tiempos' }));
+    const chips = within(panel()).getAllByRole('listitem').map((li) => li.textContent);
+    expect(chips).toEqual(problemAreas[4].modules.map((id) => getModule(id).label));
   });
 });

@@ -65,13 +65,6 @@ export function solutionModules(solution: Solution): ModuleId[] {
   return modules.map((m) => m.id).filter((id) => wanted.has(id));
 }
 
-/** The first solution, in catalog order, that covers the problem. */
-export function solutionForProblem(id: ProblemId): Solution {
-  const found = solutions.find((s) => s.problemIds.includes(id));
-  if (!found) throw new Error(`No solution covers problem: ${id}`);
-  return found;
-}
-
 export function solutionPath(slug: SolutionSlug): string {
   return `/soluciones/${slug}`;
 }

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { problems, isProblemId, getProblem } from './problems';
 import { modules } from './modules';
 import { faqs, navItems, processSteps, whatsappNumber, whatsappHref } from './site';
-import { solutions, getSolution, solutionModules, solutionForProblem, type SolutionSlug } from './solutions';
+import { solutions, getSolution, solutionModules, type SolutionSlug } from './solutions';
 import { projects, publishedProjects, projectsForSolution, projectAddress, type Project } from './projects';
 import { clients, publishedClients, type Client } from './clients';
 
@@ -73,17 +73,10 @@ describe('content catalogs', () => {
   it('every problem belongs to at least one solution', () => {
     for (const p of problems) expect(solutions.some((s) => s.problemIds.includes(p.id))).toBe(true);
   });
-  it('solutionForProblem returns the first solution, in catalog order, that covers the problem', () => {
-    const slugOf = (id: Parameters<typeof solutionForProblem>[0]) => solutionForProblem(id).slug;
-    for (const id of ['stock', 'planillas', 'numeros', 'turnos', 'consorcios'] as const) expect(slugOf(id)).toBe('sistemas-de-gestion');
-    expect(slugOf('integraciones')).toBe('integraciones');
-    expect(slugOf('online')).toBe('webs-y-tiendas');
-    expect(slugOf('repetitivo')).toBe('automatizaciones');
-  });
   it('a solution preselects a problem only when it is its own', () => {
     expect(solutions.map((s) => s.contactProblem)).toEqual([null, 'integraciones', 'online', 'repetitivo']);
     for (const s of solutions) {
-      if (s.contactProblem) expect(solutionForProblem(s.contactProblem).slug).toBe(s.slug);
+      if (s.contactProblem) expect(s.problemIds).toContain(s.contactProblem);
     }
   });
   it('solution modules follow the catalog order', () => {

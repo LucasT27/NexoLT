@@ -374,7 +374,13 @@ Las seis fotos están bajo la Unsplash License: uso comercial libre y sin atribu
 
 Revisión de textos aprobada por el dueño, más una sección nueva en la home. Las listas de textos de las secciones anteriores quedan como registro de su momento; para el estado actual vale esta lista. Todo está en voseo, sin "nosotros", y solo se muestra "SDT".
 
-**Sección nueva "¿Te pasa algo de esto?"** (`#problemas`, entre el hero y la presentación; `src/components/problems/problems-section.tsx`). Bajada: "Algunas trabas de todos los días. Elegí la que se parezca a la tuya." Una tarjeta por problema, con su frase, su resultado y el link "Ver <solución en minúscula>" a la página de la solución que lo cubre (`solutionForProblem`, la primera solución del catálogo que lo incluye).
+**Sección "¿Te pasa algo de esto?"** (`#problemas`, entre el hero y la presentación; `src/components/problems/problems-section.tsx`). Pasó de 8 tarjetas a un tablero compacto: bajada "Elegí un tema y mirá una posible solución."; cinco temas en pestañas (Datos, Stock, Ventas, Comunicación, Tiempos, de `src/content/problem-areas.ts`); cada uno muestra "El problema", "Una posible solución", los módulos relacionados y el link "Ver <solución en minúscula>". Textos de los cinco temas para revisar:
+  - Datos: "Todo está repartido entre planillas, cuadernos y mensajes." / "Un solo sistema con la información ordenada y reportes que se arman solos."
+  - Stock: "El stock nunca coincide con lo que hay." / "Cada venta y cada compra lo actualizan solas, en todos lados."
+  - Ventas: "No te encuentran ni te pueden comprar online." / "Una tienda online que vende y cobra a cualquier hora."
+  - Comunicación: "Turnos, pedidos y consultas se pierden entre mensajes." / "Cada turno, pedido o consulta queda registrado, con su aviso."
+  - Tiempos: "Se van horas en tareas que se repiten todos los días." / "Recordatorios, reportes y comprobantes que salen solos."
+  `problems.ts` sigue igual: lo usan el formulario de contacto y las páginas de solución. Se quitó `solutionForProblem`.
 
 **Problemas** (`src/content/problems.ts`). Los ids se mantienen porque los mails llevan `?problema=turnos` y `?problema=consorcios`. `numeros` es nuevo. El campo `solution` pasó a llamarse `outcome`. Las frases están en primera persona porque son la voz del visitante, que contesta "¿Qué te pasa?"; el sitio nunca habla en primera persona. El selector del formulario lista estas 8 frases y "Otro".
 
