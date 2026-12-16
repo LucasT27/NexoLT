@@ -1,12 +1,14 @@
-export function navItems(showProjects: boolean): readonly {
-  label: string;
-  href: '#servicios' | '#proyectos' | '#proceso' | '#contacto';
-}[] {
+export type NavItem =
+  | { kind: 'link'; label: string; href: '#inicio' | '#servicios' | '#proyectos' | '#contacto' }
+  | { kind: 'solutions'; label: 'Soluciones' };
+
+export function navItems(showProjects: boolean): readonly NavItem[] {
   return [
-    { label: 'Servicios', href: '#servicios' },
-    ...(showProjects ? [{ label: 'Proyectos', href: '#proyectos' } as const] : []),
-    { label: 'Proceso', href: '#proceso' },
-    { label: 'Contacto', href: '#contacto' }
+    { kind: 'link', label: 'Inicio', href: '#inicio' },
+    { kind: 'link', label: 'Servicios', href: '#servicios' },
+    { kind: 'solutions', label: 'Soluciones' },
+    ...(showProjects ? [{ kind: 'link', label: 'Proyectos', href: '#proyectos' } as const] : []),
+    { kind: 'link', label: 'Contacto', href: '#contacto' }
   ];
 }
 

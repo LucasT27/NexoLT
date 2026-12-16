@@ -45,9 +45,8 @@ describe('content catalogs', () => {
     expect(isProblemId(undefined)).toBe(false);
   });
   it('navigation and process match the spec', () => {
-    expect(navItems(false).map((n) => n.label)).toEqual(['Servicios', 'Proceso', 'Contacto']);
-    expect(navItems(true).map((n) => n.label)).toEqual(['Servicios', 'Proyectos', 'Proceso', 'Contacto']);
-    expect(navItems(true).map((n) => n.href)).toEqual(['#servicios', '#proyectos', '#proceso', '#contacto']);
+    expect(navItems(false).map((n) => n.label)).toEqual(['Inicio', 'Servicios', 'Soluciones', 'Contacto']);
+    expect(navItems(true).map((n) => n.label)).toEqual(['Inicio', 'Servicios', 'Soluciones', 'Proyectos', 'Contacto']);
     expect(processSteps.map((s) => s.title)).toEqual(['Diagnóstico', 'Diseño', 'Desarrollo', 'Acompañamiento']);
   });
   it('FAQ answers never open with a bare "Sí."', () => {
