@@ -1,10 +1,14 @@
 import { describe, it, expect } from 'vitest';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import { problems, heroProblemIds, isProblemId, getProblem } from './problems';
 import { modules } from './modules';
 import { faqs, navItems, processSteps, whatsappNumber, whatsappHref } from './site';
-import { solutions, getSolution, solutionModules, type SolutionSlug } from './solutions';
-import { projects, publishedProjects, featuredProject, projectAddress, type Project } from './projects';
-import { clients } from './clients';
+import { solutions, getSolution, solutionModules, solutionForProblem, type SolutionSlug } from './solutions';
+import { projects, publishedProjects, featuredProject, projectsForSolution, projectAddress, type Project } from './projects';
+import { clients, publishedClients, type Client } from './clients';
+
+const publicFileExists = (src: string) => existsSync(path.join(process.cwd(), 'public', src));
 
 describe('content catalogs', () => {
   it('has the seven spec problems in order', () => {
@@ -91,6 +95,7 @@ describe('content catalogs', () => {
         expect(shot.src.startsWith(`/projects/${p.slug}/`)).toBe(true);
         expect(shot.width).toBeGreaterThan(0);
         expect(shot.height).toBeGreaterThan(0);
+        expect(publicFileExists(shot.src), `missing public${shot.src}`).toBe(true);
       }
       if (p.url) expect(p.url.startsWith('https://')).toBe(true);
     }
@@ -101,6 +106,7 @@ describe('content catalogs', () => {
       expect(c.logo.src.startsWith('/clients/')).toBe(true);
       expect(c.logo.width).toBeGreaterThan(0);
       expect(c.logo.height).toBeGreaterThan(0);
+      expect(publicFileExists(c.logo.src), `missing public${c.logo.src}`).toBe(true);
     }
   });
   it('featuredProject prefers a featured published project', () => {
@@ -113,6 +119,27 @@ describe('content catalogs', () => {
     expect(featuredProject([a, c])).toBe(a);
     expect(featuredProject([c])).toBeNull();
     expect(publishedProjects([a, b, c])).toEqual([a, b]);
+  });
+  it('projectsForSolution returns only published projects of that solution', () => {
+    const shot = { src: '/projects/x/d.png', width: 1, height: 1 };
+    const base: Project = { slug: 'a', name: 'A', rubro: 'r', summary: 's', tags: [], solutions: ['integraciones'], screenshots: { desktop: shot, mobile: shot }, published: true };
+    const unpublished = { ...base, slug: 'b', published: false };
+    const other = { ...base, slug: 'c', solutions: ['webs-y-tiendas' as const] };
+    expect(projectsForSolution('integraciones', [base, unpublished, other])).toEqual([base]);
+    expect(projectsForSolution('automatizaciones', [base, unpublished, other])).toEqual([]);
+  });
+  it('publishedClients drops unpublished clients', () => {
+    const logo = { src: '/clients/x.svg', width: 1, height: 1 };
+    const shown: Client = { name: 'A', logo, published: true };
+    const hidden: Client = { name: 'B', logo, published: false };
+    expect(publishedClients([shown, hidden])).toEqual([shown]);
+    expect(publishedClients([hidden])).toEqual([]);
+  });
+  it('solutionForProblem maps problems to solutions as the spec says', () => {
+    for (const id of ['stock', 'planillas', 'turnos', 'consorcios'] as const) expect(solutionForProblem(id).slug).toBe('sistemas-de-gestion');
+    expect(solutionForProblem('integraciones').slug).toBe('integraciones');
+    expect(solutionForProblem('online').slug).toBe('webs-y-tiendas');
+    expect(solutionForProblem('repetitivo').slug).toBe('automatizaciones');
   });
   it('projectAddress shows the host or the name', () => {
     const shot = { src: '/projects/x/d.png', width: 1, height: 1 };
