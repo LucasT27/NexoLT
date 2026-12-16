@@ -92,7 +92,9 @@ export function SiteFooter({
       </div>
 
       <div className="site-footer__bar">
-        <p className="shell">© {new Date().getFullYear()} SDT. Todos los derechos reservados.</p>
+        <div className="shell">
+          <p>© {new Date().getFullYear()} SDT. Todos los derechos reservados.</p>
+        </div>
       </div>
     </footer>
   );
