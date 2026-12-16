@@ -4,17 +4,6 @@ import { ProblemProvider } from '@/lib/problem-state';
 import HomePage from './page';
 
 describe('HomePage', () => {
-  it('says who reads the inquiry once in words, closing the contact section', () => {
-    const { container } = render(
-      <ProblemProvider>
-        <HomePage />
-      </ProblemProvider>
-    );
-    const mentions = screen.getAllByText(/misma persona/);
-    expect(mentions).toHaveLength(1);
-    expect(container.querySelector('#contacto')).toContainElement(mentions[0]);
-  });
-
   it('orders the home sections', () => {
     // Launch state: no published project, no client and no WhatsApp number,
     // so the portfolio and the logos are absent.

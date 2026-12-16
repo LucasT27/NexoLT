@@ -34,7 +34,7 @@ export const processSteps: readonly { title: string; text: string }[] = [
 
 // Not on the home since the osole-look redesign; kept so the owner can bring it back.
 export const faqs: readonly [string, string][] = [
-  ['¿Sirve para mi rubro?', 'Depende de lo que se traba en tu negocio, y eso se ve cuando contás tu caso. El alcance se adapta al tamaño del equipo y a cómo trabajás hoy. No hace falta ser una empresa grande.'],
+  ['¿Sirve para mi rubro?', 'Depende de lo que se traba en tu negocio, y eso se ve cuando contás tu caso. El alcance se adapta a cómo trabajás hoy, sea cual sea el tamaño.'],
   ['¿Se puede conectar con las herramientas que ya uso?', 'Se puede, y el cómo depende de cada herramienta: primero se revisa si deja conectarse directo o exportar los datos, y después se elige el camino más estable.'],
   ['¿Es una web o un sistema completo?', 'Puede ser una web para vender, un sistema interno para el día a día o las dos cosas conectadas.'],
   ['¿Cómo empieza un proyecto?', 'Con un mensaje contando qué te pasa. Después se mira en detalle cómo trabajás y se arma una propuesta con lo que entra y lo que no. No hace falta tener todo definido.']
@@ -83,14 +83,13 @@ export const heroSlides = [
 
 export const slogan = 'Si tiene solución, no es un problema.';
 
-export const aboutLead = { start: 'Sistemas hechos', accent: 'a la medida de tu negocio' } as const;
+export const aboutLead = { start: 'Desarrollo de software', accent: 'a la medida de cada proyecto' } as const;
 export const aboutText =
-  'SDT diseña y construye sistemas, integraciones, webs y automatizaciones para pymes y emprendimientos.';
-export const aboutPoints = ['Una sola persona de punta a punta', 'Entregado por etapas', 'Se sigue ajustando con el uso'] as const;
+  'SDT desarrolla soluciones IT a medida para empresas, comercios, profesionales y particulares: del análisis a la puesta en marcha y el soporte.';
+export const aboutPoints = ['Análisis a medida', 'Entregas por etapas', 'Soporte continuo'] as const;
 
 /*
  * Who answers. SDT is one person (PRODUCT.md), said without first person.
  * Said once in words, closing the contact section; the about section carries
  * it only through its first point.
  */
-export const onePersonClose = 'Te responde la misma persona que después construye la solución.';

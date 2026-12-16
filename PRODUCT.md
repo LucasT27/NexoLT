@@ -8,9 +8,9 @@ web
 
 ## Users
 
-Dueños, encargados y administradores de pymes, emprendimientos y empresas que sienten que su operación se traba: stock que no coincide, información repartida en planillas y WhatsApp, tareas que se hacen a mano, una web que no trae clientes.
+Audiencia abierta: empresas, comercios, profesionales y particulares que sienten que su operación se traba: stock que no coincide, información repartida en planillas y WhatsApp, tareas que se hacen a mano, una web que no trae clientes.
 
-Situación principal de llegada: reciben un mail de SDT pensado para su tipo de negocio (por ejemplo talleres de autos o motos, administraciones de consorcios, pymes que necesitan un ERP) y entran al sitio desde el link. Llegan con poco tiempo y algo de desconfianza, muchas veces desde el celular. Su tarea en el sitio: reconocer rápido su propio problema, entender que tiene solución a medida y decidir si vale la pena escribir.
+Situación principal de llegada: reciben un mail de SDT pensado para su tipo de negocio (por ejemplo talleres de autos o motos, administraciones de consorcios, empresas que necesitan un ERP) y entran al sitio desde el link. Llegan con poco tiempo y algo de desconfianza, muchas veces desde el celular. Su tarea en el sitio: reconocer rápido su propio problema, entender que tiene solución a medida y decidir si vale la pena escribir.
 
 Audiencias secundarias: gente que llega por Instagram, LinkedIn o por recomendación.
 
@@ -23,7 +23,7 @@ El sitio existe para conseguir clientes para soluciones IT a medida: sistemas de
 ## Positioning
 
 - Todo es a medida: no se vende software enlatado ni plantillas. Lo que se muestra son ejemplos de soluciones que después se diseñan para cada negocio.
-- Una sola persona acompaña el proyecto de punta a punta: diagnóstico, diseño, desarrollo, puesta en marcha y mejora.
+- SDT se presenta como un desarrollador de soluciones IT que construye cualquier tipo de solución, para cualquiera: análisis, diseño, desarrollo, puesta en marcha y soporte. Voz impersonal ("SDT desarrolla…"), sin decir nunca que es una sola persona ni que es un equipo.
 - Se conecta con lo que el negocio ya usa (planillas, WhatsApp, MercadoLibre, MercadoPago, email) en lugar de obligar a cambiar todo.
 
 ## Operating Context
@@ -35,8 +35,9 @@ El sitio existe para conseguir clientes para soluciones IT a medida: sistemas de
 ## Capabilities and Constraints
 
 - Sitio en Next.js 15 + TypeScript + Tailwind, deploy en Netlify. Contenido centralizado en `src/content/` (problemas, módulos, soluciones, proyectos, clientes y los textos del sitio). `projects.ts` y `clients.ts` salen vacíos y `whatsappNumber` sale como `''`: lo que depende de datos del dueño no se muestra hasta que se cargan.
-- Tipos de solución que se ofrecen: sistemas de gestión y ERP para pymes, sistemas para talleres (autos/motos), sistemas para administración de consorcios, automatizaciones, integraciones, webs y ecommerce.
-- SDT es una sola persona y el sitio es anónimo: sin nombre ni foto del dueño. No mostrar ni insinuar un equipo que no existe.
+- Tipos de solución que se ofrecen: sistemas de gestión y ERP, sistemas para talleres (autos/motos), sistemas para administración de consorcios, automatizaciones, integraciones, webs y ecommerce.
+- El sitio es anónimo: sin nombre ni foto del dueño. No decir que SDT es una sola persona ni insinuar un equipo; la voz es impersonal.
+- Posicionamiento (decisión del dueño, 2026-12-16): SDT se presenta como un desarrollador profesional de soluciones IT a medida, para cualquier público, no solo pymes.
 - Voz: neutral y centrada en el visitante (voseo imperativo: "Elegí", "Contá"), sin "nosotros" ni primera persona.
 - Los proyectos y logos reales se muestran solo con el OK de cada cliente, mediante `published` en `src/content/projects.ts` y `src/content/clients.ts`. Sin esa marca, o sin datos cargados, la sección no se muestra. Las capturas no deben traer datos reales de los clientes de los clientes.
 - Campaña CannaERP (asociaciones y clubes): el sitio general les muestra un ERP genérico y lo que se puede hacer con él, no el producto específico.
@@ -44,7 +45,7 @@ El sitio existe para conseguir clientes para soluciones IT a medida: sistemas de
 - Idioma: español rioplatense (voseo), con tildes correctas.
 - El sitio no nombra un país ni una ciudad (decisión del dueño, 2026-12-16).
 - Indecisos:
-  - Páginas de entrada por rubro (talleres, consorcios, ERP pyme) para linkear desde cada mail: confirmadas como necesidad futura, sin diseñar todavía.
+  - Páginas de entrada por rubro (talleres, consorcios, ERP) para linkear desde cada mail: confirmadas como necesidad futura, sin diseñar todavía.
   - Si se publica el número de WhatsApp: el bloque de contacto ya existe y aparece solo cuando `whatsappNumber` en `src/content/site.ts` tiene un número.
 
 ## Brand Commitments

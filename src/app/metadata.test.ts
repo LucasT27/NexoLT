@@ -32,7 +32,7 @@ describe('viewport', () => {
 
 describe('route metadata', () => {
   it('root: shared Open Graph fields and no hard-coded image (opengraph-image.tsx supplies it)', () => {
-    expect(rootMetadata.title).toBe('SDT · Soluciones IT a medida para tu negocio');
+    expect(rootMetadata.title).toBe('SDT · Soluciones IT a medida');
     expect(rootMetadata.openGraph).toMatchObject({ siteName: 'SDT', locale: 'es_AR', type: 'website', url: '/' });
     expect(rootMetadata.openGraph).not.toHaveProperty('images');
     expect(rootMetadata.twitter).toMatchObject({ card: 'summary_large_image' });

@@ -1,6 +1,6 @@
 # SDT - Sitio web
 
-Sitio de SDT para conseguir clientes de soluciones IT a medida: sistemas de gestión, automatizaciones, integraciones y webs para pymes y emprendimientos.
+Sitio de SDT para conseguir clientes de soluciones IT a medida: sistemas, automatizaciones, integraciones, webs y cualquier otra solución a medida, para empresas, comercios, profesionales y particulares.
 
 URL pública: <https://nexolt.netlify.app/> (el dominio todavía lleva el nombre anterior; cambiarlo es una decisión aparte).
 

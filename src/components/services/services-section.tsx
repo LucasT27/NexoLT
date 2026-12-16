@@ -19,7 +19,7 @@ export function ServicesSection() {
           <SectionHeading
             id="servicios-title"
             title="Soluciones"
-            intro="Se combinan entre sí."
+            intro="Las más comunes, combinables entre sí. También se desarrolla cualquier otra solución."
           />
           <ul className="services__cards">
             {solutions.map((solution) => (

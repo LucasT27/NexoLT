@@ -456,3 +456,16 @@ Revisión de textos aprobada por el dueño, más una sección nueva en la home. 
 - Los proyectos salen de la home y pasan a `/proyectos` (banda con "Proyectos", índice de botones con un enlace por proyecto, un bloque por proyecto que alterna de lado desde 1024 px, y el contacto). La página solo existe con proyectos publicados; el menú ("Proyectos") y el pie enlazan a ella en ese caso. Se quitó la redirección `/proyectos` → `/#proyectos` y el selector de la sección.
 - Se cargaron cuatro proyectos (taller de motos, consorcios, tienda online y dispensario), todos con `published: false` hasta tener las capturas. Textos nuevos para revisar: los nombres, rubros, problema y solución de `src/content/projects.ts`, y el rótulo del índice "Índice de proyectos".
 - No hay sitemap en el proyecto, así que no se agregó la ruta a uno.
+
+## SDT como desarrollador de soluciones IT (2026-12-16)
+
+Decisión del dueño: SDT ya no se presenta como una sola persona ni como un negocio solo para pymes, sino como un desarrollador profesional de soluciones IT que construye cualquier solución, para cualquiera. La voz sigue impersonal ("SDT desarrolla…").
+
+Textos nuevos para revisar:
+- Presentación: título "Desarrollo de software a la medida de cada proyecto"; texto "SDT desarrolla soluciones IT a medida para empresas, comercios, profesionales y particulares: del análisis a la puesta en marcha y el soporte."; puntos "Análisis a medida", "Entregas por etapas" y "Soporte continuo".
+- Se quitó la frase de cierre del contacto ("Te responde la misma persona…") y su estilo.
+- Pie: "Desarrollo de soluciones IT a medida."
+- Título del sitio: "SDT · Soluciones IT a medida". Descripción: "Desarrollo de soluciones IT a medida: sistemas, webs, integraciones, automatizaciones y lo que tu proyecto necesite. Contá qué necesitás y la respuesta llega a tu email."
+- Servicios, bajada: "Las más comunes, combinables entre sí. También se desarrolla cualquier otra solución."
+- FAQ (fuera de la home): "…El alcance se adapta a cómo trabajás hoy, sea cual sea el tamaño."
+- PRODUCT.md: posicionamiento y audiencia abiertos; ya no hay reglas que digan que SDT es una sola persona.

@@ -14,9 +14,9 @@ const openSans = Open_Sans({ subsets: ['latin'], variable: '--font-sans', displa
 // compete with Montserrat (the headline, the LCP element) for the first bytes.
 const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', preload: false });
 
-const title = 'SDT · Soluciones IT a medida para tu negocio';
+const title = 'SDT · Soluciones IT a medida';
 const description =
-  'Sistemas de gestión, integraciones, webs y automatizaciones a medida para pymes y emprendimientos. Contá qué te pasa y la respuesta llega a tu email.';
+  'Desarrollo de soluciones IT a medida: sistemas, webs, integraciones, automatizaciones y lo que tu proyecto necesite. Contá qué necesitás y la respuesta llega a tu email.';
 
 // The social image comes from the file convention (src/app/opengraph-image.tsx):
 // Next adds it as og:image and twitter:image, with size and alt.

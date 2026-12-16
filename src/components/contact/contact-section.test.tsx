@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
-import { onePersonClose, socialLinks } from '@/content/site';
+import { socialLinks } from '@/content/site';
 import { ProblemProvider } from '@/lib/problem-state';
 import { ContactSection } from './contact-section';
 
@@ -30,13 +30,6 @@ describe('ContactSection', () => {
     const second = renderSection({ headingId: 'x' });
     expect(screen.queryByRole('heading')).toBeNull();
     expect(second.container.querySelector('#contacto')).toHaveAttribute('aria-labelledby', 'x');
-  });
-
-  it('closes with who reads the inquiry, after the form', () => {
-    renderSection();
-    const close = screen.getByText(onePersonClose);
-    const submit = screen.getByRole('button', { name: 'Enviar consulta' });
-    expect(submit.compareDocumentPosition(close) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('lists the real channels as cards: WhatsApp only with a number, then LinkedIn and Instagram', () => {

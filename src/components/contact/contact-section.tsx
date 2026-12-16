@@ -2,7 +2,7 @@ import { ArrowUpRight, Briefcase, Camera, MessageCircle } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Reveal } from '@/components/site/reveal';
 import { SectionHeading } from '@/components/site/section-heading';
-import { onePersonClose, socialLinks, whatsappHref, whatsappNumber } from '@/content/site';
+import { socialLinks, whatsappHref, whatsappNumber } from '@/content/site';
 import { ContactForm } from './contact-form';
 
 type ContactSectionProps = {
@@ -71,7 +71,6 @@ export function ContactSection({ headingId, whatsapp = whatsappHref(whatsappNumb
         <Reveal>
           <ContactForm />
         </Reveal>
-        <p className="contact__close">{onePersonClose}</p>
       </div>
     </section>
   );

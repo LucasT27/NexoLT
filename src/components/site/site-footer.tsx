@@ -23,7 +23,7 @@ export function SiteFooter({
           <Link href="/" aria-label="SDT, inicio">
             <Logo />
           </Link>
-          <p className="site-footer__about">Soluciones IT a medida para tu negocio.</p>
+          <p className="site-footer__about">Desarrollo de soluciones IT a medida.</p>
         </div>
 
         <nav aria-labelledby="footer-soluciones">

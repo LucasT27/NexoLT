@@ -7,12 +7,12 @@ describe('AboutSection', () => {
     const { container } = render(<AboutSection />);
     expect(container.querySelector('section')).toHaveAttribute('id', 'que-hace');
     expect(screen.getByRole('heading', { level: 2, name: 'Qué hace SDT' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3 }).textContent).toBe('Sistemas hechos a la medida de tu negocio');
-    expect(screen.getByText(/^SDT diseña y construye sistemas, integraciones/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3 }).textContent).toBe('Desarrollo de software a la medida de cada proyecto');
+    expect(screen.getByText(/^SDT desarrolla soluciones IT a medida/)).toBeInTheDocument();
     expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual([
-      'Una sola persona de punta a punta',
-      'Entregado por etapas',
-      'Se sigue ajustando con el uso'
+      'Análisis a medida',
+      'Entregas por etapas',
+      'Soporte continuo'
     ]);
     // Spec: three points with a tick icon, decorative.
     const icons = container.querySelectorAll('.about__point svg');
