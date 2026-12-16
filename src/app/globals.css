@@ -816,373 +816,230 @@ p {
   color: var(--on-dark-muted);
 }
 
-/* ------------------------------------------------------------------
-   Hero: headline, actions, problem chips and the flow diagram.
-   Phones read copy, then the diagram, and no chips: the simulator's
-   picker (#problemas) does the choosing there. Tablets read copy, chips,
-   diagram; from 1024px the diagram sits beside the copy and the chips
-   run under both.
-------------------------------------------------------------------- */
+/* --- Hero --- */
+/* Two photo slides stacked and crossfaded. The header overlays the page,
+   so the content clears it with padding-top. */
 
 .hero {
-  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3.5rem, 8vw, 6.5rem);
+  position: relative;
+  overflow: hidden;
+  min-height: 560px;
+  min-height: max(560px, 100vh);
+  min-height: max(560px, 100svh);
+  background: var(--navy-deep);
 }
 
-/* Two rows only: an empty third row would still add a row gap. */
-.hero__inner {
+.hero__slides {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__slide {
+  position: absolute;
+  inset: 0;
   display: grid;
-  grid-template-areas:
-    'copy'
-    'stage';
-  row-gap: clamp(2.25rem, 5vw, 3rem);
+  place-items: center;
+  padding: var(--header-h) var(--gutter) 96px;
+  background: var(--navy-deep);
+  opacity: 0;
+  transition: opacity 900ms ease;
+  pointer-events: none;
 }
 
-@media (min-width: 768px) {
-  .hero__inner {
-    grid-template-areas:
-      'copy'
-      'chips'
-      'stage';
+.hero__slide--active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hero__photo {
+  object-fit: cover;
+}
+
+.hero__slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(var(--navy-deep-rgb) / 0.78), rgb(var(--navy-deep-rgb) / 0.62));
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 860px;
+  text-align: center;
+}
+
+.hero__kicker {
+  margin-bottom: 1rem;
+}
+
+.hero__kicker::after {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.3em;
+  vertical-align: -0.12em;
+  background: var(--accent);
+  animation: hero-cursor 1s steps(1) infinite;
+}
+
+@keyframes hero-cursor {
+  50% {
+    opacity: 0;
   }
 }
 
-.hero__copy {
-  grid-area: copy;
-}
-
-/* Each sentence of the headline starts its own line. Sizes are tuned so
-   each sentence sets in one or two even lines: no orphan word, no
-   sentence ending mid-line. */
 .hero__title {
-  max-width: 15ch;
-  font-size: clamp(2.125rem, 9.6vw, 2.75rem);
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--on-dark);
+  text-wrap: balance;
 }
 
-/* The lines stay inline and the break is generated, so the whole headline
-   is one block of text: the browser then measures it as a single LCP
-   candidate, larger than the intro (two block spans were each smaller).
-   A forced break turns text-wrap: balance off, so the balanced break of
-   the second sentence is forced too: "Tu negocio en / un solo sistema.".
-   The phrase can still wrap, so a narrow screen or a larger text setting
-   never pushes it past the edge. */
-.hero__title-line:first-child::after,
-.hero__title-end::before {
-  content: '\A';
-  white-space: pre;
-}
-
-@media (min-width: 768px) {
-  .hero__title {
-    font-size: clamp(2.75rem, 0.4rem + 3.6vw, 3.5rem);
-  }
+.hero__title-line {
+  display: block;
 }
 
 .hero__intro {
-  max-width: 44ch;
-  margin-top: clamp(1rem, 2.5vw, 1.5rem);
-  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
-  line-height: 1.55;
-  color: var(--muted);
+  max-width: 40rem;
+  margin: 0 auto 2rem;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--on-dark);
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: clamp(1.75rem, 4vw, 2.25rem);
+  justify-content: center;
+  gap: 14px;
 }
 
-.hero__actions .btn {
-  flex: 1 1 13rem;
-}
-
-@media (min-width: 560px) {
-  .hero__actions .btn {
-    flex: 0 0 auto;
-  }
-}
-
-/* Who answers, right under the actions: ink, not gray, so it reads as
-   part of the offer and not as a footnote. Plain server text (nothing
-   loads into it later), so the space is there from the first paint. */
-.hero__promise {
-  max-width: 36rem;
-  margin-top: 1.125rem;
-  font-size: 0.9375rem;
-  font-weight: 550;
-  line-height: 1.45;
-  color: var(--ink);
-}
-
-.hero-chips {
-  grid-area: chips;
-}
-
-/* With a featured project there are no chips, so no chips row: from 768px
-   the stage follows the copy, and from 1024px it sits beside it. */
-@media (min-width: 768px) {
-  .hero__inner--project {
-    grid-template-areas:
-      'copy'
-      'stage';
-  }
-}
-
-/* Phones skip the chips: the simulator's picker does the choosing
-   (owner, 2026-12-15). A ?problema= link still reaches the
-   diagram through the shared state. */
-@media (max-width: 767.98px) {
-  .hero-chips {
-    display: none;
-  }
-}
-
-.hero-chips__label {
-  margin-bottom: 0.75rem;
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-
-.hero-chips__list {
+.hero__controls {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  z-index: 2;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-/* A problem chip. The dot is the problem marker: hollow until the chip
-   feeds the diagram, then filled, so the state never rests on color. */
-.chip {
-  display: inline-flex;
   align-items: center;
-  gap: 0.625rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 0.875rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 0.9375rem;
-  line-height: 1.3;
-  text-align: left;
-  transition:
-    border-color var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
+  gap: 12px;
+  transform: translateX(-50%);
 }
 
-.chip:active {
-  transform: translateY(1px);
+.hero__dots {
+  display: flex;
 }
 
-.chip__dot {
-  flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
-  border: 1.5px solid var(--problem);
+/* A 32 x 3 bar inside a 44 x 24 hit area. */
+.hero__dot {
+  position: relative;
+  width: 44px;
+  height: 24px;
+}
+
+.hero__dot::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 3px;
+  background: rgb(255 255 255 / 0.45);
+  transform: translate(-50%, -50%);
+}
+
+.hero__dot[aria-current='true']::before {
+  background: var(--on-dark);
+}
+
+.hero__pause {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--on-dark);
   border-radius: 50%;
-  transition: background-color var(--dur-fast) var(--ease-out);
+  color: var(--on-dark);
 }
 
-.chip[aria-pressed='true'] {
-  border-color: var(--accent);
-  background: var(--accent-fill);
-}
-
-.chip[aria-pressed='true'] .chip__dot {
-  background: var(--problem);
+.hero__dot:focus-visible,
+.hero__pause:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 @media (hover: hover) {
-  .chip[aria-pressed='false']:hover {
-    border-color: var(--muted);
-    background: var(--surface-2);
+  .hero__pause:hover {
+    background: rgb(255 255 255 / 0.15);
   }
 }
 
-.hero-stage {
-  grid-area: stage;
-  display: grid;
-  justify-items: start;
-  gap: 1.25rem;
-  width: 100%;
-  max-width: 40rem;
+/* --- About --- */
+
+.about {
+  text-align: center;
 }
 
-@media (min-width: 1024px) {
-  .hero__inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    grid-template-areas:
-      'copy stage'
-      'chips chips';
-    align-items: center;
-    column-gap: clamp(3rem, 5vw, 4.5rem);
-    row-gap: clamp(2.5rem, 4vw, 3.5rem);
-  }
-
-  .hero-stage {
-    max-width: none;
-  }
-
-  .hero__inner--project {
-    grid-template-areas: 'copy stage';
-  }
+.about__lead {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
 }
 
-.hero-stage--project {
-  min-width: 0;
-  /* The figure fills the stage; .hero-stage's start alignment is for the diagram. */
-  justify-items: stretch;
+.about__accent {
+  color: var(--accent-deep);
 }
 
-/* ------------------------------------------------------------------
-   Flow diagram (2D): inputs (problem) -> core (system) -> outputs
-   (solved). Boxes are placed in percentages of the same box the SVG
-   uses as its viewBox, so wires and boxes stay aligned at any width.
-------------------------------------------------------------------- */
-
-.flow {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 600 / 330;
-  container-type: inline-size;
+.about__text {
+  max-width: 46rem;
+  margin: 0 auto 2rem;
+  line-height: 1.7;
 }
 
-.flow__wires {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.flow__wire {
-  fill: none;
-  stroke-width: 1.25;
-  vector-effect: non-scaling-stroke;
-}
-
-/* Problems arrive on broken, dashed traces; results leave on clean ones. */
-.flow__wire--in {
-  stroke: var(--problem);
-  stroke-opacity: 0.55;
-  stroke-dasharray: 3 4;
-}
-
-.flow__wire--out {
-  stroke: var(--solved);
-  stroke-opacity: 0.6;
-}
-
-.flow__packet--in {
-  fill: var(--problem-ink);
-}
-
-.flow__packet--out {
-  fill: var(--solved-ink);
-}
-
-.flow__head {
-  position: absolute;
+.about__points {
   display: flex;
-  align-items: center;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.3;
-  white-space: nowrap;
-}
-
-.flow__head--in {
-  color: var(--problem-ink);
-}
-
-.flow__head--out {
-  color: var(--solved-ink);
-}
-
-.flow__list {
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.flow__node,
-.flow__core {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  padding: 0.125rem 0.3125rem;
-  border: 1px solid;
-  border-radius: 4px;
-  line-height: 1.15;
-  text-align: center;
+.about__point {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 1.5rem;
+  font-weight: 600;
+  color: var(--ink);
 }
 
-.flow__node {
-  font-size: clamp(0.75rem, 2.4cqi, 0.9375rem);
+.about__point svg {
+  flex: none;
+  color: var(--accent-deep);
 }
 
-.flow__node--in {
-  border-color: color-mix(in srgb, var(--problem) 55%, transparent);
-  background: color-mix(in srgb, var(--problem) 9%, var(--bg));
-  color: var(--problem-ink);
+.about__point + .about__point {
+  border-left: 1px solid var(--line);
 }
 
-.flow__node--out {
-  border-color: color-mix(in srgb, var(--solved) 55%, transparent);
-  background: color-mix(in srgb, var(--solved) 8%, var(--bg));
-  color: var(--solved-ink);
-}
+@media (max-width: 639.98px) {
+  .about__points {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
 
-.flow__core {
-  border-color: var(--accent);
-  background: var(--accent-fill);
-  color: var(--accent-ink);
-  font-size: clamp(0.8125rem, 2.7cqi, 1.0625rem);
-  font-weight: 650;
-  font-stretch: 108%;
-  text-wrap: balance;
-}
-
-/* Crossfading labels share one grid cell, so the box never resizes. */
-.flow__text {
-  grid-area: 1 / 1;
-}
-
-/* Ports: where a wire plugs into a box. */
-.flow__node::after,
-.flow__core::before,
-.flow__core::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  margin-top: -3px;
-  border-radius: 1px;
-}
-
-.flow__node--in::after {
-  right: -3.5px;
-  background: var(--problem);
-}
-
-.flow__node--out::after {
-  left: -3.5px;
-  background: var(--solved);
-}
-
-.flow__core::before {
-  left: -3.5px;
-  background: var(--accent);
-}
-
-.flow__core::after {
-  right: -3.5px;
-  background: var(--accent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flow__packets {
-    display: none;
+  .about__point + .about__point {
+    border-left: 0;
   }
 }
 

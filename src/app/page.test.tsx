@@ -4,7 +4,7 @@ import { ProblemProvider } from '@/lib/problem-state';
 import HomePage from './page';
 
 describe('HomePage', () => {
-  it('says who reads the inquiry in exactly two places: under the hero actions and closing the contact section', () => {
+  it('says who reads the inquiry in exactly two places: in the about section and closing the contact section', () => {
     const { container } = render(
       <ProblemProvider>
         <HomePage />
@@ -12,7 +12,7 @@ describe('HomePage', () => {
     );
     const mentions = screen.getAllByText(/misma persona/);
     expect(mentions).toHaveLength(2);
-    expect(container.querySelector('#inicio')).toContainElement(mentions[0]);
+    expect(container.querySelector('#que-hace')).toContainElement(mentions[0]);
     expect(container.querySelector('#contacto')).toContainElement(mentions[1]);
   });
 
@@ -25,7 +25,7 @@ describe('HomePage', () => {
       </ProblemProvider>
     );
     const ids = Array.from(container.querySelectorAll(':scope > section'), (section) => section.id);
-    expect(ids).toEqual(['inicio', 'servicios', 'problemas', 'proceso', 'contacto']);
+    expect(ids).toEqual(['inicio', 'que-hace', 'servicios', 'problemas', 'proceso', 'contacto']);
     expect(container.querySelector('#clientes')).toBeNull();
     expect(screen.queryByText('Escribir por WhatsApp')).toBeNull();
   });

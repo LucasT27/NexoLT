@@ -50,7 +50,7 @@ export function PortfolioSection({ projects, title, intro }: PortfolioSectionPro
           ) : null}
           <div id={SHOWCASE_ID} className="portfolio__stage">
             {/* Keyed: a new project starts on fresh screens, scrolled to the top. */}
-            <ProjectShowcase key={selected.slug} project={selected} variant="portfolio" />
+            <ProjectShowcase key={selected.slug} project={selected} />
           </div>
         </div>
       </div>

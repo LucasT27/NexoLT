@@ -12,7 +12,6 @@ export type Project = {
   tags: readonly string[];
   solutions: readonly SolutionSlug[];
   screenshots: { desktop: Screenshot; mobile: Screenshot };
-  featured?: boolean;
   published: boolean;
 };
 
@@ -21,11 +20,6 @@ export const projects: readonly Project[] = [];
 
 export function publishedProjects(list: readonly Project[] = projects): Project[] {
   return list.filter((p) => p.published);
-}
-
-export function featuredProject(list: readonly Project[] = projects): Project | null {
-  const published = publishedProjects(list);
-  return published.find((p) => p.featured) ?? published[0] ?? null;
 }
 
 export function projectsForSolution(slug: SolutionSlug, list: readonly Project[] = projects): Project[] {

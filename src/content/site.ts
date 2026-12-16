@@ -56,14 +56,43 @@ export const heroHeadlineLines = [
   `${heroHeadline.secondLead} ${heroHeadline.secondEnd}`
 ] as const;
 
+export type HeroSlide = {
+  kicker: string;
+  lines: readonly string[];
+  intro: string;
+  photo: string;
+  actions: readonly [{ label: string; href: string }, { label: string; href: string }];
+};
+
+export const heroSlides = [
+  {
+    kicker: 'sistemas a medida',
+    lines: heroHeadlineLines,
+    intro: 'Se arma según cómo trabajás y se conecta con lo que ya usás, como WhatsApp o MercadoLibre. Nada enlatado.',
+    photo: '/photos/hero-planillas.jpg',
+    actions: [{ label: 'Contá tu problema', href: '#contacto' }, { label: 'Ver servicios', href: '#servicios' }]
+  },
+  {
+    kicker: 'integraciones y automatizaciones',
+    lines: ['Tus herramientas,', 'trabajando juntas.'],
+    intro: 'Tus herramientas pasándose los datos solas, y los pasos que hoy repetís a mano, hechos por el sistema.',
+    photo: '/photos/hero-taller.jpg',
+    actions: [{ label: 'Contá tu problema', href: '#contacto' }, { label: 'Ver integraciones', href: '/soluciones/integraciones' }]
+  }
+] as const satisfies readonly HeroSlide[];
+
 export const slogan = 'Si tiene solución, no es un problema.';
 
 export const illustrativeNote = 'Ejemplo ilustrativo. Se diseña a medida de tu negocio.';
 
 /*
  * Who answers. SDT is one person (PRODUCT.md), said without first person.
- * Shown in exactly two places: a short line under the hero actions and the
- * close of the contact section. Not repeated anywhere else.
+ * Shown in exactly two places: the about section and the close of the
+ * contact section. Not repeated anywhere else.
  */
 export const onePersonLine = 'La misma persona que lee tu consulta diseña y construye la solución.';
+
+export const aboutLead = { start: 'Sistemas hechos', accent: 'a la medida de tu negocio' } as const;
+export const aboutText = `SDT diseña y construye sistemas de gestión, integraciones, webs y automatizaciones para pymes y emprendimientos de Argentina. Cada sistema se arma según cómo trabajás y se conecta con lo que ya usás. ${onePersonLine}`;
+export const aboutPoints = ['Hecho a medida', 'Conectado con lo que ya usás', 'Entregado por etapas'] as const;
 export const onePersonClose = 'Tu consulta la lee y la responde la misma persona que después diseña y construye la solución.';

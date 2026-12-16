@@ -108,30 +108,11 @@ describe('PortfolioSection', () => {
 });
 
 describe('ProjectShowcase', () => {
-  it('the hero variant captions the frames with name and rubro, and nothing else', () => {
-    render(<ProjectShowcase project={taller} variant="hero" />);
-
-    expect(screen.getByRole('figure')).toContainElement(screen.getByText('Taller · Taller mecánico'));
-    expect(screen.getByText('Taller · Taller mecánico').tagName).toBe('FIGCAPTION');
-    expect(region('Captura de Taller en compu')).toBeInTheDocument();
-    expect(region('Captura de Taller en celular')).toBeInTheDocument();
-    expect(screen.queryByRole('heading')).toBeNull();
-    expect(screen.queryByRole('link')).toBeNull();
-  });
-
   it('gives each screenshot the sizes of its frame', () => {
-    render(<ProjectShowcase project={taller} variant="portfolio" />);
+    render(<ProjectShowcase project={taller} />);
 
     const img = (name: string) => region(name).querySelector('img');
     expect(img('Captura de Taller en compu')).toHaveAttribute('sizes', '(min-width: 1024px) 640px, 100vw');
     expect(img('Captura de Taller en celular')).toHaveAttribute('sizes', '(min-width: 1024px) 200px, 45vw');
-  });
-
-  it('gives the hero screenshots their own, narrower sizes', () => {
-    render(<ProjectShowcase project={taller} variant="hero" />);
-
-    const img = (name: string) => region(name).querySelector('img');
-    expect(img('Captura de Taller en compu')).toHaveAttribute('sizes', '(min-width: 1024px) 520px, (min-width: 768px) 560px, 100vw');
-    expect(img('Captura de Taller en celular')).toHaveAttribute('sizes', '(min-width: 768px) 160px, 120px');
   });
 });

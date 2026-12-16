@@ -8,7 +8,6 @@ export type Problem = {
   id: ProblemId;
   phrase: string;
   solution: string;
-  inputs: [string, string, string];
   outputs: [string, string, string];
   chaos: ChaosItem[];
   events: string[];
@@ -20,7 +19,6 @@ export const problems: readonly Problem[] = [
     id: 'stock',
     phrase: 'El stock nunca coincide',
     solution: 'Gestión de stock, ventas y caja',
-    inputs: ['Ventas por WhatsApp', 'Planilla de stock', 'Ventas de mostrador'],
     outputs: ['Stock al día', 'Caja cerrada', 'Reportes'],
     chaos: [
       { kind: 'message', text: '¿Quedan de los azules?' },
@@ -35,7 +33,6 @@ export const problems: readonly Problem[] = [
     id: 'planillas',
     phrase: 'Todo vive en planillas y WhatsApp',
     solution: 'Sistema centralizado con avisos automáticos',
-    inputs: ['Planillas sueltas', 'Chats de WhatsApp', 'Listas de contactos'],
     outputs: ['Datos en un solo lugar', 'Avisos automáticos', 'Reportes'],
     chaos: [
       { kind: 'sheet', text: 'clientes_final_v3.xlsx' },
@@ -50,7 +47,6 @@ export const problems: readonly Problem[] = [
     id: 'repetitivo',
     phrase: 'Pierdo horas en tareas repetitivas',
     solution: 'Automatización de pasos y avisos',
-    inputs: ['Datos copiados a mano', 'Recordatorios manuales', 'Informes armados a mano'],
     outputs: ['Pasos automáticos', 'Avisos programados', 'Horas libres'],
     chaos: [
       { kind: 'note', text: 'Copiar, pegar, repetir' },
@@ -65,7 +61,6 @@ export const problems: readonly Problem[] = [
     id: 'online',
     phrase: 'No me encuentran ni me compran online',
     solution: 'Web comercial o tienda online con cobro',
-    inputs: ['Consultas por mensaje', 'Catálogo en fotos', 'Cobros por transferencia'],
     outputs: ['Tienda online', 'Cobro en la web', 'Stock sincronizado'],
     chaos: [
       { kind: 'message', text: '¿Tenés precios? ¿Hacen envíos?' },
@@ -80,7 +75,6 @@ export const problems: readonly Problem[] = [
     id: 'integraciones',
     phrase: 'Mis herramientas no se hablan',
     solution: 'Integración entre MercadoLibre, MercadoPago, planillas y sistema',
-    inputs: ['Ventas de MercadoLibre', 'Cobros de MercadoPago', 'Planilla propia'],
     outputs: ['Ventas unificadas', 'Stock sincronizado', 'Cobros conciliados'],
     chaos: [
       { kind: 'sheet', text: 'Ventas ML copiadas a mano' },
@@ -95,7 +89,6 @@ export const problems: readonly Problem[] = [
     id: 'turnos',
     phrase: 'Turnos y órdenes de trabajo en papel',
     solution: 'Sistema de turnos y órdenes (talleres, servicios)',
-    inputs: ['Agenda en papel', 'Órdenes escritas a mano', 'Consultas por mensaje'],
     outputs: ['Agenda de turnos', 'Órdenes con historial', 'Recordatorios al cliente'],
     chaos: [
       { kind: 'note', text: 'Turno anotado en el cuaderno' },
@@ -110,7 +103,6 @@ export const problems: readonly Problem[] = [
     id: 'consorcios',
     phrase: 'Expensas y reclamos por todos lados',
     solution: 'Gestión de consorcios: expensas, reclamos, avisos',
-    inputs: ['Expensas en planilla', 'Reclamos por mensaje', 'Avisos en el pizarrón'],
     outputs: ['Expensas al día', 'Reclamos con seguimiento', 'Avisos a cada unidad'],
     chaos: [
       { kind: 'sheet', text: 'Expensas: 6 unidades sin identificar' },
@@ -123,7 +115,6 @@ export const problems: readonly Problem[] = [
   }
 ];
 
-export const heroProblemIds: readonly ProblemId[] = ['stock', 'planillas', 'repetitivo', 'online', 'turnos'];
 
 export function isProblemId(value: unknown): value is ProblemId {
   return typeof value === 'string' && problems.some((p) => p.id === value);

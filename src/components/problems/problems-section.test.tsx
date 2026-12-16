@@ -2,7 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
-import { HeroChips } from '@/components/hero/hero-chips';
 import { getModule } from '@/content/modules';
 import { getProblem } from '@/content/problems';
 import { illustrativeNote } from '@/content/site';
@@ -70,17 +69,6 @@ describe('ProblemsSection', () => {
     await user.keyboard('{Home}');
     expect(first).toHaveFocus();
     expect(probe()).toHaveTextContent('stock chosen');
-  });
-
-  it('shares the chosen problem with the hero chips, both ways', async () => {
-    const user = userEvent.setup();
-    renderSection(<HeroChips />);
-
-    await user.click(option('Turnos y órdenes de trabajo en papel'));
-    expect(screen.getByRole('button', { name: 'Turnos y órdenes de trabajo en papel' })).toHaveAttribute('aria-pressed', 'true');
-
-    await user.click(screen.getByRole('button', { name: 'Pierdo horas en tareas repetitivas' }));
-    expect(option('Pierdo horas en tareas repetitivas')).toHaveAttribute('aria-checked', 'true');
   });
 
   it('the toggle switches between chaos and system views', async () => {

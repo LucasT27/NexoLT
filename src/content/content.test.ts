@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { problems, heroProblemIds, isProblemId, getProblem } from './problems';
+import { problems, isProblemId, getProblem } from './problems';
 import { modules } from './modules';
 import { faqs, navItems, processSteps, whatsappNumber, whatsappHref } from './site';
 import { solutions, getSolution, solutionModules, solutionForProblem, type SolutionSlug } from './solutions';
-import { projects, publishedProjects, featuredProject, projectsForSolution, projectAddress, type Project } from './projects';
+import { projects, publishedProjects, projectsForSolution, projectAddress, type Project } from './projects';
 import { clients, publishedClients, type Client } from './clients';
 
 const publicFileExists = (src: string) => existsSync(path.join(process.cwd(), 'public', src));
@@ -17,12 +17,11 @@ describe('content catalogs', () => {
     expect(getProblem('stock').phrase).toBe('El stock nunca coincide');
     expect(getProblem('consorcios').phrase).toBe('Expensas y reclamos por todos lados');
   });
-  it('every suggested module exists and every problem has 3 inputs, 3 outputs, chaos and events', () => {
+  it('every suggested module exists and every problem has 3 outputs, chaos and events', () => {
     const ids = new Set(modules.map((m) => m.id));
     for (const p of problems) {
       expect(p.modules.length).toBeGreaterThan(0);
       p.modules.forEach((m) => expect(ids.has(m)).toBe(true));
-      expect(p.inputs).toHaveLength(3);
       expect(p.outputs).toHaveLength(3);
       expect(p.chaos.length).toBeGreaterThanOrEqual(3);
       expect(p.events.length).toBeGreaterThanOrEqual(3);
@@ -35,9 +34,6 @@ describe('content catalogs', () => {
   it('consorcios and integraciones use their own modules', () => {
     expect(getProblem('consorcios').modules).toEqual(expect.arrayContaining(['expensas', 'reclamos']));
     expect(getProblem('integraciones').modules).toContain('integraciones');
-  });
-  it('hero ids point at real problems', () => {
-    heroProblemIds.forEach((id) => expect(isProblemId(id)).toBe(true));
   });
   it('isProblemId rejects unknown values', () => {
     expect(isProblemId('Stock')).toBe(false);
@@ -108,15 +104,12 @@ describe('content catalogs', () => {
       expect(publicFileExists(c.logo.src), `missing public${c.logo.src}`).toBe(true);
     }
   });
-  it('featuredProject prefers a featured published project', () => {
+  it('publishedProjects keeps only the published ones', () => {
     const shot = { src: '/projects/x/d.png', width: 1, height: 1 };
     const base: Project = { slug: 'a', name: 'A', rubro: 'r', summary: 's', tags: [], solutions: ['integraciones'], screenshots: { desktop: shot, mobile: shot }, published: true };
     const a = base;
-    const b = { ...base, slug: 'b', featured: true };
-    const c = { ...base, slug: 'c', featured: true, published: false };
-    expect(featuredProject([a, b, c])).toBe(b);
-    expect(featuredProject([a, c])).toBe(a);
-    expect(featuredProject([c])).toBeNull();
+    const b = { ...base, slug: 'b' };
+    const c = { ...base, slug: 'c', published: false };
     expect(publishedProjects([a, b, c])).toEqual([a, b]);
   });
   it('projectsForSolution returns only published projects of that solution', () => {
