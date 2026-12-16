@@ -476,3 +476,12 @@ Pedido del dueño:
 - Los botones "Contá qué te pasa" (las dos diapositivas del hero y el pie) pasan a decir "Contanos".
 - La introducción del contacto queda solo en "No hace falta tener todo definido.". La banda de `/contacto` queda en "Contá qué se traba en tu negocio.". El aviso de envío ("La respuesta llega a tu email.") y la descripción del sitio no cambian.
 - En `/proyectos` las pantallas se ven más grandes: la página usa un ancho máximo de 1320 px (el resto del sitio, 1140 px) y las pantallas ocupan dos tercios del bloque en vez de 7/12. A 1440 px el marco de compu pasa de unos 630 a 837 px de ancho (a 1280 px, de 630 a 788); las imágenes se piden para 860 px (compu) y 220 px (celular). Las capturas no se volvieron a sacar: ya tienen 2560 px de ancho, el límite era el tamaño del marco.
+
+## Revisión de espacios y tipografías (2026-12-16)
+
+Revisión de todas las páginas a 1440, 1024, 768 y 375 px: márgenes de cada sección, centrado del contenedor, alineación de textos, tamaños y fuentes por rol, cortes de línea y desbordes. La base estaba pareja (secciones a 80 px en compu y 56 px en celular, contenedor centrado, tres fuentes con un uso fijo cada una). Se corrigió:
+- Las tarjetas de "Ejemplos de lo que se arma", "Cómo se trabaja" y los problemas de cada solución usan el mismo margen interno (`--card-pad`, 24 px). Antes el texto de cada grupo arrancaba en otra línea (24, 29 y 28 px).
+- El texto de los pasos pasa de 14,5 a 15 px, como el de las tarjetas de soluciones.
+- La página de privacidad tiene líneas de unos 70 caracteres (antes, unos 95).
+- La leyenda de la AAIP queda centrada bajo el botón "Enviar consulta" y con líneas más cortas. Antes ocupaba todo el ancho en letra de 12 px.
+- En celular, la barra de dirección de las capturas ya no corta "Seguimiento de consorcios".

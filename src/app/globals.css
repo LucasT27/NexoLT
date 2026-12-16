@@ -49,6 +49,9 @@
   --accent-rgb: 43 198 233;
 
   --radius-card: 16px;
+  /* Inner padding of the left-aligned cards (modules, steps, solution
+     problems), so their text lines up when they stack on one page. */
+  --card-pad: 24px;
   --radius-field: 6px;
   --shadow-card: 0 10px 30px rgb(var(--navy-deep-rgb) / 0.08);
   --header-h: 84px;
@@ -1475,7 +1478,7 @@ p {
 
 .module-card {
   flex: 0 0 100%;
-  padding: 24px;
+  padding: var(--card-pad);
 }
 
 @media (min-width: 560px) {
@@ -1563,7 +1566,9 @@ p {
 .step__content {
   position: relative;
   z-index: 1;
-  padding: 28px 28px 136px;
+  /* Less the surface's 1px border, so the text sits on the same line as
+     the module cards above. */
+  padding: calc(var(--card-pad) - 1px) calc(var(--card-pad) - 1px) 136px;
 }
 
 /* The drawing lives in that bottom band, at the right. */
@@ -1682,7 +1687,7 @@ p {
 
 .step__text {
   margin-top: 8px;
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.6;
   color: var(--on-dark-muted);
 }
@@ -1871,8 +1876,9 @@ textarea {
 }
 
 /* --- Privacy page --- */
+/* About 70 characters a line, for reading. */
 .legal__body {
-  max-width: 760px;
+  max-width: 68ch;
 }
 
 .legal__body h2 {
@@ -2109,10 +2115,12 @@ textarea {
 
 /* The AAIP legend Res. 14/2018 requires next to the form. */
 .contact-form__legal {
-  margin: 0;
+  max-width: 72ch;
+  margin: 0 auto;
   font-size: 12px;
   line-height: 1.5;
   color: var(--text);
+  text-align: center;
 }
 
 .contact-form__actions {
@@ -2328,7 +2336,7 @@ textarea {
 /* The address centers on the window, whatever the dots take. */
 .browser-frame__bar {
   display: grid;
-  grid-template-columns: 1fr minmax(0, 3fr) 1fr;
+  grid-template-columns: 1fr minmax(0, 4fr) 1fr;
   align-items: center;
   gap: 0.75rem;
   padding: 0.5rem 0.75rem;
@@ -2655,7 +2663,7 @@ textarea {
 }
 
 .solution-problems__item {
-  padding: 28px;
+  padding: var(--card-pad);
 }
 
 .solution-problems__phrase {
