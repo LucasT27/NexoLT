@@ -40,7 +40,7 @@ describe('SiteHeader', () => {
     expect(screen.queryByRole('link', { name: 'Proyectos' })).toBeNull();
     unmount();
     render(<SiteHeader showProjects />);
-    expect(screen.getByRole('link', { name: 'Proyectos' })).toHaveAttribute('href', '#proyectos');
+    expect(screen.getByRole('link', { name: 'Proyectos' })).toHaveAttribute('href', '/proyectos');
   });
 
   it('on /contacto and solution pages keeps the contact item on the page, which holds the form', () => {
@@ -72,6 +72,7 @@ describe('SiteHeader', () => {
   it('knows which pages hold the contact section', () => {
     expect(hasContactSection('/')).toBe(true);
     expect(hasContactSection('/contacto')).toBe(true);
+    expect(hasContactSection('/proyectos')).toBe(true);
     expect(hasContactSection('/soluciones/webs-y-tiendas')).toBe(true);
     expect(hasContactSection('/otra')).toBe(false);
     expect(hasContactSection('/soluciones')).toBe(false);
@@ -113,7 +114,7 @@ describe('SiteHeader', () => {
   });
 
   it('overlays only the pages that open with a dark band', () => {
-    for (const path of ['/', '/contacto', '/soluciones/integraciones']) expect(headerOverlaysPage(path)).toBe(true);
+    for (const path of ['/', '/contacto', '/proyectos', '/soluciones/integraciones']) expect(headerOverlaysPage(path)).toBe(true);
     for (const path of ['/soluciones/foo', '/soluciones', '/otra']) expect(headerOverlaysPage(path)).toBe(false);
   });
 

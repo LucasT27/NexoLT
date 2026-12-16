@@ -41,7 +41,7 @@ export function SiteFooter({
             ))}
             {showProjects && (
               <li>
-                <Link href="/#proyectos">
+                <Link href="/proyectos">
                   {chevron}
                   Proyectos
                 </Link>

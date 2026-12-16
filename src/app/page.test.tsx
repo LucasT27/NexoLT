@@ -30,7 +30,7 @@ describe('HomePage', () => {
     expect(screen.queryByText('Escribir por WhatsApp')).toBeNull();
   });
 
-  it('shows no portfolio while no project is published', () => {
+  it('has no projects section: they live on /proyectos', () => {
     const { container } = render(
       <ProblemProvider>
         <HomePage />

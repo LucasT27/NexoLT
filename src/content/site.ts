@@ -1,12 +1,12 @@
 export type NavItem =
-  | { kind: 'link'; label: string; href: '#inicio' | '#proyectos' | '#contacto' }
+  | { kind: 'link'; label: string; href: '#inicio' | '/proyectos' | '#contacto' }
   | { kind: 'solutions'; label: 'Soluciones' };
 
 export function navItems(showProjects: boolean): readonly NavItem[] {
   return [
     { kind: 'link', label: 'Inicio', href: '#inicio' },
     { kind: 'solutions', label: 'Soluciones' },
-    ...(showProjects ? [{ kind: 'link', label: 'Proyectos', href: '#proyectos' } as const] : []),
+    ...(showProjects ? [{ kind: 'link', label: 'Proyectos', href: '/proyectos' } as const] : []),
     { kind: 'link', label: 'Contacto', href: '#contacto' }
   ];
 }

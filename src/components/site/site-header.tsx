@@ -25,10 +25,10 @@ function HeaderLink({ href, ...props }: ComponentProps<'a'> & { href: string }) 
 
 /** Pages that render the contact section themselves (id "contacto"). */
 export function hasContactSection(pathname: string): boolean {
-  return pathname === '/' || pathname === '/contacto' || pathname.startsWith('/soluciones/');
+  return pathname === '/' || pathname === '/contacto' || pathname === '/proyectos' || pathname.startsWith('/soluciones/');
 }
 
-const overlayPaths: ReadonlySet<string> = new Set(['/', '/contacto', ...solutions.map((s) => solutionPath(s.slug))]);
+const overlayPaths: ReadonlySet<string> = new Set(['/', '/contacto', '/proyectos', ...solutions.map((s) => solutionPath(s.slug))]);
 
 /**
  * Pages whose first block is a dark band: the header floats transparent over
@@ -54,7 +54,7 @@ export function SiteHeader({ showProjects = publishedProjects().length > 0 }: { 
   const onHome = pathname === '/';
   const overlays = headerOverlaysPage(pathname);
   const solid = !overlays || scrolled || open;
-  const toSection = (hash: '#inicio' | '#servicios' | '#proyectos' | '#contacto') => (hash === '#inicio' ? (onHome ? hash : '/') : onHome ? hash : `/${hash}`);
+  const toSection = (hash: '#inicio' | '#servicios' | '#contacto') => (hash === '#inicio' ? (onHome ? hash : '/') : onHome ? hash : `/${hash}`);
   const contactHref = hasContactSection(pathname) ? '#contacto' : '/#contacto';
 
   useEffect(() => {
@@ -163,7 +163,7 @@ export function SiteHeader({ showProjects = publishedProjects().length > 0 }: { 
                     </li>
                   ) : (
                     <li key={item.href} className="site-nav__item">
-                      <HeaderLink className="site-nav__link" href={item.href === '#contacto' ? contactHref : toSection(item.href)} onClick={close}>
+                      <HeaderLink className="site-nav__link" href={item.href === '#contacto' ? contactHref : item.href === '/proyectos' ? item.href : toSection(item.href)} onClick={close}>
                         {item.label}
                       </HeaderLink>
                     </li>

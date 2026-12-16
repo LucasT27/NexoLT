@@ -39,7 +39,7 @@ El sitio no usa ninguna librería 3D ni de animación: el movimiento es CSS y c�
 
 | Ruta | Qué es |
 |------|--------|
-| `/` | Home: hero (`#inicio`), problemas (`#problemas`), presentación, soluciones (`#servicios`), trabajos realizados (`#proyectos`, solo con trabajos publicados), proceso (`#proceso`), logos de clientes (`#clientes`, solo con clientes publicados) y contacto (`#contacto`) |
+| `/` | Home: hero (`#inicio`), problemas (`#problemas`), presentación, soluciones (`#servicios`), proceso (`#proceso`), logos de clientes (`#clientes`, solo con clientes publicados) y contacto (`#contacto`) |
 | `/contacto` | El formulario de contacto como página propia |
 | `/soluciones/[slug]` | Una página por solución (`sistemas-de-gestion`, `integraciones`, `webs-y-tiendas`, `automatizaciones`), estáticas |
 | `/opengraph-image`, `/contacto/opengraph-image`, `/soluciones/[slug]/opengraph-image` | Imagen social 1200×630, generada en el build (Next la enlaza sola como `og:image` y `twitter:image`) |
@@ -58,7 +58,6 @@ Las rutas del sitio anterior redirigen de forma permanente (308, en `next.config
 | `/integraciones` | `/soluciones/integraciones` |
 | `/rubros` | `/#servicios` |
 | `/implementacion` | `/#proceso` |
-| `/proyectos` | `/#proyectos` |
 
 ## Estructura
 

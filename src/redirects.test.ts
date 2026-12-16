@@ -9,8 +9,7 @@ describe('next.config redirects', () => {
       '/soluciones': ['/#servicios', true],
       '/integraciones': ['/soluciones/integraciones', true],
       '/rubros': ['/#servicios', true],
-      '/implementacion': ['/#proceso', true],
-      '/proyectos': ['/#proyectos', true]
+      '/implementacion': ['/#proceso', true]
     });
   });
 });

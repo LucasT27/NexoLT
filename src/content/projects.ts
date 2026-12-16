@@ -13,7 +13,8 @@ export type Project = {
   /** What was built, as a short overview. No technologies or technical details. */
   done: string;
   solutions: readonly SolutionSlug[];
-  screenshots: { desktop: Screenshot; mobile: Screenshot };
+  /** The phone screenshot is optional: without it the page shows the browser alone. */
+  screenshots: { desktop: Screenshot; mobile?: Screenshot };
   published: boolean;
 };
 
@@ -22,10 +23,6 @@ export const projects: readonly Project[] = [];
 
 export function publishedProjects(list: readonly Project[] = projects): Project[] {
   return list.filter((p) => p.published);
-}
-
-export function projectsForSolution(slug: SolutionSlug, list: readonly Project[] = projects): Project[] {
-  return publishedProjects(list).filter((p) => p.solutions.includes(slug));
 }
 
 export function projectAddress(project: Project): string {

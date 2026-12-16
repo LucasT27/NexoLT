@@ -32,7 +32,7 @@ describe('SiteFooter', () => {
     unmount();
     render(<SiteFooter showProjects />);
     nav = screen.getByRole('navigation', { name: 'Soluciones' });
-    expect(within(nav).getByRole('link', { name: 'Proyectos' })).toHaveAttribute('href', '/#proyectos');
+    expect(within(nav).getByRole('link', { name: 'Proyectos' })).toHaveAttribute('href', '/proyectos');
   });
 
   it('lists the ways to get in touch', () => {

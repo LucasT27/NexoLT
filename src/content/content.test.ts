@@ -89,8 +89,8 @@ describe('content catalogs', () => {
   it('getSolution rejects unknown slugs', () => {
     expect(getSolution('foo')).toBeUndefined();
   });
-  it('ships no project, client or WhatsApp number', () => {
-    expect(projects).toEqual([]);
+  it('ships no published project, client or WhatsApp number', () => {
+    expect(projects.filter((p) => p.published)).toEqual([]);
     expect(clients).toEqual([]);
     expect(whatsappNumber).toBe('');
   });
@@ -104,11 +104,12 @@ describe('content catalogs', () => {
       expect(p.challenge).not.toBe('');
       expect(p.done).not.toBe('');
       expect(p.solutions.length).toBeGreaterThan(0);
-      for (const shot of [p.screenshots.desktop, p.screenshots.mobile]) {
+      for (const shot of [p.screenshots.desktop, p.screenshots.mobile].filter((s) => s !== undefined)) {
         expect(shot.src.startsWith(`/projects/${p.slug}/`)).toBe(true);
         expect(shot.width).toBeGreaterThan(0);
         expect(shot.height).toBeGreaterThan(0);
-        expect(publicFileExists(shot.src), `missing public${shot.src}`).toBe(true);
+        // Unpublished entries may wait for their screenshots.
+        if (p.published) expect(publicFileExists(shot.src), `missing public${shot.src}`).toBe(true);
       }
       if (p.url) expect(p.url.startsWith('https://')).toBe(true);
     }

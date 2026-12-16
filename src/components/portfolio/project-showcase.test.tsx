@@ -1,11 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import type { Project } from '@/content/projects';
-import { PortfolioSection } from './portfolio-section';
 import { ProjectShowcase } from './project-showcase';
 
-// Test fixtures only: the real catalog ships empty (src/content/projects.ts).
+// Test fixtures only.
 const shots = (slug: string): Project['screenshots'] => ({
   desktop: { src: `/projects/${slug}/desktop.webp`, width: 1440, height: 5200 },
   mobile: { src: `/projects/${slug}/mobile.webp`, width: 390, height: 3400 }
@@ -43,21 +41,9 @@ const addressBar = (projectName: string) => {
   return within(frame as HTMLElement);
 };
 
-describe('PortfolioSection', () => {
-  it('renders nothing without projects', () => {
-    const { container } = render(<PortfolioSection projects={[]} title="Proyectos" />);
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it('shows one project without a list', () => {
-    const { container } = render(
-      <PortfolioSection projects={[taller]} title="Proyectos" intro="Sistemas en uso, mostrados con datos ficticios." />
-    );
-
-    const section = screen.getByRole('region', { name: 'Proyectos' });
-    expect(section).toHaveAttribute('id', 'proyectos');
-    expect(screen.getByRole('heading', { level: 2, name: 'Proyectos' })).toHaveAttribute('id', 'proyectos-title');
-    expect(container.querySelectorAll('[aria-pressed]')).toHaveLength(0);
+describe('ProjectShowcase', () => {
+  it('shows the story: rubro, name, problem, solution, solution types and the visit link', () => {
+    render(<ProjectShowcase project={taller} />);
 
     expect(region('Captura de Taller en compu')).toBeInTheDocument();
     expect(region('Captura de Taller en celular')).toBeInTheDocument();
@@ -81,61 +67,29 @@ describe('PortfolioSection', () => {
     expect(visit).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
-  it('switches projects from the list', async () => {
-    const user = userEvent.setup();
-    render(<PortfolioSection projects={[taller, erp]} title="Proyectos" />);
-
-    const tallerButton = screen.getByRole('button', { name: /^Taller/ });
-    const erpButton = screen.getByRole('button', { name: /^ERP/ });
-    expect(tallerButton).toHaveAttribute('aria-pressed', 'true');
-    expect(erpButton).toHaveAttribute('aria-pressed', 'false');
-
-    // Both buttons drive the one showcase.
-    const showcaseId = tallerButton.getAttribute('aria-controls');
-    expect(showcaseId).toBeTruthy();
-    expect(erpButton).toHaveAttribute('aria-controls', showcaseId);
-    const showcase = document.getElementById(showcaseId as string);
-    expect(showcase).toContainElement(region('Captura de Taller en compu'));
-
-    await user.click(erpButton);
-    expect(erpButton).toHaveAttribute('aria-pressed', 'true');
-    expect(tallerButton).toHaveAttribute('aria-pressed', 'false');
-    expect(showcase).toContainElement(region('Captura de ERP en compu'));
-    expect(region('Captura de ERP en celular')).toBeInTheDocument();
-    expect(screen.queryByRole('region', { name: 'Captura de Taller en compu' })).toBeNull();
-    expect(screen.getByRole('heading', { level: 3, name: 'ERP' })).toBeInTheDocument();
-  });
-
-  it('counts the projects above the list when there are several', () => {
-    const { container } = render(<PortfolioSection projects={[taller, erp]} title="Proyectos" />);
-
-    const count = screen.getByText('2 proyectos');
-    expect(count).toHaveClass('portfolio__count');
-    const list = screen.getByRole('group', { name: 'Elegí un proyecto' });
-    expect(count.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(container.querySelector('section')).toHaveClass('section', 'section--tint');
+  it('renders the heading at the level it is given', () => {
+    render(<ProjectShowcase project={taller} headingLevel="h2" />);
+    expect(screen.getByRole('heading', { level: 2, name: 'Taller' })).toBeInTheDocument();
   });
 
   it('labels a single solution in the singular', () => {
     render(<ProjectShowcase project={erp} />);
     expect(screen.getByText('Tipo de solución')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Sistemas de gestión' })).toHaveAttribute('href', '/soluciones/sistemas-de-gestion');
   });
 
-  it('shows no count for a single project', () => {
-    render(<PortfolioSection projects={[taller]} title="Proyectos" />);
-    expect(screen.queryByText(/proyectos$/)).toBeNull();
-  });
-
-  it('an internal system has no visit link and shows its name as the address', () => {
-    render(<PortfolioSection projects={[erp]} title="Proyectos" />);
-
+  it('a project without url has no visit link and shows its name as the address', () => {
+    render(<ProjectShowcase project={erp} />);
     expect(screen.queryByRole('link', { name: /Visitar/ })).toBeNull();
     expect(addressBar('ERP').getByText('ERP')).toBeInTheDocument();
   });
-});
 
-describe('ProjectShowcase', () => {
+  it('without a phone screenshot shows the browser alone', () => {
+    const { container } = render(<ProjectShowcase project={{ ...erp, screenshots: { desktop: erp.screenshots.desktop } }} />);
+    expect(region('Captura de ERP en compu')).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Captura de ERP en celular' })).toBeNull();
+    expect(container.querySelector('.phone-frame')).toBeNull();
+  });
+
   it('gives each screenshot the sizes of its frame', () => {
     render(<ProjectShowcase project={taller} />);
 

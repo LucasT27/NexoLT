@@ -294,18 +294,18 @@ Todos armados con contenido existente y sin promesas nuevas.
 1. Agregar un registro a `projects` en `src/content/projects.ts`, con estos campos:
    - `slug`: identificador en minúsculas y sin espacios; es también el nombre de la carpeta de las capturas.
    - `name` y `rubro`.
-   - `url`: la dirección pública. Se omite en los sistemas internos; sin `url` no hay enlace "Visitar" y la barra de direcciones del marco muestra el nombre del proyecto.
+   - `url`: opcional. Hoy ningún proyecto lo lleva: la página muestra solo el rubro, sin nombres de clientes. Sin `url` no hay enlace "Visitar" y la barra de direcciones del marco muestra el nombre del proyecto.
    - `challenge`: qué necesitaba resolver el cliente, en palabras de todos los días.
    - `done`: qué se hizo, como resumen y sin tecnologías ni detalles técnicos.
    - No hay `tags` ni listas de tecnologías: el dueño escribe ambos textos en palabras de todos los días, en voz impersonal y sin promesas.
-   - `solutions`: una o más de `sistemas-de-gestion`, `integraciones`, `webs-y-tiendas`, `automatizaciones`; con eso aparece en la página de cada solución.
-   - `screenshots`: `{ desktop, mobile }`, cada una con `src`, `width` y `height` reales de la imagen.
+   - `solutions`: una o más de `sistemas-de-gestion`, `integraciones`, `webs-y-tiendas`, `automatizaciones`; se muestra como "Tipo de solución" con un enlace a cada una. Los proyectos ya no aparecen en las páginas de solución.
+   - `screenshots`: `{ desktop, mobile? }`, cada una con `src`, `width` y `height` reales de la imagen. La de celular es opcional: sin ella la página muestra solo el marco de compu. Hoy los cuatro proyectos cargados tienen `desktop.jpg` de 1440 x 900 como valor provisorio (`// TODO dims`) y `published: false`.
    - `featured`: opcional; el destacado sale en el hero. Si ninguno lo tiene, sale el primero publicado.
    - `published`: `true` solo con el OK del cliente.
-2. Capturas de página completa, una a 1440 px de ancho (compu) y otra a 390 px (celular), en `public/projects/<slug>/` (por ejemplo `desktop.webp` y `mobile.webp`). Las imágenes largas se recorren dentro del marco, así que van enteras. Se cargan en diferido con `next/image`; ninguna es prioritaria.
+2. Los proyectos viven en su propia página, `/proyectos` (solo existe con al menos uno publicado; sin ninguno es un 404). El menú y el pie enlazan a ella solo en ese caso. Capturas con datos ficticios. Capturas de página completa, una a 1440 px de ancho (compu) y otra a 390 px (celular), en `public/projects/<slug>/` (por ejemplo `desktop.webp` y `mobile.webp`). Las imágenes largas se recorren dentro del marco, así que van enteras. Se cargan en diferido con `next/image`; ninguna es prioritaria.
 3. Los sistemas internos se capturan con datos de prueba, nunca con datos reales de los clientes del cliente.
 4. `published: true` solo cuando el cliente dio el OK. Con `published: false` el proyecto no se muestra en ningún lado.
-5. Probar con `npm test`, `npx tsc --noEmit` y `npm run build`, y mirar la home en 1440 y 390 px.
+5. Probar con `npm test`, `npx tsc --noEmit` y `npm run build`, y mirar `/proyectos` en 1440 y 390 px.
 
 ### Cómo agregar clientes y el número de WhatsApp
 
@@ -450,3 +450,9 @@ Revisión de textos aprobada por el dueño, más una sección nueva en la home. 
   - Proceso: "Contás cómo trabajás y dónde se traba. Se elige qué resolver primero." / "Antes de construir, ves cómo van a ser las pantallas." / "Por etapas. Probás cada entrega y se ajusta." / "Con el sistema en uso, se ajusta y se suman módulos cuando hacen falta."
   - Contacto: "No hace falta tener todo definido. La respuesta llega a tu email." y "Te responde la misma persona que después construye la solución."
   - 404: "El enlace está mal escrito o la página ya no existe."
+
+## Proyectos en su propia página (2026-12-16)
+
+- Los proyectos salen de la home y pasan a `/proyectos` (banda con "Proyectos", índice de botones con un enlace por proyecto, un bloque por proyecto que alterna de lado desde 1024 px, y el contacto). La página solo existe con proyectos publicados; el menú ("Proyectos") y el pie enlazan a ella en ese caso. Se quitó la redirección `/proyectos` → `/#proyectos` y el selector de la sección.
+- Se cargaron cuatro proyectos (taller de motos, consorcios, tienda online y dispensario), todos con `published: false` hasta tener las capturas. Textos nuevos para revisar: los nombres, rubros, problema y solución de `src/content/projects.ts`, y el rótulo del índice "Índice de proyectos".
+- No hay sitemap en el proyecto, así que no se agregó la ruta a uno.

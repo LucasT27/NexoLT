@@ -8,8 +8,9 @@ import { ScrollScreen } from './scroll-screen';
 
 /** The browser window with the phone over its lower right corner. */
 function Devices({ project }: { project: Project }) {
+  const { mobile } = project.screenshots;
   return (
-    <div className="showcase__devices">
+    <div className={mobile ? 'showcase__devices' : 'showcase__devices showcase__devices--solo'}>
       <div className="showcase__browser">
         <BrowserFrame address={projectAddress(project)}>
           <ScrollScreen
@@ -19,15 +20,17 @@ function Devices({ project }: { project: Project }) {
           />
         </BrowserFrame>
       </div>
-      <div className="showcase__phone">
-        <PhoneFrame>
-          <ScrollScreen
-            shot={project.screenshots.mobile}
-            label={`Captura de ${project.name} en celular`}
-            sizes="(min-width: 1024px) 200px, 45vw"
-          />
-        </PhoneFrame>
-      </div>
+      {mobile ? (
+        <div className="showcase__phone">
+          <PhoneFrame>
+            <ScrollScreen
+              shot={mobile}
+              label={`Captura de ${project.name} en celular`}
+              sizes="(min-width: 1024px) 200px, 45vw"
+            />
+          </PhoneFrame>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -37,7 +40,7 @@ function Devices({ project }: { project: Project }) {
  * done, the solutions it belongs to and the public link if there is one. No
  * technologies anywhere.
  */
-export function ProjectShowcase({ project }: { project: Project }) {
+export function ProjectShowcase({ project, headingLevel: Heading = 'h3' }: { project: Project; headingLevel?: 'h2' | 'h3' }) {
   const related = project.solutions.flatMap((slug) => {
     const solution = getSolution(slug);
     return solution ? [solution] : [];
@@ -48,7 +51,7 @@ export function ProjectShowcase({ project }: { project: Project }) {
       <Devices project={project} />
       <div className="showcase__story">
         <Kicker className="showcase__rubro">{project.rubro}</Kicker>
-        <h3 className="showcase__name">{project.name}</h3>
+        <Heading className="showcase__name">{project.name}</Heading>
         <div className="showcase__block">
           <p className="showcase__label">Problema</p>
           <p className="showcase__text">{project.challenge}</p>
