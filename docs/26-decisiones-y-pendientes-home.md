@@ -357,11 +357,11 @@ Las seis fotos están bajo la Unsplash License: uso comercial libre y sin atribu
 
 | Archivo | Fotógrafo | Página en Unsplash |
 | --- | --- | --- |
-| `hero-planillas.jpg` | Johan Mouchet | https://unsplash.com/photos/8ugbanJkZDg |
+| `hero-planillas.jpg` | 2H Media | https://unsplash.com/photos/3q4V539j_bw |
 | `hero-taller.jpg` | Anton Savinov | https://unsplash.com/photos/KeLUeVSplNY |
-| `sistemas-de-gestion.jpg` | Cova Software | https://unsplash.com/photos/QyFMymchZDE |
+| `sistemas-de-gestion.jpg` | NSYS Group (con el nombre de la aplicación desenfocado) | https://unsplash.com/photos/3vLh3fmAfqw |
 | `integraciones.jpg` | Firmbee.com | https://unsplash.com/photos/2mc2B5iX6as |
-| `webs-y-tiendas.jpg` | Rifki Kurniawan | https://unsplash.com/photos/k63Or81F8-M |
+| `webs-y-tiendas.jpg` | Bench Accounting | https://unsplash.com/photos/MGaFENpDCsw |
 | `automatizaciones.jpg` | Arnold Francisca | https://unsplash.com/photos/f77Bh3inUpE |
 
 ### Pendientes

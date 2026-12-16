@@ -11,8 +11,8 @@ No es asesoramiento legal: la parte legal sale de leer las normas vigentes y con
 | Front | Funciona en todas las páginas, en compu y celular | Nada bloqueante |
 | Back (formulario) | Valida, maneja errores y no expone datos | Contrato con Formspree (ver legal) |
 | Seguridad | Se agregaron CSP y HSTS; sin secretos ni vulnerabilidades en producción | Configurar ESLint (opcional) |
-| Legal | Aviso de privacidad, consentimiento y leyenda de la AAIP agregados; permisos de los clientes conseguidos | Fotos con personas; datos del responsable si se quiere cumplir del todo |
-| Publicación | Listo para Netlify con dominio propio; `robots.txt` y `sitemap.xml` agregados | Comprar el dominio y crear el sitio (docs/28) |
+| Legal | Aviso de privacidad, consentimiento y leyenda de la AAIP agregados; permisos de los clientes conseguidos | Datos del responsable si se quiere cumplir del todo |
+| Publicación | Listo para Netlify con dominio propio; `robots.txt` y `sitemap.xml` agregados | Dominio `sdtcode.com` comprado; falta crear el sitio (docs/28) |
 
 ## 1. Front
 
@@ -63,11 +63,10 @@ El sitio no tiene servidor propio ni base de datos: el formulario envía directo
 1. **Datos del responsable: decidido, solo SDT.** La ley pide identidad y domicilio de quien guarda los datos, y con solo "SDT" no se cumple del todo. El 16/12/2026 el dueño eligió dejar solo SDT, sabiendo que es un riesgo bajo: como referencia, osole.com.ar no tiene política de privacidad, ni consentimiento, ni la leyenda de la AAIP. Si más adelante se quiere cumplir del todo, alcanza con completar nombre o razón social, CUIT, domicilio y email en `src/content/legal.ts`.
 2. **Plazo de guarda.** La política dice "hasta dos años después del último contacto". Es una propuesta; cambiarla si se prefiere otro plazo.
 3. **Contrato con Formspree (transferencia a EE. UU.).** Estados Unidos no está en la lista de países adecuados de la AAIP. Además del consentimiento, lo prolijo es tener un acuerdo de tratamiento de datos con cláusulas modelo (Disp. 60/2016 Anexo II, Res. AAIP 198/2023 o Res. AAIP 188/2026). Pedirle a Formspree su acuerdo de procesamiento de datos (DPA). Si no lo ofrece, la alternativa es enviar el email con una función propia en Netlify.
-4. **Fotos con personas reconocibles (Código Civil y Comercial art. 53).** La licencia de Unsplash no cubre el uso de la imagen de las personas que aparecen. Tres fotos tienen caras:
-   - `hero-planillas.jpg` (portada y banda de Proyectos): dos hombres reconocibles y carteles de marcas reales (The Leather Trading Co, Davidoff). Es la más riesgosa.
-   - `sistemas-de-gestion.jpg`: un hombre en un depósito.
-   - `webs-y-tiendas.jpg`: una mujer con un paquete.
-   Recomendación: reemplazarlas por fotos sin caras (manos, espaldas, objetos), como ya son las otras tres.
+4. **Fotos con personas reconocibles (Código Civil y Comercial art. 53): listo.** La licencia de Unsplash no cubre el uso de la imagen de las personas que aparecen, y tres fotos tenían caras. El 16/12/2026 se cambiaron por fotos de Unsplash sin caras ni marcas legibles (créditos en docs/26):
+   - `hero-planillas.jpg` (portada y banda de Proyectos): una notebook con planillas sobre un escritorio. Antes mostraba dos hombres y carteles de marcas reales.
+   - `sistemas-de-gestion.jpg`: manos con una tablet con un listado de stock. Al nombre de la aplicación que se veía en la pantalla se le aplicó un desenfoque.
+   - `webs-y-tiendas.jpg`: una persona armando un paquete, sin que se le vea la cara.
 5. **Permiso de los clientes: listo.** El dueño confirmó el 16/12/2026 que tiene el permiso de los clientes. Conviene guardarlo por escrito (un email de cada uno alcanza). En la captura de la tienda se ven productos de otras marcas: queda cubierto si la tienda confirma que tiene los derechos de esas fotos.
 6. **Registro de la base en la AAIP.** No está claro si una casilla de consultas obliga a registrarse. Es gratis (trámite por TAD con clave fiscal). Consultarlo con el contador.
 7. **Data Fiscal (ARCA, RG 1415 arts. 24-25, según RG 4042/2017).** Obliga a quien vende o presta servicios por internet a mostrar el formulario 960/D en la portada. Un sitio que solo muestra servicios a empresas probablemente no está alcanzado; si se factura a consumidores finales, conviene ponerlo. También muestra el nombre del titular.
