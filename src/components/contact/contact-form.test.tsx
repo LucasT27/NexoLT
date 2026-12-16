@@ -39,7 +39,7 @@ const problemSelect = () => screen.getByLabelText(/¿Qué te pasa\?/) as HTMLSel
 const messageInput = () => screen.getByLabelText('Mensaje');
 const consentBox = () => screen.getByRole('checkbox', { name: /Acepto que estos datos se usen/ });
 const submitButton = () => screen.getByRole('button', { name: /Enviar consulta|Enviando…/ });
-const honeypot = (container: HTMLElement) => container.querySelector<HTMLInputElement>('input[name="_gotcha"]')!;
+const trapField = (container: HTMLElement) => container.querySelector<HTMLInputElement>('input[name="campo_oculto"]')!;
 
 async function fillValid(user: ReturnType<typeof userEvent.setup>) {
   await user.type(nameInput(), 'Ana');
@@ -81,9 +81,10 @@ describe('ContactForm: fields', () => {
     ]);
   });
 
-  it('keeps the honeypot away from people and assistive tech', () => {
+  it('keeps the trap field away from people and assistive tech', () => {
     const { container } = renderForm();
-    const trap = honeypot(container);
+    const trap = trapField(container);
+    expect(container.querySelector('input[name="_gotcha"]')).toBeNull();
     expect(trap).toHaveAttribute('tabindex', '-1');
     expect(trap).toHaveAttribute('autocomplete', 'off');
     expect(trap.closest('[aria-hidden="true"]')).not.toBeNull();
@@ -250,8 +251,7 @@ describe('ContactForm: sending', () => {
       mensaje: 'Necesito ordenar el stock',
       problema: 'Los reclamos y consultas de los clientes se pierden entre mensajes.',
       origen: 'mail:talleres',
-      privacidad: 'aceptada',
-      _gotcha: ''
+      privacidad: 'aceptada'
     });
 
     // The form gives way to the confirmation, which takes the focus.
@@ -314,14 +314,33 @@ describe('ContactForm: sending', () => {
     expect(messageInput()).toHaveValue('Necesito ordenar el stock');
   });
 
-  it('does not send when the honeypot is filled', async () => {
+  it('still sends when the trap field is filled (autofill can do it), marked as possible spam', async () => {
     const user = userEvent.setup();
     const { container } = renderForm();
     await fillValid(user);
-    await user.type(honeypot(container), 'http://spam.example');
+    await user.type(trapField(container), 'Ana');
     await user.click(submitButton());
 
-    expect(fetchMock).not.toHaveBeenCalled();
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(SUCCESS));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(sentBody(fetchMock)).toMatchObject({
+      nombre: 'Ana',
+      email: 'ana@mail.com',
+      subject: 'Posible spam: consulta desde el sitio',
+      campo_oculto: 'Ana'
+    });
+    expect(sentBody(fetchMock)).not.toHaveProperty('_gotcha');
+  });
+
+  it('shows the error, not a false success, when a trapped send fails', async () => {
+    fetchMock.mockResolvedValue({ ok: false, status: 500 });
+    const user = userEvent.setup();
+    const { container } = renderForm();
+    await fillValid(user);
+    await user.type(trapField(container), 'Ana');
+    await user.click(submitButton());
+
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(FAILURE));
   });
 });
 
